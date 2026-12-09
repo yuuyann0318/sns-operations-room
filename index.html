@@ -107,7 +107,7 @@ textarea.code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fon
   min-height: 66px;
   padding: 0 26px;
   border-bottom: 1px solid var(--line);
-  background: rgb(255 255 255 / 96%);
+  background: #ffffff;
   box-shadow: 0 1px 0 rgb(0 0 0 / 4%);
 }
 .header-brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
@@ -219,98 +219,72 @@ summary { min-height: 40px; padding: 7px 0; cursor: pointer; color: var(--text);
 .footer { margin-top: 30px; color: var(--muted); font-size: 12px; }
 .source-pill { color: var(--muted); font-size: 12px; }
 
-/* 7. Primary operations board */
-.account-overview { display: none; }
-.board-head {
-  display: grid;
-  grid-template-columns: auto minmax(460px, 1fr) auto;
-  grid-template-areas: "title stats actions";
-  align-items: center;
-  gap: 24px;
-  margin: 0 0 14px;
-}
-.board-title { grid-area: title; min-width: 160px; }
-.board-title .eyebrow { margin: 0; }
-.board-title h1 { margin: 2px 0 0; font-size: 28px; }
-.board-actions { grid-area: actions; display: flex; gap: 8px; }
-.board-actions button { min-height: 40px; }
-.command-stats {
-  grid-area: stats;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-.command-stats > div { min-width: 0; min-height: 58px; padding: 9px 14px; border-right: 1px solid var(--line); }
-.command-stats > div:first-child { border-top: 4px solid var(--blue); padding-top: 5px; }
-.command-stats > div:last-child { border-right: 0; }
-.command-stats span { display: block; color: var(--muted); font-size: 12px; font-weight: 750; }
-.command-stats strong { display: inline-block; margin-top: 0; color: var(--ink); font-size: 24px; line-height: 1.2; letter-spacing: -.04em; }
-.command-stats small { margin-left: 4px; color: var(--muted); font-size: 11px; }
-.command-stats em { display: none; }
-.command-stats .attention { border-top: 4px solid var(--orange); padding-top: 5px; }
-.command-stats .attention strong { color: var(--orange-dark); }
-.command-controls { display: flex; align-items: center; justify-content: flex-start; gap: 12px; min-height: 44px; margin: 0 0 10px; }
-.command-search { min-width: 300px; max-width: 430px; margin: 0; }
-.command-search span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.command-search input { min-height: 42px; margin: 0; border-color: var(--line-strong); }
-.scope-switch { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-.scope-switch button { min-height: 34px; padding: 6px 12px; border-color: transparent; background: transparent; color: var(--muted); font-size: 12px; }
-.scope-switch button.active { background: var(--blue); color: #fff; }
-.scope-select { display: none; margin: 0; }
-.board-note { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
-.account-board-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 0; }
-.account-board {
-  min-width: 0;
-  padding: 12px 14px;
-  border: 0;
-  border-top: 4px solid var(--blue);
-  border-radius: 0;
-  background: transparent;
-}
-.account-board + .account-board { border-left: 1px solid var(--line); }
-.account-board-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 2px 0 11px; }
-.account-board-head h2 { margin: 0; font-size: 22px; letter-spacing: -.03em; }
-.account-kicker { margin: 0 0 2px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; }
-.account-count { color: var(--ink); font-size: 14px; font-weight: 800; white-space: nowrap; }
-.account-health { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; margin: 0 0 12px; padding: 8px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.account-health span { display: flex; justify-content: space-between; gap: 6px; padding: 4px 0; color: var(--muted); font-size: 12px; }
-.account-health b { color: var(--ink); font-size: 12px; }
-.account-health .late, .account-health .late b { color: var(--orange-dark); }
-.account-cards { display: grid; gap: 12px; }
-.ops-card { min-width: 0; padding: 15px; border: 0; border-left: 3px solid var(--blue); border-radius: var(--radius-sm); background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / 16%); }
-.ops-card h3 { margin: 0 0 7px; color: var(--ink); font-size: 16px; font-weight: 800; line-height: 1.4; }
-.ops-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 11px; }
-.stage-chip, .schedule-chip { flex: 0 0 auto; max-width: 66%; padding: 3px 7px; border-radius: 3px; font-size: 12px; font-weight: 800; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.stage-chip { border: 1px solid hsl(215 55% 76%); background: var(--blue-soft); color: var(--blue-dark); }
-.stage-unknown { border-color: var(--line); background: var(--surface-muted); color: var(--text); }
-.schedule-chip { border: 1px solid transparent; background: transparent; color: var(--muted); text-align: right; }
-.schedule-late, .schedule-today, .schedule-soon { border-color: hsl(35 70% 72%); background: var(--orange-soft); color: var(--orange-dark); }
-.schedule-scheduled { border-color: hsl(215 55% 76%); background: var(--blue-soft); color: var(--blue-dark); }
-.schedule-plan { border-color: var(--line); background: var(--surface-muted); color: var(--text); }
-.ops-facts { display: grid; gap: 6px; padding: 10px 0; border-top: 1px solid var(--line); }
-.ops-current, .ops-wait, .ops-next { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 8px; margin: 0; padding: 2px 0; }
-.ops-current span, .ops-wait span, .ops-next span { color: var(--muted); font-size: 12px; font-weight: 750; }
-.ops-current strong, .ops-wait strong { color: var(--text); font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
-.ops-current small { grid-column: 2; color: var(--muted); font-size: 12px; }
-.ops-wait.has-wait span, .ops-wait.has-wait strong { color: var(--orange-dark); }
-.ops-next { margin-top: 5px; padding: 10px 0 2px; border-top: 1px solid hsl(215 45% 82%); }
-.ops-next span { color: var(--blue-dark); }
-.ops-next strong { color: var(--blue-dark); font-size: 14px; font-weight: 800; line-height: 1.45; overflow-wrap: anywhere; }
-.ops-card-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 11px; }
-.ops-card-actions button { min-height: 40px; padding: 7px 10px; font-size: 13px; }
-.ops-card-actions button:last-child { border-color: var(--blue); background: var(--blue); color: #fff; }
-.ops-card-actions button:last-child:hover { border-color: var(--blue-dark); background: var(--blue-dark); }
-.ops-card-actions button:first-child:not(:last-child) { margin-right: auto; border-color: var(--line-strong); color: var(--text); }
-.ops-card-actions button.due-attention:first-child:not(:last-child) { border-color: var(--orange); color: var(--orange-dark); }
-.account-more { padding-top: 11px; }
-.account-more button { width: 100%; min-height: 40px; border-color: var(--line-strong); background: var(--surface); color: var(--text); }
-.account-board .empty { padding: 22px 10px; }
-.account-board .empty svg { display: none; }
-.dashboard-footnote { margin: 16px 0 0; color: var(--muted); font-size: 12px; }
+/* 7. Visual process map */
+.map-heading { display: grid; grid-template-columns: auto minmax(300px, 1fr) auto; align-items: center; gap: 22px; margin-bottom: 14px; }
+.map-heading h1 { margin: 0; font-size: 28px; }
+.map-heading .eyebrow { margin: 0; }
+.map-caption { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
+.workspace .map-info { position: relative; margin: 0; padding: 0; border: 0; }
+.map-info summary { min-height: 34px; padding: 5px 9px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); font-size: 12px; }
+.map-info p { position: absolute; top: 40px; left: 0; z-index: 12; width: 300px; margin: 0; padding: 11px 13px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--shadow-md); color: var(--text); font-size: 12px; }
+.board-actions { display: flex; gap: 8px; }
+.process-map { overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-sm); }
+.process-map-row { display: grid; grid-template-columns: 180px minmax(540px, 1fr) 255px; align-items: center; min-height: 126px; border-bottom: 1px solid var(--line); }
+.process-map-row:last-child { border-bottom: 0; }
+.process-account { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 20px; }
+.process-account-number { color: var(--subtle); font-size: 12px; font-weight: 800; letter-spacing: .08em; }
+.process-account h2 { margin: 0; font-size: 20px; line-height: 1.25; }
+.process-account p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+.process-lane { display: grid; grid-template-columns: minmax(100px, 1fr) 30px minmax(100px, 1fr) 30px minmax(100px, 1fr) 30px minmax(100px, 1fr); align-items: center; gap: 4px; min-width: 0; padding: 16px 10px; background: var(--surface-muted); }
+.process-node { position: relative; display: grid; grid-template-columns: 34px 1fr; grid-template-rows: 38px 16px; align-items: center; gap: 3px 8px; min-width: 0; min-height: 78px; padding: 9px 10px; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface); text-align: left; box-shadow: var(--shadow-sm); }
+.process-node:hover { border-color: var(--blue); background: var(--blue-soft); }
+.process-node.is-selected { border: 2px solid var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 2px hsl(215 78% 40% / 15%); }
+.process-node-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); }
+.process-node svg, .process-meta svg, .map-account-alert svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.process-node-copy { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px; min-width: 0; }
+.process-node-copy b { color: var(--text); font-size: 13px; }
+.process-node-copy strong { color: var(--ink); font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; }
+.process-node.has-work .process-node-copy strong { color: var(--blue-dark); }
+.process-node.is-empty { border-color: var(--line); box-shadow: none; }
+.process-node.is-empty .process-node-icon { background: #eeeeee; color: var(--muted); }
+.process-node.is-empty .process-node-copy b { color: var(--muted); }
+.process-node.is-empty .process-node-copy strong { color: var(--muted); font-size: 19px; font-weight: 650; }
+.map-alert { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; color: var(--orange-dark); font-size: 11px; font-weight: 800; }
+.map-alert svg { width: 13px; height: 13px; }
+.map-alert.is-empty { visibility: hidden; }
+.process-connector { display: grid; place-items: center; color: var(--line-strong); }
+.process-connector svg { width: 30px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.process-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; padding: 16px; color: var(--muted); font-size: 12px; }
+.process-meta > span { width: 100%; }
+.map-deadline { display: flex; align-items: center; gap: 5px; min-height: 20px; }
+.process-meta button { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 5px 8px; border-color: var(--line); color: var(--text); font-size: 12px; }
+.process-meta button.has-data { border-color: var(--line-strong); background: var(--surface); font-weight: 800; }
+.process-meta button.is-empty { border-color: transparent; background: transparent; color: var(--subtle); box-shadow: none; }
+.process-meta svg { width: 15px; height: 15px; }
+.process-meta .map-account-alert { display: flex; align-items: center; gap: 5px; color: var(--orange-dark); font-weight: 800; }
+.map-detail { margin-top: 20px; scroll-margin-top: 84px; }
+.map-detail:focus { outline: 0; }
+.map-detail-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 20px; border-bottom: 3px solid var(--blue); background: var(--ink); color: #fff; }
+.map-detail-head p { margin: 0; color: #d8d8d8; font-size: 12px; font-weight: 800; }
+.map-detail-head h2 { margin: 1px 0 0; color: #fff; font-size: 22px; }
+.map-detail-head h2 span { color: #d8d8d8; font-size: 14px; }
+.map-detail-head button { color: #fff; }
+.map-search { display: grid; grid-template-columns: auto minmax(260px, 440px); align-items: center; gap: 14px; margin: 0; padding: 13px 20px; border: 1px solid var(--line); border-top: 0; background: var(--surface-muted); }
+.map-search input { min-height: 40px; margin: 0; }
+.map-task-list { border: 1px solid var(--line); border-top: 0; background: var(--surface); }
+.map-task { display: grid; grid-template-columns: minmax(220px, 1.5fr) 105px 145px minmax(220px, 1.2fr) auto; align-items: center; gap: 14px; min-width: 0; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.map-detail.stage-context .map-task { grid-template-columns: minmax(260px, 1.5fr) 155px minmax(240px, 1.2fr) auto; }
+.map-task:last-child { border-bottom: 0; }
+.map-task-main { min-width: 0; }
+.map-task-main p { margin: 0; color: var(--muted); font-size: 12px; }
+.map-task-main h3 { margin: 2px 0 0; font-size: 15px; }
+.map-task-status, .map-task-next { display: grid; gap: 2px; min-width: 0; }
+.map-task-status span, .map-task-next span { color: var(--muted); font-size: 11px; font-weight: 800; }
+.map-task-status strong { color: var(--text); font-size: 13px; }
+.map-task-next strong { color: var(--blue-dark); font-size: 13px; overflow-wrap: anywhere; }
+.map-task-actions { display: flex; gap: 7px; }
+.map-task-actions button { min-height: 38px; padding: 7px 10px; }
+.map-more { width: 100%; margin-top: 10px; }
 
 /* 8. Four-stage overview */
 .flow-overview { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 18px; }
@@ -381,16 +355,11 @@ dialog::backdrop { background: rgb(0 0 0 / 64%); }
   .site-nav button { padding: 7px 8px; }
   .header-actions #today-label { display: none; }
   main { padding: 18px 20px 60px; }
-  .board-head { grid-template-columns: auto 1fr; grid-template-areas: "title actions" "stats stats"; gap: 9px 16px; }
-  .board-actions { justify-self: end; }
-  .account-overview { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-  .account-overview a { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 3px 8px; min-width: 0; padding: 11px 12px; border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); text-decoration: none; }
-  .account-overview span { min-width: 0; font-size: 13px; font-weight: 800; overflow-wrap: anywhere; }
-  .account-overview strong { font-size: 18px; }
-  .account-overview small { grid-column: 1 / -1; color: var(--muted); font-size: 12px; line-height: 1.4; }
-  .account-overview i { position: absolute; right: 7px; bottom: 4px; color: var(--muted); font-size: 11px; font-style: normal; }
-  .account-board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .account-board + .account-board { border-left: 0; }
+  .process-map-row { grid-template-columns: 155px minmax(520px, 1fr) 190px; }
+  .process-account { padding: 16px; }
+  .process-account h2 { font-size: 18px; }
+  .process-meta { padding: 12px; }
+  .map-task { grid-template-columns: minmax(210px, 1.4fr) 90px 130px minmax(190px, 1fr) auto; gap: 10px; }
   .two-col { grid-template-columns: 1fr; }
 }
 @media (max-width: 900px) {
@@ -400,6 +369,14 @@ dialog::backdrop { background: rgb(0 0 0 / 64%); }
   .process-stage:nth-child(2) { border-right: 0; }
   .process-stage:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
   .stage-grid { grid-template-columns: 1fr; }
+  .map-heading { grid-template-columns: 1fr auto; gap: 8px 14px; }
+  .map-caption { grid-row: 2; grid-column: 1 / -1; }
+  .process-map-row { grid-template-columns: 170px minmax(0, 1fr); }
+  .process-account { grid-column: 1; grid-row: 1; padding: 12px 14px 5px; }
+  .process-lane { grid-column: 1 / -1; grid-row: 2; padding: 8px 14px; }
+  .process-meta { grid-column: 2; grid-row: 1; justify-content: flex-end; padding: 5px 14px 5px; }
+  .process-meta > span { width: auto; margin-right: auto; }
+  .map-task { grid-template-columns: minmax(220px, 1.5fr) 90px 130px minmax(180px, 1fr) auto; overflow-x: auto; }
 }
 @media (max-width: 760px) {
   :root { font-size: 15px; }
@@ -430,43 +407,47 @@ dialog::backdrop { background: rgb(0 0 0 / 64%); }
   .panel { padding: 18px; border-radius: var(--radius-md); }
   .diff { grid-template-columns: 1fr; }
   .timeline-day { grid-template-columns: 88px 1fr; gap: 8px; }
-  .account-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }
-  .account-overview a { min-height: 54px; padding: 5px 8px; }
-  .account-overview span { font-size: 13px; }
-  .account-overview strong { font-size: 18px; }
-  .account-overview small { font-size: 12px; }
-  .board-head { grid-template-columns: 1fr auto; grid-template-areas: "title actions" "stats stats"; gap: 8px 10px; margin-bottom: 9px; }
-  .board-title .eyebrow { display: none; }
-  .board-title h1 { font-size: 23px; }
-  .board-actions button { min-height: 36px; padding: 6px 9px; }
-  .board-actions button:first-child { display: none; }
-  .command-stats > div { min-height: 49px; padding: 7px 8px; }
-  .command-stats > div:first-child, .command-stats .attention { padding-top: 3px; }
-  .command-stats span { font-size: 11px; }
-  .command-stats strong { font-size: 20px; }
-  .command-stats small { font-size: 10px; }
-  .command-controls { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 7px; min-height: 39px; margin-bottom: 7px; }
-  .command-search { min-width: 0; max-width: none; }
-  .command-search input { min-height: 39px; font-size: 13px; }
-  .scope-switch { display: none; }
-  .scope-select { display: block; }
-  .scope-select span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .scope-select select { min-height: 39px; margin: 0; padding: 7px 28px 7px 9px; font-size: 12px; }
-  .board-note { display: none; }
-  .account-board-grid { grid-template-columns: 1fr; gap: 12px; }
-  .account-board { padding: 8px 0 0; }
-  .account-board-head h2 { font-size: 22px; }
-  .account-health { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 6px 0 8px; }
-  .account-health span { display: grid; gap: 1px; padding: 1px 0; font-size: 11px; }
-  .account-health b { font-size: 13px; }
-  .ops-card { padding: 14px; }
-  .ops-card h3 { font-size: 16px; }
-  .ops-current, .ops-wait, .ops-next { grid-template-columns: 74px minmax(0, 1fr); }
-  .ops-current span, .ops-wait span, .ops-next span { font-size: 12px; }
-  .ops-current strong, .ops-wait strong { font-size: 13px; }
-  .ops-next strong { font-size: 14px; }
-  .ops-card-actions button { min-height: 42px; font-size: 13px; }
-  .dashboard-footnote { font-size: 11px; }
+  .map-heading { margin-bottom: 8px; }
+  .map-heading h1 { font-size: 23px; }
+  .map-heading .eyebrow { display: none; }
+  .map-heading .board-actions button { min-height: 36px; padding: 6px 9px; }
+  .map-caption { gap: 8px; font-size: 11px; }
+  .map-info summary { min-height: 30px; padding: 3px 7px; font-size: 11px; }
+  .map-info p { top: 34px; right: 0; left: auto; width: min(300px, 82vw); }
+  .process-map { border-radius: var(--radius-md); }
+  .process-map-row { grid-template-columns: 1fr; min-height: 0; }
+  .process-account { gap: 8px; padding: 8px 9px 2px; }
+  .process-account > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; min-width: 0; }
+  .process-account-number { font-size: 10px; }
+  .process-account h2 { font-size: 16px; }
+  .process-account p { margin: 0; font-size: 11px; white-space: nowrap; }
+  .process-lane { position: relative; grid-column: auto; grid-row: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 5px 7px; background: var(--surface); }
+  .process-lane::before { content: ""; position: absolute; top: 33px; left: 11%; right: 11%; border-top: 1px solid var(--line-strong); }
+  .process-connector { display: none; }
+  .process-node { z-index: 1; display: grid; grid-template-columns: 1fr; grid-template-rows: 29px 21px 12px; justify-items: center; gap: 1px; min-height: 67px; padding: 4px 3px; text-align: center; }
+  .process-node-icon { width: 29px; height: 29px; border: 3px solid var(--surface); }
+  .process-node svg { width: 16px; height: 16px; }
+  .process-node-copy { display: flex; align-items: baseline; justify-content: center; gap: 3px; }
+  .process-node-copy b { font-size: 11px; }
+  .process-node-copy strong { font-size: 17px; }
+  .map-alert { justify-content: center; font-size: 10px; line-height: 1; }
+  .process-meta { grid-column: auto; grid-row: auto; justify-content: initial; gap: 5px; padding: 3px 8px 5px; }
+  .process-meta > span { width: auto; margin-right: auto; font-size: 10px; }
+  .process-meta button { min-height: 34px; padding: 4px 7px; font-size: 11px; }
+  .process-meta svg { width: 12px; height: 12px; }
+  .map-detail { margin-top: 12px; scroll-margin-top: 96px; }
+  .map-detail-head { padding: 12px; }
+  .map-detail-head h2 { font-size: 18px; }
+  .map-search { grid-template-columns: 1fr; gap: 4px; padding: 10px 12px; }
+  .map-search input { min-height: 40px; }
+  .map-task { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 12px; overflow: visible; }
+  .map-detail.stage-context .map-task { grid-template-columns: 1fr auto; }
+  .map-task-main { grid-column: 1 / -1; }
+  .map-task-status { display: inline-flex; gap: 5px; }
+  .map-task-status:nth-of-type(2) { justify-self: end; }
+  .map-detail.stage-context .map-task-status { grid-column: 1 / -1; justify-self: start; }
+  .map-task-next { grid-column: 1 / -1; padding-top: 7px; border-top: 1px solid var(--line); }
+  .map-task-actions { grid-column: 1 / -1; justify-content: flex-end; }
   .dialog-head, .dialog-body, .dialog-footer { padding: 16px; }
   dialog { width: 96vw; max-height: 94vh; }
   .process-row { padding: 12px; }
@@ -728,7 +709,7 @@ dialog::backdrop { background: rgb(0 0 0 / 64%); }
 const R=window.OpsFieldRules;
 const O=window.Ops,E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const demo=!!window.OPS_DEMO,KEY=demo?'sns-ops-demo-v1':'sns-ops-personal-v1';
-let state=O.clone(window.OPS_SEED),page='today',filters={account:'all',query:'',status:'all',claim:'all'},dashboardMode='active',dashboardLimits={},flowVisible=50,notifyExcludedLimit=20,pending=null,restorePending=null,sourceEditing=null,scriptResult=null,scriptBrief={},editing=null,dueEditing=null,editorReturnFocus=null,storageGood=true,lastSaved='';
+let state=O.clone(window.OPS_SEED),page='today',filters={account:'all',query:'',status:'all',claim:'all'},dashboardMode='active',dashboardLimits={},mapSelection=null,mapReturnFocus=null,mapVisible=12,flowVisible=12,notifyExcludedLimit=20,pending=null,restorePending=null,sourceEditing=null,scriptResult=null,scriptBrief={},editing=null,dueEditing=null,editorReturnFocus=null,storageGood=true,lastSaved='';
 const $=id=>document.getElementById(id),owner=s=>({self:'自分',unassigned:'担当未定','Xさん':'Xさん'})[s],account=id=>state.accounts.find(a=>a.id===id),source=id=>state.sources.find(s=>s.id===id);
 const icon=(name)=>{const paths={rules:'<path d="M4 3h16v18H4zM8 7h8M8 12h8M8 17h5"/>',today:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M7 2v5m10-5v5M3 10h18m-13 5 3 3 5-5"/>',flow:'<rect x="2" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="18" y="4" width="4" height="13" rx="1"/>',script:'<path d="M14 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9M8 16l1-5L19 1l4 4-10 10-5 1z"/>',notify:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M9 21h6"/>',settings:'<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="8" cy="18" r="2" fill="currentColor"/>'};return '<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[name]+'</svg>';};
 function toast(text){$('toast').textContent=text;$('toast').classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.add('hidden'),5000);}
@@ -760,23 +741,23 @@ function dashboardBucket(i){const x=O.dashboardStatus(i);if(x.sourceMeaning==='p
 function dashboardMatches(i){const bucket=dashboardBucket(i),query=filters.query.trim().toLowerCase(),hay=[i.title,i.note,i.id,i.sourceRef,i.importMeta?.sourceClaim,i.importMeta?.tabTitle,i.importMeta?.number].join(' ').toLowerCase();if(query&&!hay.includes(query))return false;return dashboardMode==='all'||dashboardMode===bucket;}
 function accountHealth(a){const items=state.items.filter(i=>i.accountId===a.id&&dashboardBucket(i)==='active'),status=items.map(i=>({item:i,current:O.dashboardStatus(i)})),unscheduled=status.filter(x=>O.dashboardDue(x.item,x.current).due.kind==='none').length,waiting=status.filter(x=>!!x.current.blocker).length,deadline=O.scheduleSummary(items),stageCounts=Object.fromEntries(O.STAGES.map(s=>[s,status.filter(x=>x.current.displayStage===s).length])),dominant=[...O.STAGES].sort((x,y)=>stageCounts[y]-stageCounts[x])[0];return {active:items.length,unscheduled,waiting,deadline,dominant,dominantCount:stageCounts[dominant]};}
 function dashboardRank(i){const x=O.dashboardStatus(i),s=dashboardSchedule(i,x),scheduleRank={late:0,today:1,soon:2,scheduled:3,plan:4,unset:5,finished:6}[s.kind]??7,groupRank={posting:0,editing:1,filming:2,script:3,unknown:4,posted:5}[effectiveClaimGroup(i)]??6;return scheduleRank*10+groupRank;}
-function dashboardLimit(){return window.innerWidth<=760?1:window.innerWidth<=1100?2:5;}
-function dashboardBoard(a){const all=state.items.filter(i=>i.accountId===a.id&&dashboardMatches(i)).sort((x,y)=>dashboardRank(x)-dashboardRank(y)),health=accountHealth(a),limit=dashboardLimits[a.id]||dashboardLimit(),shown=all.slice(0,limit),remaining=all.length-shown.length,deadline=health.deadline.kind==='measured'?'超過 '+health.deadline.late:'期限 '+health.deadline.label,index=String(state.accounts.findIndex(x=>x.id===a.id)+1).padStart(2,'0');return '<section class="account-board" id="account-'+E(a.id)+'" data-account-board="'+E(a.id)+'"><header class="account-board-head"><div><p class="account-kicker">アカウント '+index+'</p><h2>'+E(a.label)+'</h2></div><span class="account-count">'+all.length+'件</span></header><div class="account-health"><span>主工程 <b>'+E(O.LABELS[health.dominant]||'—')+' '+health.dominantCount+'</b></span><span>日程未設定 <b>'+health.unscheduled+'</b></span><span>待ち <b>'+health.waiting+'</b></span><span class="'+(health.deadline.late?'late':'')+'">'+deadline+'</span></div><div class="account-cards">'+(shown.length?shown.map(dashboardCard).join(''):empty('表示する案件がありません','検索や表示範囲を変えると、保存中の案件を確認できます。'))+'</div>'+(remaining>0?'<div class="account-more"><button type="button" data-action="more-account" data-id="'+E(a.id)+'">残り'+remaining+'件を見る</button></div>':'')+'</section>';}
-function accountOverview(){return '<div class="account-overview" aria-label="4アカウントの概要">'+state.accounts.map(a=>{const h=accountHealth(a),priority=h.deadline.late?'期限超過 '+h.deadline.late:h.waiting?'待ち '+h.waiting:'日程未設定 '+h.unscheduled;return '<a href="#account-'+E(a.id)+'"><span>'+E(a.label)+'</span><strong>'+h.active+'件</strong><small>記載: '+E(O.LABELS[h.dominant]||'要確認')+h.dominantCount+' · '+priority+'</small><i aria-hidden="true">↓</i></a>';}).join('')+'</div>';}
+const processIcon=stage=>{const paths={script:'<path d="M7 3h7l3 3v15H7zM14 3v4h4M10 11h5M10 15h5"/>',shoot:'<rect x="4" y="7" width="16" height="11" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="12.5" r="3"/>',edit:'<path d="M4 6h10M4 12h6M4 18h8M17 4l3 3-8 8-4 1 1-4z"/>',post:'<path d="M4 4l17 8-17 8 4-8zM8 12h13"/>',pause:'<path d="M8 6v12M16 6v12"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/>',unknown:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.7 2.7 0 1 1 3.6 2.55c-.8.35-1.1.85-1.1 1.7M12 17h.01"/>',history:'<path d="M4 12a8 8 0 1 0 2-5.3L4 9M4 4v5h5M12 8v5l3 2"/>'};return '<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[stage]+'</svg>';};
+function mapStats(a){const rows=state.items.filter(i=>i.accountId===a.id),active=rows.filter(i=>dashboardBucket(i)==='active'),statuses=active.map(i=>{const status=O.dashboardStatus(i);return {item:i,status,schedule:dashboardSchedule(i,status)};}),stages=Object.fromEntries(O.STAGES.map(s=>[s,statuses.filter(x=>x.status.displayStage===s)])),waiting=statuses.filter(x=>x.status.blocker),late=statuses.filter(x=>x.schedule.kind==='late'),deadline=O.scheduleSummary(active);return {active:active.length,unknown:rows.filter(i=>dashboardBucket(i)==='unknown').length,history:rows.filter(i=>dashboardBucket(i)==='history').length,stages,waiting,late,deadline,statuses};}
+function mapNode(a,stage,items){const selected=mapSelection?.accountId===a.id&&mapSelection?.stage===stage&&mapSelection.bucket==='active',waiting=items.filter(x=>x.status.blocker).length,late=items.filter(x=>x.schedule.kind==='late').length,alerts=[late?'超過 '+late:'',waiting?'待ち '+waiting:''].filter(Boolean),alert=alerts.length?processIcon(late?'clock':'pause')+alerts.join(' · '):'&nbsp;';return '<button type="button" class="process-node '+(items.length?'has-work':'is-empty')+' '+(selected?'is-selected':'')+'" data-action="map-select" data-id="'+E(a.id)+'" data-stage="'+stage+'" data-map-stage="'+stage+'" data-count="'+items.length+'" aria-pressed="'+selected+'"><span class="process-node-icon">'+processIcon(stage)+'</span><span class="process-node-copy"><b>'+E(O.LABELS[stage])+'</b><strong>'+items.length+'</strong></span><small class="map-alert '+(alerts.length?'':'is-empty')+'">'+alert+'</small></button>';}
+function mapDeadline(m){if(!m.active)return {text:'期限 対象なし',attention:false};if(m.deadline.kind!=='measured')return {text:'期限 未判定',attention:false};if(m.deadline.late)return {text:'期限超過 '+m.deadline.late+(m.deadline.unconfirmed?' · 未判定 '+m.deadline.unconfirmed:''),attention:true};const confirmed=m.statuses.filter(x=>x.schedule.ref.due.kind!=='none'&&x.schedule.ref.due.certainty==='confirmed').sort((x,y)=>O.dueMs(x.schedule.ref.due,false)-O.dueMs(y.schedule.ref.due,false))[0],tail=m.deadline.unconfirmed?' · 未判定 '+m.deadline.unconfirmed:'';return {text:'最短 '+(confirmed?.schedule.label||'確定期限あり')+tail,attention:false};}
+function mapLane(a,index){const m=mapStats(a),deadline=mapDeadline(m),bucket=(kind,count)=>'<button type="button" class="map-bucket '+(count?'has-data':'is-empty')+'" data-action="map-bucket" data-id="'+E(a.id)+'" data-stage="'+kind+'" data-map-bucket="'+kind+'" data-count="'+count+'">'+processIcon(kind)+(kind==='unknown'?'状態不明 ':'履歴 ')+count+'</button>';return '<section class="process-map-row" id="account-'+E(a.id)+'" data-account-board="'+E(a.id)+'"><header class="process-account"><span class="process-account-number">'+String(index+1).padStart(2,'0')+'</span><div><h2>'+E(a.label)+'</h2><p>進行中 '+m.active+'件</p></div></header><div class="process-lane" aria-label="'+E(a.label)+'の工程">'+O.STAGES.map((s,n)=>mapNode(a,s,m.stages[s])+(n<O.STAGES.length-1?'<span class="process-connector" aria-hidden="true"><svg viewBox="0 0 34 12"><path d="M1 6h28m-5-4 5 4-5 4"/></svg></span>':'')).join('')+'</div><div class="process-meta"><span class="map-deadline '+(deadline.attention?'map-account-alert':'')+'">'+processIcon('clock')+E(deadline.text)+'</span>'+bucket('unknown',m.unknown)+bucket('history',m.history)+'</div></section>';}
+function mapSelectionItems(){if(!mapSelection)return [];const rows=state.items.filter(i=>i.accountId===mapSelection.accountId),query=filters.query.trim().toLowerCase(),matched=rows.filter(i=>{if(mapSelection.bucket==='active'){const x=O.dashboardStatus(i);if(dashboardBucket(i)!=='active'||x.displayStage!==mapSelection.stage)return false;}else if(dashboardBucket(i)!==mapSelection.bucket)return false;const hay=[i.title,i.note,i.id,i.sourceRef,i.importMeta?.sourceClaim,i.importMeta?.tabTitle,i.importMeta?.number].join(' ').toLowerCase();return !query||hay.includes(query);});return matched.sort((x,y)=>dashboardRank(x)-dashboardRank(y));}
+function mapItem(i){const x=O.dashboardStatus(i),source=dashboardSource(i,x),schedule=dashboardSchedule(i,x),known=!!x.displayStage,repeatCurrent=mapSelection?.bucket!=='active',dueAction=known&&schedule.kind==='unset'?'<button type="button" data-action="edit-due" data-id="'+E(i.id)+'" data-stage="'+E(schedule.ref.stage)+'">日程</button>':!known&&schedule.kind!=='unset'&&schedule.ref.scope==='other'?'<button type="button" data-action="edit-due" data-id="'+E(i.id)+'" data-stage="'+E(schedule.ref.stage)+'">日程</button>':'',current=repeatCurrent?'<div class="map-task-status" data-current-stage><span>現在</span><strong>'+(known?E(O.LABELS[x.displayStage]):'要確認')+'</strong></div>':'';return '<article class="map-task" tabindex="-1" data-map-item="'+E(i.id)+'" data-dashboard-item="'+E(i.id)+'"><div class="map-task-main"><p>'+E(source.label)+' · '+E(source.main)+'</p><h3>'+E(i.title)+'</h3></div>'+current+'<div class="map-task-status" data-schedule><span>日程</span><strong>'+E(schedule.label)+'</strong></div><div class="map-task-next" data-next-action><span>次にやる</span><strong>'+E(x.nextAction)+'</strong></div><div class="map-task-actions">'+dueAction+'<button class="primary" type="button" data-action="edit" data-id="'+E(i.id)+'" '+(known?'data-stage="'+E(x.displayStage)+'"':'')+'>'+(known?'作業を更新':'工程を確認')+'</button></div></article>';}
+function mapDetail(){if(!mapSelection)return '';const a=account(mapSelection.accountId),all=mapSelectionItems(),shown=all.slice(0,mapVisible),bucketLabel=mapSelection.bucket==='active'?O.LABELS[mapSelection.stage]:mapSelection.bucket==='unknown'?'状態不明':'履歴';return '<section id="map-detail" class="map-detail '+(mapSelection.bucket==='active'?'stage-context':'bucket-context')+'" tabindex="-1" data-map-account="'+E(a.id)+'" data-map-stage="'+E(mapSelection.stage)+'"><header class="map-detail-head"><div><p>'+E(a.label)+'</p><h2>'+E(bucketLabel)+'の案件 <span>'+all.length+'件</span></h2></div><button type="button" class="subtle" data-action="map-close">閉じる</button></header><label class="map-search"><span>この一覧から探す</span><input id="map-search" type="search" value="'+E(filters.query)+'" placeholder="番号・タイトル・元タブ"></label><div class="map-task-list">'+(shown.length?shown.map(mapItem).join(''):empty('該当する案件はありません','別の工程・状態を選ぶか、検索語を変えてください。'))+'</div>'+(all.length>shown.length?'<button type="button" class="map-more" data-action="more-map">残り'+(all.length-shown.length)+'件を見る</button>':'')+'</section>';}
 function row(i,n){const s=O.next(i),t=s?i.stages[s]:i.stages.post;return '<div class="task-row"><div class="ordinal">'+String(n+1).padStart(2,'0')+'</div><div class="task-main">'+badge(account(i.accountId).label)+' '+certainty(i)+'<h3>'+E(i.title)+'</h3><small>'+E(s?O.LABELS[s]+' / '+owner(t.owner):'投稿済み')+' · '+E(O.formatDue(t.due))+'</small>'+claimSummary(i)+handoffSummary(t)+'<details><summary>出典と確認状況</summary><p class="source-ref">'+E(i.sourceRef||'出典未入力')+'</p><p class="caption">'+E(i.note)+'</p></details></div>'+button('開く','edit',i.id)+'</div>';}
 function today(){
- const active=state.items.filter(i=>{const x=O.dashboardStatus(i);return x.sourceMeaning==='active'||x.basis==='manual'&&!x.finished});
- const history=state.items.filter(i=>{const x=O.dashboardStatus(i);return x.sourceMeaning==='posted'||x.finished}),known=new Set([...active,...history].map(i=>i.id)),unknown=state.items.length-known.size;
- const unscheduled=active.filter(i=>O.dashboardDue(i).due.kind==='none').length,deadline=O.scheduleSummary(active);
- return accountOverview()+'<section class="board-head"><div class="board-title"><p class="eyebrow">運用ボード</p><h1>今日の運用</h1></div><div class="board-actions">'+button('現場ルール','page','rules')+button('＋ 案件を追加','new','',true)+'</div><div class="command-stats"><div><span>進行中</span><strong>'+active.length+'</strong><small>件</small></div><div><span>日程未設定</span><strong>'+unscheduled+'</strong><small>件</small></div><div class="'+(deadline.kind==='measured'&&deadline.late>0?'attention':'')+'"><span>期限</span><strong>'+(deadline.kind==='measured'?deadline.late:'—')+'</strong><small>'+(deadline.kind==='measured'?'件超過':deadline.label)+'</small></div><div><span>履歴</span><strong>'+history.length+'</strong><small>件</small></div></div></section>'+ 
- '<section class="command-controls" aria-label="案件の表示範囲"><label class="command-search"><span>案件を探す</span><input id="dashboard-search" type="search" value="'+E(filters.query)+'" placeholder="番号・タイトル・元タブ"></label><div class="scope-switch" role="group" aria-label="案件の状態">'+[['active','進行中'],['unknown','状態不明 '+unknown],['history','履歴'],['all','すべて']].map(([v,t])=>'<button type="button" data-action="dashboard-mode" data-id="'+v+'" class="'+(dashboardMode===v?'active':'')+'" aria-pressed="'+(dashboardMode===v)+'">'+E(t)+'</button>').join('')+'</div><label class="scope-select"><span>表示</span><select id="dashboard-mode-select">'+opt([['active','進行中'],['unknown','状態不明 '+unknown],['history','履歴'],['all','すべて']],dashboardMode)+'</select></label></section>'+ 
- '<p class="board-note">シート記載は実工程の完了を示しません。日程未設定は遅延判定の対象外です。</p><div class="account-board-grid">'+state.accounts.map(dashboardBoard).join('')+'</div><p class="dashboard-footnote">投稿済みの記載や状態不明の案件も履歴として保持し、上の表示範囲から確認できます。</p>';
+ return '<section class="map-heading"><div><p class="eyebrow">運用ボード</p><h1>工程マップ</h1></div><div class="map-caption"><span>工程を押すと案件一覧</span><details class="map-info"><summary>数字の意味</summary><p>シート記載と手動確認から見た現在地です。完了率ではありません。</p></details></div><div class="board-actions">'+button('案件を追加','new','',true)+'</div></section><div class="process-map" aria-label="4アカウントの工程マップ">'+state.accounts.map(mapLane).join('')+'</div>'+mapDetail();
 }
 function processStage(i,s,current){const t=i.stages[s],actual=i.importMeta&&t.status==='todo'?'実績 未確認':O.STATUS[t.status],isCurrent=current.displayStage===s;return '<div class="process-stage '+(isCurrent?'current':'')+'" data-process-stage="'+s+'"><div><span>'+E(O.LABELS[s])+'</span>'+(isCurrent?'<b>記載上の現在地</b>':'')+'</div><strong>'+E(actual)+'</strong><small>'+E(O.formatDue(t.due))+'</small></div>';}
 function flowRow(i){const x=O.dashboardStatus(i),source=dashboardSource(i,x),focus=x.displayStage||'';return '<article class="process-row" data-flow-item="'+E(i.id)+'"><header><div><p>'+E(account(i.accountId).label)+' · '+E(source.label)+'</p><h3>'+E(i.title)+'</h3><small>'+E(source.main)+(source.sub?' / '+E(source.sub):'')+'<br>次: '+E(x.nextAction)+'</small></div><button class="primary" type="button" data-action="edit" data-id="'+E(i.id)+'" '+(focus?'data-stage="'+E(focus)+'"':'')+'>'+(focus?'工程を更新':'工程を確認')+'</button></header><div class="process-stages">'+O.STAGES.map(s=>processStage(i,s,x)).join('')+'</div></article>';}
 function flowOverview(){return '<section class="flow-overview" aria-label="4アカウントの工程概要">'+state.accounts.map(a=>{const h=accountHealth(a);return '<div><span>'+E(a.label)+'</span><strong>'+E(O.LABELS[h.dominant]||'要確認')+' '+h.dominantCount+'</strong><small>進行 '+h.active+' · 待ち '+h.waiting+' · 日程なし '+h.unscheduled+'</small></div>';}).join('')+'</section>';}
-function flow(){const allItems=selected(),items=allItems.slice(0,flowVisible);const scheduled=allItems.flatMap(i=>O.STAGES.map(s=>({i,s,d:i.stages[s].due}))).filter(x=>x.d.kind!=='none'&&x.i.stages[x.s].owner==='self').sort((a,b)=>O.dueMs(a.d)-O.dueMs(b.d));const more=allItems.length>items.length?'<div class="actions section-gap"><p class="caption">'+allItems.length+'件のうち'+items.length+'件を表示中。検索・絞り込みも使えます。</p>'+button('さらに50件表示','more-flow')+'</div>':'';
-return flowOverview()+head('4工程の確認','1案件1行で、シート記載の現在地とアプリ内の実績確認を分けて見ます。',button('＋ 案件を追加','new','',true))+filterbar()+
+function flow(){const allItems=selected(),items=allItems.slice(0,flowVisible);const scheduled=allItems.flatMap(i=>O.STAGES.map(s=>({i,s,d:i.stages[s].due}))).filter(x=>x.d.kind!=='none'&&x.i.stages[x.s].owner==='self').sort((a,b)=>O.dueMs(a.d)-O.dueMs(b.d));const more=allItems.length>items.length?'<div class="actions section-gap"><p class="caption">'+allItems.length+'件のうち'+items.length+'件を表示中。検索・絞り込みも使えます。</p>'+button('さらに12件表示','more-flow')+'</div>':'';
+return head('4工程の確認','選んだ案件の実績確認を、1案件1行で見ます。',button('工程マップへ','page','today'))+filterbar()+
  '<p class="board-note">「実績 未確認」は未着手の断定ではありません。シート記載と、アプリで確定した実績を分けています。</p><section class="process-list">'+(items.length?items.map(flowRow).join(''):empty('表示する案件がありません','検索や絞り込みを変えてください。'))+'</section>'+more+
  '<details class="flow-support section-gap"><summary>日程と撮影まとめを見る</summary><section class="panel"><h2>自分のスケジュール</h2><p class="caption">日付だけの期限は時刻を補いません。予約時間を過ぎても投稿済みにはなりません。</p><div class="timeline">'+(scheduled.length?scheduled.map(({i,s,d})=>'<div class="timeline-day"><strong>'+E(O.formatDue(d))+'</strong><div>'+E(i.title)+' / '+O.LABELS[s]+'<span>'+E(owner(i.stages[s].owner))+' · '+(i.batch?'撮影まとめ: '+E(i.batch)+' · ':'')+E(account(i.accountId).label)+' · '+E(O.done(s,i.stages[s])?O.STATUS[i.stages[s].status]:O.timing(d))+'</span></div></div>').join(''):empty('予定を入れると、ここに並びます','日付・時刻・担当を案件の編集画面から追加できます。'))+'</div></section>'+batches(allItems)+'</details>';
 }
@@ -810,19 +791,23 @@ function openEditor(id,focusStage='',dueOnly=false){editorReturnFocus=document.a
  $('editor-body').insertAdjacentHTML('afterbegin','<div id="editor-account-guide">'+accountGuide(i.accountId)+'</div>');
  $('editor').showModal();const section=focusStage?$('editor-body').querySelector('[data-stage-edit="'+focusStage+'"]'):null,target=section?.querySelector(dueOnly?'[name="'+focusStage+'-kind"]':'[name="'+focusStage+'-status"]');if(section){section.scrollIntoView({block:'start'});target?.focus();}else $('editor-body').querySelector('input').focus();}
 function openDueEditor(id,stage){editorReturnFocus=document.activeElement;const i=state.items.find(x=>x.id===id);if(!i||!O.STAGES.includes(stage))throw Error('日程を入れる案件を確認できません');dueEditing={id,stage,revision:i.revision};const d=i.stages[stage].due;$('due-dialog-context').textContent=account(i.accountId).label+' · '+O.LABELS[stage];$('due-dialog-title').textContent=i.title;$('due-body').innerHTML='<p class="due-lead">'+E(O.LABELS[stage])+'の予定日を入力します。</p><div id="due-error" class="error hidden" role="alert"></div><div class="form-grid"><label>日程の入れ方<select name="kind" data-quick-due-kind>'+opt([['date','日付のみ'],['time','時刻まで']],d.kind==='none'?'date':d.kind)+'</select></label><label>日程の確かさ<select name="certainty">'+opt([['plan','計画'],['confirmed','確定']],d.certainty)+'</select></label><label>日付（JST）<input type="date" name="date" value="'+E(d.value.slice(0,10))+'" required></label><label>時刻（JST）<input type="time" name="time" value="'+E(d.value.slice(11,16))+'" '+(d.kind==='time'?'required':'disabled')+'></label></div>';$('due-editor').showModal();$('due-form').elements.date.focus();}
-function saveDue(ev){ev.preventDefault();if(!dueEditing)throw Error('日程の対象を確認できません');const old=state.items.find(i=>i.id===dueEditing.id);if(!old||old.revision!==dueEditing.revision)throw Error('編集中に版が変わりました。閉じて再度開いてください');const f=new FormData(ev.target),kind=f.get('kind'),date=f.get('date'),time=f.get('time'),next=O.clone(state),i=O.clone(old);i.stages[dueEditing.stage].due={kind,value:kind==='date'?date:date+'T'+time+':00+09:00',certainty:f.get('certainty')};i.revision++;const errors=O.validateItem(i,state.accounts);if(errors.length){$('due-error').textContent=errors.join('\n');$('due-error').classList.remove('hidden');return;}next.items[next.items.findIndex(x=>x.id===i.id)]=i;persist(next);dueEditing=null;$('due-editor').close();render();toast('日程を保存しました');}
+function saveDue(ev){ev.preventDefault();if(!dueEditing)throw Error('日程の対象を確認できません');const old=state.items.find(i=>i.id===dueEditing.id);if(!old||old.revision!==dueEditing.revision)throw Error('編集中に版が変わりました。閉じて再度開いてください');const f=new FormData(ev.target),kind=f.get('kind'),date=f.get('date'),time=f.get('time'),next=O.clone(state),i=O.clone(old),savedId=old.id;i.stages[dueEditing.stage].due={kind,value:kind==='date'?date:date+'T'+time+':00+09:00',certainty:f.get('certainty')};i.revision++;const errors=O.validateItem(i,state.accounts);if(errors.length){$('due-error').textContent=errors.join('\n');$('due-error').classList.remove('hidden');return;}next.items[next.items.findIndex(x=>x.id===i.id)]=i;persist(next);dueEditing=null;$('due-editor').close();render();const focus=document.querySelector('#map-detail [data-map-item="'+savedId+'"] [data-action="edit-due"]')||$('map-detail');focus?.focus({preventScroll:true});toast('日程を保存しました');}
 function keepDialogFocus(ev){if(ev.key!=='Tab')return;const dialog=['due-editor','editor'].map($).find(d=>d.open);if(!dialog)return;const nodes=[...dialog.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length);if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus();}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus();}else if(!dialog.contains(document.activeElement)){ev.preventDefault();first.focus();}}
 function saveEditor(ev){ev.preventDefault();const f=new FormData(ev.target),i=O.clone(editing);for(const k of ['title','accountId','certainty','sourceId','sourceRef','referenceVideo','referenceAsset','batch','note','scriptBody'])i[k]=String(f.get(k)||'').trim();for(const s of O.STAGES){const kind=f.get(s+'-kind'),date=f.get(s+'-date'),time=f.get(s+'-time');i.stages[s]={...i.stages[s],status:f.get(s+'-status'),owner:f.get(s+'-owner'),evidence:String(f.get(s+'-evidence')||'').trim(),due:{kind,value:kind==='none'?'':kind==='date'?date:date+'T'+time+':00+09:00',certainty:f.get(s+'-certainty')}};const h={...i.stages[s].handoff,version:String(f.get(s+'-version')||'').trim(),step:f.get(s+'-step')||'unconfirmed',verification:f.get(s+'-verification')||'unconfirmed',checkedOn:f.get(s+'-checkedOn')||''};if(i.stages[s].handoff||h.version||h.step!=='unconfirmed'||h.verification!=='unconfirmed'||h.checkedOn)i.stages[s].handoff=h;}
  let candidate=O.revise(editing,i);if(i.scriptBody===editing.scriptBody&&candidate.stages.script.status==='approved')candidate.scriptApprovedVersion=candidate.scriptVersion;
  // A changed manuscript must be reviewed in a subsequent explicit save.
  const errors=O.validateItem(candidate,state.accounts);if(errors.length){$('editor-error').textContent=errors.join('\n');$('editor-error').classList.remove('hidden');$('editor-error').scrollIntoView({block:'nearest'});return;}
- const next=O.clone(state),idx=next.items.findIndex(x=>x.id===candidate.id);if(idx<0)next.items.push(candidate);else {if(next.items[idx].revision!==editing.revision)throw Error('編集中に版が変わりました');next.items[idx]=candidate;}persist(next);$('editor').close();render();toast('この端末に保存しました');}
+ const next=O.clone(state),idx=next.items.findIndex(x=>x.id===candidate.id);if(idx<0)next.items.push(candidate);else {if(next.items[idx].revision!==editing.revision)throw Error('編集中に版が変わりました');next.items[idx]=candidate;}persist(next);$('editor').close();render();const focus=document.querySelector('#map-detail [data-map-item="'+candidate.id+'"] [data-action="edit"]')||$('map-detail');focus?.focus({preventScroll:true});toast('この端末に保存しました');}
 function goto(p){if(page==='script'&&$('brief-theme'))readBrief();document.querySelector('.mobile-more')?.removeAttribute('open');const changed=p!==page;page=p;render();if(changed)window.scrollTo(0,0);$('main').querySelector('h1')?.focus({preventScroll:true});}
 function action(a,id,stage){
  if(a==='page')return goto(id);if(a==='new')return openEditor();if(a==='edit')return openEditor(id,stage||'',false);if(a==='edit-due')return openDueEditor(id,stage);if(a==='export')return exportState();if(a==='close')return $('editor').close();if(a==='close-due')return $('due-editor').close();
+ if(a==='map-select'){mapReturnFocus={accountId:id,stage,bucket:'active'};mapSelection={...mapReturnFocus};mapVisible=12;filters.query='';render();$('map-detail')?.focus();$('map-detail')?.scrollIntoView({block:'start'});return;}
+ if(a==='map-bucket'){mapReturnFocus={accountId:id,stage,bucket:stage};mapSelection={...mapReturnFocus};mapVisible=12;filters.query='';render();$('map-detail')?.focus();$('map-detail')?.scrollIntoView({block:'start'});return;}
+ if(a==='map-close'){const target=mapReturnFocus;mapSelection=null;filters.query='';render();const selector=target?.bucket==='active'?'[data-action="map-select"][data-id="'+target.accountId+'"][data-stage="'+target.stage+'"]':'[data-action="map-bucket"][data-id="'+(target?.accountId||'')+'"][data-stage="'+(target?.stage||'')+'"]';document.querySelector(selector)?.focus();return;}
+ if(a==='more-map'){const firstNew=mapVisible;mapVisible+=12;render();const row=document.querySelectorAll('#map-detail [data-map-item]')[firstNew];row?.focus({preventScroll:true});row?.scrollIntoView({block:'center'});return;}
  if(a==='dashboard-mode'){dashboardMode=id;dashboardLimits={};render();return;}
  if(a==='more-account'){dashboardLimits[id]=(dashboardLimits[id]||5)+10;render();return;}
- if(a==='more-flow'){flowVisible+=50;render();return;}
+ if(a==='more-flow'){flowVisible+=12;render();return;}
  if(a==='more-notify'){notifyExcludedLimit+=20;render();return;}
  if(a==='source-edit'){const s=source(id);sourceEditing=id;const f=$('source-form');for(const k of ['id','label','ref','scope'])f.elements[k].value=s[k]||'';f.elements.id.readOnly=true;f.elements.verified.checked=false;f.scrollIntoView({block:'start'});f.elements.scope.focus();toast('元資料を実際に確認してから、範囲と照合結果を保存してください');return;}
  if(a==='prompt')return prompt();if(a==='save-brief'){readBrief();const n=O.clone(state);n.brief=scriptBrief;persist(n);return toast('入力を保存しました');}
@@ -841,7 +826,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button[data-ac
 document.addEventListener('keydown',keepDialogFocus);
 document.addEventListener('submit',ev=>{ev.preventDefault();try{if(ev.target.id==='editor-form')return saveEditor(ev);if(ev.target.id==='due-form')return saveDue(ev);if(ev.target.id==='brief-form'){scriptResult=O.draft(readBrief());$('script-result').innerHTML=renderScript(scriptResult);return;}if(ev.target.id==='source-form'){const f=new FormData(ev.target),n=O.clone(state),id=f.get('id');const previous=n.sources.find(s=>s.id===id);if(previous&&sourceEditing!==id)throw Error('同じ出典IDは登録済みです');const entry={id,label:f.get('label'),ref:f.get('ref'),scope:f.get('scope'),status:f.has('verified')?'verified':'limited',lastCheckedAt:new Date().toISOString(),recordedAt:previous?previous.recordedAt:new Date().toISOString(),verificationMethod:'本人による手動照合'};if(previous)n.sources[n.sources.indexOf(previous)]=entry;else n.sources.push(entry);persist(n);sourceEditing=null;render();return toast('手動の照合結果を保存しました');}if(ev.target.id==='accounts-form'){const f=new FormData(ev.target),n=O.clone(state);n.accounts.forEach(a=>{a.label=String(f.get('label-'+a.id)).trim();a.identity=f.get('identity-'+a.id);});persist(n);render();return toast('呼称の照合結果を保存しました');}}catch(e){if(ev.target.id==='editor-form'){$('editor-error').textContent=e.message;$('editor-error').classList.remove('hidden');}else if(ev.target.id==='due-form'){$('due-error').textContent=e.message;$('due-error').classList.remove('hidden');}else toast(e.message);}});
 document.addEventListener('change',async ev=>{try{if(ev.target.name==='accountId'&&ev.target.form?.id==='editor-form')$('editor-account-guide').innerHTML=accountGuide(ev.target.value);if(ev.target.id==='account-filter'){filters.account=ev.target.value;render();}if(ev.target.id==='status-filter'){filters.status=ev.target.value;render();}if(ev.target.id==='claim-filter'){filters.claim=ev.target.value;render();}if(ev.target.id==='dashboard-mode-select'){dashboardMode=ev.target.value;dashboardLimits={};render();}if(ev.target.dataset.dueKind){const s=ev.target.dataset.dueKind,form=$('editor-form'),v=ev.target.value;const date=form.elements[s+'-date'],time=form.elements[s+'-time'];date.disabled=v==='none';date.required=v!=='none';time.disabled=v!=='time';time.required=v==='time';}if(ev.target.hasAttribute('data-quick-due-kind')){const time=$('due-form').elements.time;time.disabled=ev.target.value!=='time';time.required=ev.target.value==='time';}if(ev.target.id==='import-file'){const f=ev.target.files[0];if(!f)return;if(f.size>2000000)throw Error('ファイルは2MB以下');$('import-text').value=await f.text();pending=null;restorePending=null;$('import-preview').textContent='差分をプレビューしてください';}}catch(e){toast(e.message);}});
-document.addEventListener('input',ev=>{if(ev.target.id==='search'||ev.target.id==='dashboard-search'){const id=ev.target.id,pos=ev.target.selectionStart;filters.query=ev.target.value;render();$(id).focus();$(id).setSelectionRange(pos,pos);}if(ev.target.id==='import-text'){pending=null;restorePending=null;$('import-preview').textContent='内容が変わりました。再プレビューしてください';}});
+document.addEventListener('input',ev=>{if(['search','dashboard-search','map-search'].includes(ev.target.id)){const id=ev.target.id,pos=ev.target.selectionStart;filters.query=ev.target.value;render();$(id)?.focus();$(id)?.setSelectionRange(pos,pos);}if(ev.target.id==='import-text'){pending=null;restorePending=null;$('import-preview').textContent='内容が変わりました。再プレビューしてください';}});
 window.addEventListener('storage',ev=>{if(ev.key===KEY)toast('別のタブで保存されました。再読込して最新の版を開いてください');});
 $('editor').addEventListener('close',()=>{if(editorReturnFocus?.isConnected)editorReturnFocus.focus();editorReturnFocus=null;});
 $('due-editor').addEventListener('close',()=>{if(editorReturnFocus?.isConnected)editorReturnFocus.focus();editorReturnFocus=null;dueEditing=null;});
