@@ -1029,11 +1029,80 @@ main:has(.office-home) { padding: 26px clamp(16px, 3.2vw, 58px) 34px; }
 .office-dialog-body button { max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
 .office-roster button { min-width: 0; }
 .office-job > span { grid-template-columns: minmax(0,1fr); }
+
+/* Staffing overlay: permanent roles and current work stay separate signals. */
+.office-avatar { position: relative; border-bottom: 3px solid #6a6a6a; }
+.office-avatar::before { content:""; position:absolute; z-index:2; top:8%; left:17%; width:24%; height:8%; border:1px solid #fff; border-radius:2px; background:#1f5fae; box-shadow:0 1px 2px #0005; }
+.office-avatar.char-variant-1::before { left:58%; width:18%; height:18%; border-radius:50%; background:#ea7418; }
+.office-avatar.char-variant-2::before { top:19%; left:8%; width:11%; height:34%; border-radius:1px; background:#f0a13c; }
+.office-avatar.char-variant-3::before { top:7%; left:35%; width:30%; height:6%; border-radius:50%; background:#596572; }
+.office-avatar.char-variant-4::before { top:28%; left:70%; width:12%; height:12%; transform:rotate(45deg); background:#1769b5; }
+.office-avatar.char-variant-5::before { top:11%; left:11%; width:10%; height:10%; border-radius:50%; background:#e77820; }
+.office-avatar::after { position: absolute; right: -6px; bottom: -3px; display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid #fff; border-radius: 50%; background: #303030; color: #fff; box-shadow: 0 1px 3px #0005; font: 800 11px/1 var(--font-sans); }
+.char-tool-clipboard::after { content: '✓'; }.char-tool-pen::after { content: '✎'; }.char-tool-timeline::after { content: '▦'; }
+.char-tool-headphones::after { content: '◉'; }.char-tool-compass::after { content: '⌖'; }
+.char-tool-camera::after { content: '●'; }.char-tool-publish::after { content: '↗'; }.char-tool-review::after { content: '◇'; }
+.char-tone-blue { border-bottom-color: var(--blue-dark); }.char-tone-blue::after { background: var(--blue-dark); }
+.char-tone-orange { border-bottom-color: var(--orange-dark); }.char-tone-orange::after { background: var(--orange-dark); }
+.char-tone-sky { border-bottom-color: #397b9b; }.char-tone-sky::after { background: #397b9b; }
+.staff-roster { right: 2%; bottom: calc(40px + 3%); width: 61%; display: grid; grid-template-columns: repeat(auto-fit,minmax(38px,1fr)); align-items: end; gap: 2px; }
+.staff-roster .roster-label { grid-column: 1/-1; justify-self: end; margin-bottom: -2px; padding: 1px 5px; border: 1px solid #7f9ab7; border-radius: 3px; background: rgb(255 255 255/.94); color: var(--blue-dark); font-size: 9px; font-weight: 800; }
+.staff-roster .staff-person { max-width: 100%; min-width: 38px; }
+.staff-roster .staff-person > span { display:flex; flex-direction:column; min-width: 0; width: 100%; padding: 2px 3px; }
+.staff-roster .staff-person > span small,.staff-roster .staff-person > span b { text-align: center; }
+.staff-roster .staff-person > span b { font-size:11px; }
+.staff-roster .staff-person > span small { order:-1; color:#69717a; font-size:8px; }
+.staff-roster.count-4 .office-avatar,.staff-roster.count-5 .office-avatar,.staff-roster.count-6 .office-avatar { width: clamp(31px,3.1vw,48px); }
+.staff-team-open { display: none; }
+.desk-owner { display: flex; align-items: center; gap: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #4a4a4a; font-size: 10px; font-weight: 650; }
+.desk-owner .office-icon { width: 11px; height: 11px; }
+.staff-heading-person { display:flex; align-items:center; gap:10px; }
+.staff-heading-person .office-avatar { flex:none; width:42px; }
+.staff-heading-person > span { display:grid; gap:1px; }
+.staff-heading-person > span small { color:#626b75; font-size:11px; }
+.staff-role-section { display: grid; gap: 6px; margin-top: 15px; }
+.staff-role-section h3 { margin: 0 0 2px; font-size: 17px; }
+.staff-role-card { padding: 9px 10px; border-left: 3px solid var(--blue-dark); background: #f6f7f8; }
+.staff-role-card.scope-recent,.staff-role-card.scope-specific { border-left-color:var(--orange); background:#fff9f3; }
+.staff-role-card.scope-past,.staff-role-card.status-candidate { border-left-color: #888; background: #f7f7f7; }
+.staff-role-card header { display: flex; justify-content: space-between; gap: 8px; }
+.staff-role-card header span { flex: none; color: var(--blue-dark); font-size: 11px; font-weight: 800; }
+.staff-role-card.scope-past header span,.staff-role-card.status-candidate header span { color: #666; }
+.staff-role-card p { margin: 5px 0 2px; color: #333; font-size: 12px; }
+.staff-role-card small { display: block; overflow-wrap: anywhere; color: #646464; font-size: 10px; }
+.staff-role-card details { margin-top:5px; }
+.staff-role-card details summary { color:#4e5c6c; font-size:11px; font-weight:700; cursor:pointer; }
+.staff-role-card .task-ref { display:inline-block; margin-top:4px; color:var(--blue-dark); font-size:11px; }
+.staff-role-card em { display: inline-block; margin-top: 5px; padding: 2px 5px; border-radius: 3px; background: var(--blue-soft); color: var(--blue-dark); font-size: 10px; font-style: normal; font-weight: 750; }
+.staff-image-note { margin:14px 0 0; color:#6a6a6a; font-size:10px; }
+.staffing-import-panel { margin-bottom: 18px; }
+.staffing-entry { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px; }
+.staffing-entry h2,.staffing-entry p { margin-block:0 5px; }
+.staffing-row > p { margin-block: 5px; }
+.staffing-default-preview { margin: 6px 0; padding-left: 20px; color: #424242; font-size: 12px; }
+.staffing-source { display: grid; gap: 2px; padding: 8px 0; border-top: 1px solid #ddd; }
+.staffing-source span,.staffing-source small { overflow-wrap: anywhere; color: #555; font-size: 11px; }
+@media(max-width:580px) {
+  .staffing-entry { align-items:stretch; flex-direction:column; }
+  .staff-roster { right: 1%; bottom: 2%; width: 45%; display: flex; align-items: flex-end; justify-content: flex-end; }
+  .staff-roster .roster-label,.staff-roster .staff-person { display: none; }
+  .staff-team-open { display: grid; justify-items: center; min-width: 72px; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--blue-dark); font-size: 10px; }
+  .staff-team-faces { display: flex; flex-wrap: nowrap; align-items:end; justify-content: center; max-width: 82px; }
+  .staff-team-member { display:grid; justify-items:center; min-width:26px; }
+  .staff-team-member small { overflow:hidden; width:26px; padding:1px; border:1px solid #8ea2b8; border-radius:2px; background:#fff; color:#222; font-size:10px; line-height:1.05; text-overflow:ellipsis; white-space:nowrap; }
+  .staff-team-faces .office-avatar { width: 19px; }
+  .staff-roster.count-4 .staff-team-faces { display:grid; grid-template-columns:repeat(2,29px); gap:1px 3px; }
+  .staff-roster.count-4 .staff-team-member { min-width:29px; }
+  .staff-team-open b { padding: 2px 4px; border: 1px solid #7f9ab7; border-radius: 3px; background: #fff; }
+  .office-avatar::after { right: -4px; width: 15px; height: 15px; font-size: 9px; }
+  .desk-owner { font-size: 9px; }
+}
 @media(max-width:340px) {
   .desk-pin { left: 3%; width: 43%; max-width: 43%; }
   .vacant-seat { right: 3%; width: 45%; max-width: 45%; min-width: 44px; padding-inline: 2px; }
   .vacant-seat small { display: none; }
   .room-people, .room-people.several { right: 3%; width: 45%; }
+  .room-people.staff-roster { right:1%; width:45%; }
   .room-people .person-spot { max-width: 100%; min-width: 44px; }
   .room-people .person-spot > span { min-width: 0; max-width: 100%; }
 }
@@ -1255,6 +1324,103 @@ main:has(.office-home) { padding: 26px clamp(16px, 3.2vw, 58px) 34px; }
     if(meta.sourceRecords!==undefined){if(!Array.isArray(meta.sourceRecords)||meta.sourceRecords.length<2||meta.sourceRecords.length>20)errors.push('統合元の記録が不正です');else for(const r of meta.sourceRecords)if(!r||!safeText(r.sheetKey)||!safeText(r.tabTitle)||!Number.isInteger(r.rowNumber)||r.rowNumber<1||!safeText(r.sourceUrl)||!safeText(r.sourceClaim||''))errors.push('統合元の記録が不正です');}
     return [...new Set(errors)];
   }
+  const STAFF_ROLES={coordinator:'アカウント統括',operations:'全体進行・割当',script:'台本作成者',reviewer:'編集確認',editor:'編集担当'};
+  const STAFF_STATUS={confirmed:'根拠確認済み',candidate:'候補・未確定'};
+  const STAFF_SCOPES={continuing:'継続担当',recent:'最近の実績',past:'過去実績',specific:'特定投稿の割当'};
+  const STAFF_ASSIGNMENT_STATES={assigned:'割当確認',submitted:'提出確認',completed:'完了記録',unknown:'状態未確認'};
+  const STAFF_TO_DEFAULT={script:'scriptCreator',reviewer:'editReviewer',editor:'editor'};
+  const STAFF_TOOLS=['clipboard','pen','timeline','headphones','compass','camera','publish','review'];
+  const STAFF_TONES=['blue','orange','slate','sky'];
+  function safeStaffSourceRef(value){return safeText(value||'')&&!!value.trim()&&value.length<=2000&&!/^\s*(?:javascript|data|vbscript):/i.test(value);}
+  function validateStaffPerson(person,accounts){
+    if(!person||typeof person!=='object'||Array.isArray(person))throw Error('担当名簿の人物が不正です');
+    if(!/^[A-Za-z0-9._:-]{1,80}$/.test(person.id||''))throw Error('人物IDは英数字・記号で1〜80文字にしてください');
+    if(!safeText(person.displayName||'')||!person.displayName.trim()||person.displayName.length>80)throw Error(person.id+': 表示名が不正です');
+    if(!safeText(person.shortLabel||'')||!person.shortLabel.trim()||person.shortLabel.length>20)throw Error(person.id+': 室内用の短い表示名が必要です');
+    if(person.disambiguator!==undefined&&(!safeText(person.disambiguator)||!person.disambiguator.trim()||person.disambiguator.length>40))throw Error(person.id+': 同姓同名の識別ラベルが不正です');
+    if(!Array.isArray(person.aliases)||person.aliases.length>10||person.aliases.some(x=>!safeText(x)||!x.trim()||x.length>80))throw Error(person.id+': 別名が不正です');
+    const c=person.character;
+    if(!c||typeof c!=='object'||Array.isArray(c)||!STAFF_TOOLS.includes(c.tool)||!STAFF_TONES.includes(c.tone)||!safeText(c.note||'')||(c.note||'').length>120)throw Error(person.id+': キャラクターデザインが不正です');
+    if(!Array.isArray(person.roles)||person.roles.length>50)throw Error(person.id+': 役割が不正です');
+    const roleIds=new Set();
+    for(const r of person.roles){
+      if(!r||typeof r!=='object'||Array.isArray(r)||!/^[A-Za-z0-9._-]{1,100}$/.test(r.id||'')||roleIds.has(r.id))throw Error(person.id+': 役割IDが不正または重複しています');
+      roleIds.add(r.id);
+      if(!accounts.some(a=>a.id===r.accountId)||!STAFF_ROLES[r.role]||!STAFF_STATUS[r.status]||!['continuing','recent','past'].includes(r.scope))throw Error(person.id+': 対象・役割・範囲・確定状態が不正です');
+      if(!safeStaffSourceRef(r.sourceRef))throw Error(person.id+': 役割の根拠が必要です');
+      if(!safeText(r.observedAt||'')||Number.isNaN(Date.parse(r.observedAt)))throw Error(person.id+': 根拠の確認時刻が不正です');
+      if(!safeText(r.evidence||'')||(r.evidence||'').length>500)throw Error(person.id+': 根拠要約が不正です');
+      if(r.defaultForWork!==undefined&&typeof r.defaultForWork!=='boolean')throw Error(person.id+': 既定担当の指定が不正です');
+      if(r.defaultForWork&&(r.status!=='confirmed'||r.scope!=='continuing'||r.role==='operations'))throw Error(person.id+': 候補・実績・特定割当を既定担当にはできません');
+    }
+    return clone(person);
+  }
+  function validateStaffAssignment(a,accounts,people){
+    if(!a||typeof a!=='object'||Array.isArray(a)||!/^[A-Za-z0-9._:-]{1,100}$/.test(a.id||''))throw Error('特定投稿の割当IDが不正です');
+    if(!people.some(p=>p.id===a.personId))throw Error(a.id+': 存在しないpersonIdです');
+    if(!accounts.some(x=>x.id===a.accountId)||!['script','reviewer','editor'].includes(a.role)||a.scope!=='specific'||!STAFF_STATUS[a.status]||!STAFF_ASSIGNMENT_STATES[a.workState])throw Error(a.id+': 特定投稿の割当内容が不正です');
+    if(!Array.isArray(a.taskRefs)||!a.taskRefs.length||a.taskRefs.length>30||a.taskRefs.some(x=>!safeText(x)||!x.trim()||x.length>120))throw Error(a.id+': 特定投稿の参照が不正です');
+    if(!safeText(a.workSummary||'')||!a.workSummary.trim()||a.workSummary.length>500)throw Error(a.id+': 特定投稿の内容が不正です');
+    if(!safeStaffSourceRef(a.sourceRef))throw Error(a.id+': 特定投稿の根拠が必要です');
+    if(!safeText(a.observedAt||'')||Number.isNaN(Date.parse(a.observedAt)))throw Error(a.id+': 特定投稿の確認時刻が不正です');
+    return clone(a);
+  }
+  function validateStaffing(staffing,accounts){
+    if(staffing===undefined)return {schemaVersion:1,people:[],assignments:[]};
+    if(!staffing||staffing.schemaVersion!==1||!Array.isArray(staffing.people)||staffing.people.length>200||!Array.isArray(staffing.assignments||[])||(staffing.assignments||[]).length>400)throw Error('担当名簿の形式が不正です');
+    const people=staffing.people.map(p=>validateStaffPerson(p,accounts)),ids=people.map(p=>p.id);
+    if(new Set(ids).size!==ids.length)throw Error('人物IDが重複しています');
+    const nameGroups=new Map();for(const p of people){const rows=nameGroups.get(p.displayName)||[];rows.push(p);nameGroups.set(p.displayName,rows);}
+    for(const rows of nameGroups.values())if(rows.length>1&&(rows.some(p=>!p.disambiguator)||new Set(rows.map(p=>p.disambiguator)).size!==rows.length))throw Error('同じ表示名は人物ごとに異なる識別ラベルが必要です');
+    const assignments=(staffing.assignments||[]).map(a=>validateStaffAssignment(a,accounts,people));
+    if(new Set(assignments.map(a=>a.id)).size!==assignments.length)throw Error('特定投稿の割当IDが重複しています');
+    for(const p of people)if(!p.roles.length&&!assignments.some(a=>a.personId===p.id))throw Error(p.id+': 役割または特定投稿の割当が必要です');
+    const defaults=[];
+    for(const p of people)for(const r of p.roles)if(r.defaultForWork)defaults.push(r.accountId+'|'+r.role);
+    if(new Set(defaults).size!==defaults.length)throw Error('同じ部屋・役割の既定担当が重複しています');
+    return {schemaVersion:1,people,assignments};
+  }
+  function staffForAccount(state,accountId,{includeUnconfirmed=false}={}){
+    const staffing=state.staffing||{},assignments=staffing.assignments||[];
+    return (staffing.people||[]).map(person=>({person,roles:person.roles.filter(r=>r.accountId===accountId&&(includeUnconfirmed||r.status==='confirmed')&&r.scope!=='past'),assignments:assignments.filter(a=>a.personId===person.id&&a.accountId===accountId&&(includeUnconfirmed||a.status==='confirmed'))})).filter(x=>x.roles.length||x.assignments.length).sort((a,b)=>{
+      const rank=x=>x.roles.some(r=>r.scope==='continuing')?0:x.roles.some(r=>r.scope==='recent')?1:2,d=rank(a)-rank(b);return d||a.person.shortLabel.localeCompare(b.person.shortLabel,'ja')||a.person.id.localeCompare(b.person.id);
+    });
+  }
+  function staffingDefaultChanges(state,person){
+    const updates=[],conflicts=[];
+    for(const r of person.roles.filter(r=>r.status==='confirmed'&&r.scope==='continuing'&&r.defaultForWork)){
+      const account=state.accounts.find(a=>a.id===r.accountId);
+      const current=r.role==='coordinator'?account.coordinator:account.actionDefaults?.[STAFF_TO_DEFAULT[r.role]];
+      const row={accountId:r.accountId,role:r.role,person:person.displayName,sourceRef:r.sourceRef};
+      if(!current)updates.push(row);else if(current.person!==person.displayName)conflicts.push({...row,current:current.person});
+    }
+    return {updates,conflicts};
+  }
+  function staffingPreview(state,incoming){
+    if(!incoming||incoming.kind!=='sns-ops-staffing-package-v1'||incoming.datasetType!==state.datasetType||incoming.workspaceId!==state.workspaceId||!Array.isArray(incoming.people)||!Array.isArray(incoming.assignments||[])||!safeText(incoming.generatedAt||'')||Number.isNaN(Date.parse(incoming.generatedAt)))throw Error('対応する担当名簿パッケージではありません');
+    const normalized=validateStaffing({schemaVersion:1,people:incoming.people,assignments:incoming.assignments||[]},state.accounts),current=validateStaffing(state.staffing,state.accounts),byId=new Map(current.people.map(p=>[p.id,p]));
+    const rows=normalized.people.map(person=>{const old=byId.get(person.id),incomingAssignments=normalized.assignments.filter(a=>a.personId===person.id),oldAssignments=current.assignments.filter(a=>a.personId===person.id),defaults=staffingDefaultChanges(state,person),same=stable(old)===stable(person)&&stable(oldAssignments)===stable(incomingAssignments);return {kind:!old?'new':same?'same':'conflict',incoming:person,old:old?clone(old):null,incomingAssignments,oldAssignments,changes:old?[...Object.keys(person).filter(k=>stable(person[k])!==stable(old[k])),...(stable(oldAssignments)===stable(incomingAssignments)?[]:['特定投稿の割当'])]:['新しい人物'],defaultUpdates:defaults.updates,defaultConflicts:defaults.conflicts};});
+    rows.generatedAt=incoming.generatedAt;return rows;
+  }
+  function applyStaffing(state,preview,choices){
+    const x=clone(state),staff=validateStaffing(x.staffing,x.accounts),people=staff.people;let assignments=staff.assignments;
+    for(const row of preview){
+      if(choices[row.incoming.id]!=='incoming')continue;
+      const index=people.findIndex(p=>p.id===row.incoming.id),current=index<0?null:people[index];
+      const currentAssignments=assignments.filter(a=>a.personId===row.incoming.id);
+      if(stable(current)!==stable(row.old)||stable(currentAssignments)!==stable(row.oldAssignments||[]))throw Error('プレビュー後に名簿が変わりました。再比較してください');
+      const person=validateStaffPerson(row.incoming,x.accounts);if(index<0)people.push(person);else people[index]=person;
+      assignments=assignments.filter(a=>a.personId!==person.id).concat((row.incomingAssignments||[]).map(a=>validateStaffAssignment(a,x.accounts,[...people])));
+      for(const r of person.roles.filter(r=>r.status==='confirmed'&&r.scope==='continuing'&&r.defaultForWork)){
+        const account=x.accounts.find(a=>a.id===r.accountId),entry={person:person.displayName,sourceKind:'source',sourceRef:r.sourceRef};
+        if(r.role==='coordinator'){if(!account.coordinator)account.coordinator=entry;continue;}
+        const key=STAFF_TO_DEFAULT[r.role];if(!key)continue;
+        account.actionDefaults=account.actionDefaults||{};if(!account.actionDefaults[key])account.actionDefaults[key]=entry;
+      }
+    }
+    x.staffing={schemaVersion:1,people:people.sort((a,b)=>a.id.localeCompare(b.id)),assignments:assignments.sort((a,b)=>a.id.localeCompare(b.id)),lastPackageGeneratedAt:preview.generatedAt||''};
+    return validateState(x);
+  }
   function validateState(x){
     if(!x||x.schemaVersion!==1||!['production','demo'].includes(x.datasetType)||x.workspaceId!=='sns-ops-local-v1'||!Array.isArray(x.items)||!Array.isArray(x.accounts)||!Array.isArray(x.sources))throw Error('対応する運用データではありません');
     if(x.items.length>2000||x.accounts.length!==4||new Set(x.accounts.map(a=>a.id)).size!==4)throw Error('案件数または4アカウントの定義を確認してください');
@@ -1269,6 +1435,8 @@ main:has(.office-home) { padding: 26px clamp(16px, 3.2vw, 58px) 34px; }
     if(new Set(x.sources.map(s=>s.id)).size!==x.sources.length)throw Error('出典IDの重複');
     if(new Set(x.items.map(i=>i.id)).size!==x.items.length)throw Error('案件IDの重複');
     if(x.accountEvents!==undefined){if(!Array.isArray(x.accountEvents)||x.accountEvents.length>200)throw Error('関連依頼の形式が不正です');for(const e of x.accountEvents){const dueOk=e&&((typeof e.due==='string'&&(e.due==='unknown'||validDate(e.due)))||(Array.isArray(e.due)&&e.due.length>0&&e.due.length<=40&&e.due.every(validDate)));if(!e||typeof e!=='object'||Array.isArray(e)||!safeText(e.id||'')||!(e.id||'').trim()||!Array.isArray(e.accountIds)||!e.accountIds.length||e.accountIds.some(id=>!x.accounts.some(a=>a.id===id))||!Array.isArray(e.recordIds)||e.recordIds.some(id=>!safeText(id)||!id.trim()||id.length>120)||!safeText(e.kind||'')||!safeText(e.requestedBy||'')||!safeText(e.assignedTo||'')||!safeText(e.statusEvidence||'')||!safeText(e.observedAt||'')||Number.isNaN(Date.parse(e.observedAt))||!safeText(e.sourceRef||'')||!(e.sourceRef||'').trim()||!dueOk)throw Error('関連依頼の形式が不正です');}if(new Set(x.accountEvents.map(e=>e.id)).size!==x.accountEvents.length)throw Error('関連依頼IDの重複');}
+    validateStaffing(x.staffing,x.accounts);
+    if(x.staffing?.lastPackageGeneratedAt!==undefined&&(!safeText(x.staffing.lastPackageGeneratedAt)||Number.isNaN(Date.parse(x.staffing.lastPackageGeneratedAt))))throw Error('担当名簿の取込時刻が不正です');
     for(const i of x.items){const e=validateItem(i,x.accounts);if(e.length)throw Error(i.id+': '+e.join(' / '));if(!x.sources.some(s=>s.id===i.sourceId))throw Error('出典が未定義: '+i.id);}
     return clone(x);
   }
@@ -1333,7 +1501,7 @@ main:has(.office-home) { padding: 26px clamp(16px, 3.2vw, 58px) 34px; }
     warnings.push('機械検査は内容・成果・著作権・話者適合を保証しません');
     return {structuralPass:true,characters:chars,charactersPerSecond:Math.round(chars/x.duration*10)/10,warnings};
   }
-  return {STAGES,LABELS,STATUS,PRIMARY_SHEETS,ACTION_KINDS,DEFAULT_ROLE_KEYS,clone,stable,jstDay,validDate,validTime,dueMs,done,gate,next,freshness,timing,formatDue,scheduleStatus,sourceClaimMeaning,dashboardStatus,dashboardDue,scheduleSummary,productionOrder,recentScope,responsibility,nextHandoff,defaultRoleKey,withAccountDefault,latestActionRecord,sourceActionRecord,currentAction,validateItem,newItem,validateState,revise,importPreview,applyImport,notificationPreview,briefCheck,draft,scriptCheck};
+  return {STAGES,LABELS,STATUS,PRIMARY_SHEETS,ACTION_KINDS,DEFAULT_ROLE_KEYS,STAFF_ROLES,STAFF_STATUS,STAFF_SCOPES,STAFF_ASSIGNMENT_STATES,clone,stable,jstDay,validDate,validTime,dueMs,done,gate,next,freshness,timing,formatDue,scheduleStatus,sourceClaimMeaning,dashboardStatus,dashboardDue,scheduleSummary,productionOrder,recentScope,responsibility,nextHandoff,defaultRoleKey,withAccountDefault,latestActionRecord,sourceActionRecord,currentAction,validateItem,newItem,validateState,revise,importPreview,applyImport,staffForAccount,staffingPreview,applyStaffing,notificationPreview,briefCheck,draft,scriptCheck};
 });
 </script><script>window.OPS_DEMO=false;window.OPS_SEED={"schemaVersion":1,"datasetType":"production","workspaceId":"sns-ops-local-v1","revision":0,"accounts":[{"id":"a","label":"アカウントA","identity":"unconfirmed","note":"本人用データの取り込み後に照合"},{"id":"b","label":"アカウントB","identity":"unconfirmed","note":"本人用データの取り込み後に照合"},{"id":"c","label":"アカウントC","identity":"unconfirmed","note":"本人用データの取り込み後に照合"},{"id":"d","label":"アカウントD","identity":"unconfirmed","note":"本人用データの取り込み後に照合"}],"sources":[{"id":"sheet-import","label":"本人用シート取込","status":"limited","lastCheckedAt":null,"recordedAt":null,"ref":"取込JSON内の出典情報","scope":"公開版にはシートURLや行データを含めない"},{"id":"manual","label":"この端末での手入力","status":"limited","lastCheckedAt":null,"recordedAt":null,"ref":"ブラウザ内の入力","scope":"外部送信なし。確認できた内容だけを入力"}],"items":[],"brief":{}};</script><script>window.OPS_SAMPLE={
   "schemaVersion": 1,
@@ -1409,7 +1577,8 @@ window.createProductionOffice = function ({ O, E, getState, actionSort, itemActi
         const action = itemAction(item), status = O.dashboardStatus(item);
         return { item, action, stage: action.stage || 'unknown', wait: !!status.blocker, schedule: O.scheduleStatus(action.due) };
       });
-      return { account, index, scope, entries };
+      const pastStaff=(state.staffing?.people||[]).map(person=>({person,roles:person.roles.filter(role=>role.accountId===account.id&&role.scope==='past'&&role.status==='confirmed')})).filter(x=>x.roles.length);
+      return { account, index, scope, entries, staff: O.staffForAccount(state, account.id), pastStaff };
     });
   }
 
@@ -1422,14 +1591,25 @@ window.createProductionOffice = function ({ O, E, getState, actionSort, itemActi
     return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'));
   }
 
-  function avatar(name) {
+  function avatar(subject) {
+    const person=typeof subject==='string'?null:subject,name=person?.displayName||String(subject),key=person?.id||name,tool=person?.character?.tool||'review',tone=person?.character?.tone||'slate';
     let hash = 0;
-    for (const c of name) hash = (Math.imul(31, hash) + c.codePointAt(0)) >>> 0;
-    return '<i aria-hidden="true" class="office-avatar face-' + hash % 4 + '"></i>';
+    for (const c of key) hash = (Math.imul(31, hash) + c.codePointAt(0)) >>> 0;
+    return '<i aria-hidden="true" class="office-avatar face-' + hash % 4 + ' char-variant-'+hash%6+' char-tool-'+tool+' char-tone-'+tone+'"></i>';
   }
+  function personName(person,short=false){return (short?person.shortLabel:person.displayName)+(person.disambiguator?'（'+person.disambiguator+'）':'');}
 
   const stageLabels={script:'台本',shoot:'撮影',edit:'編集',post:'投稿',unknown:'不明'};
   function personSpots(room) {
+    if(room.staff.length){
+      const spots=room.staff.map(({person,roles,assignments})=>{
+        const roleText=[...new Set([...roles.map(r=>O.STAFF_ROLES[r.role]),...assignments.map(a=>O.STAFF_ROLES[a.role])])].join('・');
+        const scopeText=roles.some(r=>r.scope==='continuing')?'継続':roles.some(r=>r.scope==='recent')?'最近実績':'特定投稿';
+        return '<button type="button" class="person-spot staff-person scope-'+scopeText+'" data-action="office-person" data-id="'+E(room.account.id)+'" data-stage="staff" data-person="'+E(person.displayName)+'" data-person-id="'+E(person.id)+'" aria-label="'+E(scopeText+'・'+roleText+'・'+personName(person)+'の役割と担当案件を見る')+'">'+avatar(person)+'<span><b>'+E(personName(person,true))+'</b><small>'+E(scopeText)+'</small></span></button>';
+      });
+      const team='<button type="button" class="staff-team-open" data-action="office-room" data-id="'+E(room.account.id)+'" aria-label="'+E(room.account.label+'の担当メンバー '+room.staff.length+'人を見る')+'"><span class="staff-team-faces" aria-hidden="true">'+room.staff.map(({person})=>'<span class="staff-team-member">'+avatar(person)+'<small>'+E(personName(person,true))+'</small></span>').join('')+'</span><b>担当 '+room.staff.length+'人</b></button>';
+      return '<div class="room-people staff-roster count-'+Math.min(spots.length,6)+'"><span class="roster-label">担当メンバー</span>'+spots.join('')+team+'</div>';
+    }
     const owners = grouped(room.entries, e => e.action.person);
     if (!owners.length) {
       if (!room.entries.length) return '';
@@ -1440,7 +1620,7 @@ window.createProductionOffice = function ({ O, E, getState, actionSort, itemActi
     const spots = visiblePeople.map(([name]) =>
       '<button type="button" class="person-spot ' + kind + '" data-action="office-person" data-id="' + E(room.account.id) +
       '" data-stage="' + kind + '" data-person="' + E(name) + '" aria-label="' + E(role + '・' + name + 'の案件を見る') + '">' +
-      avatar(name) + '<span><small>' + role + '</small><b>' + E(name) + '</b></span></button>'
+      avatar(name) + '<span><small>今の仕事</small><b>' + E(name) + '</b></span></button>'
     );
     const team = owners.length > 1 ? '<button class="team-count" data-action="office-team" data-id="' + E(room.account.id) + '"><span aria-hidden="true" class="team-faces">' + visiblePeople.map(([name])=>avatar(name)).join('') + '</span><span>担当 ' + owners.length + '人 ' + glyph('chevron') + '</span></button>' : '';
     return '<div class="room-people' + (visiblePeople.length > 1 ? ' several' : '') + '">' + spots.join('') + team + '</div>';
@@ -1464,7 +1644,7 @@ window.createProductionOffice = function ({ O, E, getState, actionSort, itemActi
     const dateLabel = !date ? '' : (focus.action.due.certainty==='plan' ? '計画 ' : '期限 ') + date;
     const timing = urgent ? ({late:'期限超過',today:'今日期限',soon:'期限'}[focus.schedule.kind] + ' ' + date) : [focus?.wait ? '待ち' : '',dateLabel].filter(Boolean).join('・');
     const pin = focus ? '<button data-office-point="desk" class="desk-pin' + (urgent || focus.wait ? ' priority-warning' : '') + '" data-action="edit-action" data-id="' + E(focus.item.id) + '" aria-label="' + E(account.label + 'の優先案件、' + itemTitle(focus.item) + '、' + focus.action.title + '、' + timing) +
-      '"><small>' + glyph('stage') + '次の仕事</small><b>' + E(focus.action.title) + '</b>' + (timing ? '<em>' + E(timing) + '</em>' : '') + '</button>' : '';
+      '"><small>' + glyph('stage') + '今の仕事</small><b>' + E(focus.action.title) + '</b><span class="desk-owner">' + glyph('user') + E(focus.action.person||'担当未設定') + '</span>' + (timing ? '<em>' + E(timing) + '</em>' : '') + '</button>' : '';
     return '<section class="room-unit" data-office-room="' + aid + '" aria-label="' + E(account.label) + 'の部屋"><div class="floor-room room-' + index % 4 + '">' +
       '<div class="room-scene" aria-hidden="true"></div><div class="room-heading"><button class="room-sign" data-action="office-room" data-id="' + aid + '"><i>' + E(account.id.toUpperCase()) + '</i><strong>' +
       E(account.label) + '</strong>' + glyph('chevron') + '</button><div class="room-alerts">' + exceptions + '</div></div>' + pin + personSpots(room) +
@@ -1504,7 +1684,7 @@ window.createProductionOffice = function ({ O, E, getState, actionSort, itemActi
     return '<div class="office-home"><header class="office-heading"><div><h1 tabindex="-1">制作フロア</h1><p>部屋を選んで、担当と仕事を確認。</p></div><button class="office-add" type="button" data-action="new">' + glyph('plus') + '案件を追加</button></header>' + firstWork(all) +
       '<div class="office-workspace"><section class="office-map"><div class="floor-toolbar"><h2>' + glyph('floor') + 'フロアマップ</h2><div class="floor-metrics"><span>現在の仕事 <b>' + rows.length + '</b></span><span class="' + (wait ? 'attention' : '') + '">待ち <b>' + wait + '</b></span><span class="' + (late ? 'attention' : '') + '">期限超過 <b>' + late + '</b></span></div></div>' +
       '<div class="floor-frame"><div class="floor-pair">' + all.slice(0,2).map(roomPlan).join('') + '</div>' + board + '<div class="floor-pair">' + all.slice(2).map(roomPlan).join('') + '</div></div>' +
-      '<div class="floor-key"><span>' + glyph('stage') + '「次」で優先案件を開く</span><span>' + glyph('user') + '部屋名から工程・担当の一覧へ</span><small>画像はイメージです</small></div></section>' +
+      '<div class="floor-key"><span>' + glyph('stage') + '机＝今の仕事</span><span>' + glyph('user') + '人物＝継続・最近実績・特定投稿</span><span>✓ 統括・✎ 台本・▦ 編集</span><small>画像はイメージです</small></div></section>' +
       '<aside class="priority-rail"><header><h2>先に見る仕事</h2><p>各部屋の「次」と同じ案件です。</p></header>' + all.map(priority).join('') + '</aside></div></div>';
   }
 
@@ -1518,6 +1698,21 @@ window.createProductionOffice = function ({ O, E, getState, actionSort, itemActi
         return '<button class="office-job" data-action="office-person" data-id="'+E(r.account.id)+'" data-stage="owner" data-person="'+E(name)+'"><span><strong>'+E(name)+'</strong><small>'+E(roles.join('・'))+' / '+n+'件</small></span>'+glyph('chevron')+'</button>';
       }).join('');
       $('office-detail-content').innerHTML='<div class="office-dialog-heading"><div><p>'+E(r.account.label)+'の部屋</p><h2 tabindex="-1" id="office-detail-title">現在の作業担当</h2></div><button data-action="office-close" aria-label="担当一覧を閉じる">'+glyph('close')+'</button></div><div class="office-dialog-body">'+people+'</div>';
+      return;
+    }
+    if(kind==='staff'){
+      const state=getState(),person=state.staffing?.people?.find(p=>p.id===selection.personId||p.id===value);
+      if(!person)return;
+      const cross=!!selection.cross,names=new Set([person.displayName,...person.aliases]),sourceRooms=cross?all:[r];
+      const jobs=sourceRooms.flatMap(x=>x.entries.filter(e=>names.has(e.action.person)).map(e=>e.item));
+      const roles=person.roles.filter(role=>(cross||role.accountId===r.account.id));
+      const assignments=(state.staffing?.assignments||[]).filter(a=>a.personId===person.id&&(cross||a.accountId===r.account.id));
+      const controls='<div class="office-tabs"><button data-action="office-cross" data-id="local" aria-pressed="'+!cross+'">'+E(r.account.label)+'の部屋</button><button data-action="office-cross" data-id="all" aria-pressed="'+cross+'">全室</button></div>';
+      const roleCards=roles.map(role=>{const target=all.find(x=>x.account.id===role.accountId)?.account.label||role.accountId;return '<article class="staff-role-card scope-'+E(role.scope)+' status-'+E(role.status)+'"><header><strong>'+E(target+'・'+O.STAFF_ROLES[role.role])+'</strong><span>'+E(O.STAFF_SCOPES[role.scope])+'</span></header>'+(role.defaultForWork&&role.status==='confirmed'&&role.scope==='continuing'?'<em>未設定の既定へ接続</em>':'')+'<details><summary>根拠を見る</summary><p>'+E(role.evidence||'根拠要約なし')+'</p><small>'+E(role.sourceRef)+'</small></details></article>';}).join('');
+      const assignmentCards=assignments.map(a=>{const target=all.find(x=>x.account.id===a.accountId)?.account.label||a.accountId;return '<article class="staff-role-card staff-assignment-card scope-specific"><header><strong>'+E(target+'・'+O.STAFF_ROLES[a.role])+'</strong><span>'+E(O.STAFF_ASSIGNMENT_STATES[a.workState])+'</span></header><p>'+E(a.workSummary)+'</p><b class="task-ref">'+E(a.taskRefs.join('・'))+'</b><details><summary>根拠を見る</summary><small>'+E(a.sourceRef)+'</small><small>確認 '+E(a.observedAt)+'</small></details></article>';}).join('');
+      const jobRows=jobs.map(item=>{const a=itemAction(item),dates=a.due.kind==='none'?'期限未設定':O.formatDue(a.due);return '<button class="office-job" data-office-point="list" data-action="edit-action" data-id="'+E(item.id)+'"><span><small>'+E(all.find(x=>x.account.id===item.accountId).account.label+' · 今の仕事')+'</small><strong>'+E(itemTitle(item))+'</strong><span>'+E(a.title)+'</span><small>'+E(dates)+'</small></span>'+glyph('chevron')+'</button>';}).join('');
+      const marks=[...new Set([...roles.map(x=>O.STAFF_ROLES[x.role]),...assignments.map(x=>O.STAFF_ROLES[x.role])])].join('・');
+      $('office-detail-content').innerHTML='<div class="office-dialog-heading staff-dialog-heading"><div class="staff-heading-person">'+avatar(person)+'<span><p>'+E(r.account.label)+' / 役割と担当案件</p><h2 tabindex="-1" id="office-detail-title">'+E(personName(person))+'</h2><small>'+E(marks)+'</small></span></div><button data-action="office-close" aria-label="人物詳細を閉じる">'+glyph('close')+'</button></div><div class="office-dialog-body">'+controls+(roleCards?'<section class="staff-role-section"><h3>役割・実績</h3>'+roleCards+'</section>':'')+(assignmentCards?'<section class="staff-role-section"><h3>特定投稿の割当・実績</h3>'+assignmentCards+'</section>':'')+'<div class="office-list-head"><h3>アプリの今の仕事 <span>'+jobs.length+'件</span></h3></div>'+(jobRows||'<p class="office-empty">アプリ内の今の仕事はありません。継続担当や特定投稿の記録とは別です。</p>')+'<p class="staff-image-note">キャラクターは仕事道具で見分けるイメージです。実際の容姿や人格を表しません。</p></div>';
       return;
     }
     const title = kind === 'owner' || kind === 'author' ? value : r.account.label + 'の部屋';
@@ -1536,7 +1731,9 @@ window.createProductionOffice = function ({ O, E, getState, actionSort, itemActi
     const byPerson = kind === 'author' || kind === 'owner';
     const controls = byPerson ? '<div class="office-tabs"><button data-action="office-cross" data-id="local" aria-pressed="' + !cross + '">' + E(r.account.label) + 'の部屋</button><button data-action="office-cross" data-id="all" aria-pressed="' + !!cross + '">全室</button></div>' :
       '<div class="office-tabs">' + [['all','すべて'],...Object.entries(labels)].map(([stage,label]) => '<button data-action="office-stage" data-id="' + E(r.account.id) + '" data-stage="' + stage + '" aria-pressed="' + ((kind === 'room' && stage === 'all') || (kind === 'stage' && value === stage)) + '">' + E(label) + '</button>').join('') + '<button data-action="office-vacant" data-id="' + E(r.account.id) + '" aria-pressed="' + (kind === 'vacant') + '">担当未設定</button>'+[['wait','待ち'],['late','期限超過']].map(([k,t])=>'<button data-action="office-'+k+'" data-id="'+E(r.account.id)+'" aria-pressed="'+(kind===k)+'">'+t+'</button>').join('')+'</div>';
-    const people = !byPerson ? '<div class="office-roster">' + [['owner','作業担当',grouped(r.entries,e=>e.action.person)],['author','台本作成記録',grouped(r.scope.window,creatorOf)]].map(([key,role,list]) => list.length ? '<div><span>' + role + '</span>' + list.map(([name,count]) => '<button data-action="office-person" data-id="' + E(r.account.id) + '" data-stage="' + key + '" data-person="' + E(name) + '">' + E(name) + ' <small>' + count + '件</small></button>').join('') + '</div>' : '').join('') + '</div>' : '';
+    const staffButtons=r.staff.map(({person,roles,assignments})=>'<button data-action="office-person" data-id="'+E(r.account.id)+'" data-stage="staff" data-person="'+E(person.displayName)+'" data-person-id="'+E(person.id)+'">'+E(personName(person))+' <small>'+E([...roles.map(x=>O.STAFF_SCOPES[x.scope]+'・'+O.STAFF_ROLES[x.role]),...assignments.map(x=>'特定投稿・'+O.STAFF_ROLES[x.role])].join(' / '))+'</small></button>');
+    const pastButtons=r.pastStaff.map(({person,roles})=>'<button data-action="office-person" data-id="'+E(r.account.id)+'" data-stage="staff" data-person="'+E(person.displayName)+'" data-person-id="'+E(person.id)+'">'+E(personName(person))+' <small>'+E(roles.map(x=>O.STAFF_ROLES[x.role]).join('・'))+'</small></button>');
+    const people = !byPerson ? '<div class="office-roster">' + (staffButtons.length?'<div><span>担当メンバー</span>'+staffButtons.join('')+'</div>':'')+(pastButtons.length?'<div><span>過去実績</span>'+pastButtons.join('')+'</div>':'') + [['owner','今の仕事',grouped(r.entries,e=>e.action.person)],['author','台本作成記録',grouped(r.scope.window,creatorOf)]].map(([key,role,list]) => list.length ? '<div><span>' + role + '</span>' + list.map(([name,count]) => '<button data-action="office-person" data-id="' + E(r.account.id) + '" data-stage="' + key + '" data-person="' + E(name) + '">' + E(name) + ' <small>' + count + '件</small></button>').join('') + '</div>' : '').join('') + '</div>' : '';
     const configured = !byPerson ? '<details class="office-configuration"><summary>アカウント統括・役割別の既定担当</summary><dl><dt>統括</dt><dd>'+E(r.account.coordinator?.person||'未設定')+'</dd>'+
       Object.entries(roleLabels).map(([k,label])=>'<dt>'+E(label)+'</dt><dd>'+E(r.account.actionDefaults?.[k]?.person||'未設定')+'</dd>').join('')+'</dl><button data-action="office-roles" data-id="'+E(r.account.id)+'">担当管理を開く</button></details>' : '';
     const row = item => {
@@ -1571,7 +1768,7 @@ window.createProductionOffice = function ({ O, E, getState, actionSort, itemActi
       dialog.querySelectorAll('.office-job')[old]?.focus(); return;
     }
     if (action==='office-cross') selection.cross = id==='all';
-    else selection={ id,kind: action==='office-person' ? stage : action.slice(7), value: person || stage || '' };
+    else selection={ id,kind: action==='office-person' ? stage : action.slice(7), value: stage==='staff' ? el.dataset.personId : person || stage || '', personId: el.dataset.personId||'' };
     visible=12;
     const wasOpen=dialog.open;
     if (!wasOpen) origin={...el.dataset};
@@ -1589,7 +1786,7 @@ window.createProductionOffice = function ({ O, E, getState, actionSort, itemActi
 const R=window.OpsFieldRules;
 const O=window.Ops,E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const demo=!!window.OPS_DEMO,KEY=demo?'sns-ops-demo-v1':'sns-ops-personal-v1';
-let state=O.clone(window.OPS_SEED),page='today',filters={account:'all',query:'',owner:'all',due:'all',status:'all',claim:'all'},scopeMode='current',dashboardMode='active',dashboardLimits={},mapSelection=null,mapReturnFocus=null,mapVisible=12,flowVisible=12,notifyExcludedLimit=20,pending=null,restorePending=null,sourceEditing=null,scriptResult=null,scriptBrief={},editing=null,dueEditing=null,actionEditing=null,editorReturnFocus=null,storageGood=true,lastSaved='';
+let state=O.clone(window.OPS_SEED),page='today',filters={account:'all',query:'',owner:'all',due:'all',status:'all',claim:'all'},scopeMode='current',dashboardMode='active',dashboardLimits={},mapSelection=null,mapReturnFocus=null,mapVisible=12,flowVisible=12,notifyExcludedLimit=20,pending=null,staffingPending=null,restorePending=null,sourceEditing=null,scriptResult=null,scriptBrief={},editing=null,dueEditing=null,actionEditing=null,editorReturnFocus=null,storageGood=true,lastSaved='';
 const $=id=>document.getElementById(id),owner=s=>({self:'自分',unassigned:'担当未定','Xさん':'Xさん'})[s],account=id=>state.accounts.find(a=>a.id===id),source=id=>state.sources.find(s=>s.id===id);
 const DEFAULT_ROLE_LABELS={scriptCreator:'台本作成',scriptReviewer:'台本確認',shooter:'撮影',editor:'編集',editReviewer:'編集確認',poster:'投稿',postReviewer:'投稿確認'};
 const icon=(name)=>{const paths={rules:'<path d="M4 3h16v18H4zM8 7h8M8 12h8M8 17h5"/>',today:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M7 2v5m10-5v5M3 10h18m-13 5 3 3 5-5"/>',flow:'<path d="M4 5h16M4 12h16M4 19h16M8 3v4M14 10v4M18 17v4"/>',people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20c0-4 2-6 6-6s6 2 6 6M15 15c3 0 5 2 5 5"/>',script:'<path d="M14 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9M8 16l1-5L19 1l4 4-10 10-5 1z"/>',notify:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M9 21h6"/>',settings:'<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="8" cy="18" r="2" fill="currentColor"/>'};return '<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[name]+'</svg>';};
@@ -1663,7 +1860,7 @@ function peopleView(){
  for(const row of rows){const key=row.action.person||'未設定',entry=people.get(key)||{person:key,count:0,roles:new Set()};entry.count++;entry.roles.add(row.action.role);people.set(key,entry);}
  const cards=state.accounts.map((a,n)=>{const scope=scoped.byAccount[a.id],actions=scope.current.map(i=>itemAction(i)),assigned=actions.filter(x=>x.person).length,creators=new Map(),events=(state.accountEvents||[]).filter(e=>e.accountIds.includes(a.id));for(const i of scope.window){const name=i.recordAttribution?.scriptCreator||i.importMeta?.production?.scriptCreator;if(name)creators.set(name,(creators.get(name)||0)+1);}const eventRows=events.map(e=>'<p><strong>'+E(accountEventLabel(e))+'</strong> · '+E(e.statusEvidence)+(e.assignedTo?' · '+E(e.assignedTo):'')+'</p>').join('');return '<section class="people-account"><p class="eyebrow">'+String(n+1).padStart(2,'0')+'</p><h2>'+E(a.label)+'</h2><label>アカウント統括<input name="coordinator-'+E(a.id)+'" maxlength="80" value="'+E(a.coordinator?.person||'')+'" placeholder="未設定"></label><p>現在の担当設定 <strong>'+assigned+' / '+actions.length+'</strong></p><details><summary>台本作成記録</summary><p class="caption">現在担当ではありません。元シートの作成記録です。</p>'+(creators.size?[...creators].map(([name,count])=>'<span class="creator-count">'+E(name)+' '+count+'</span>').join(''):'<span class="caption">記録なし</span>')+'</details><details><summary>関連する依頼・保留 '+events.length+'</summary>'+(eventRows||'<p class="caption">記録なし</p>')+'<p class="caption">No対応のない一括依頼、特典期限、未承認案は現在アクションへ自動反映しません。</p></details></section>';}).join('');
  const defaults='<section class="role-defaults section-gap"><div class="panel-head"><div><h2>アカウント別の既定担当</h2><p class="caption">担当が未設定の案件だけに使います。案件ごとの指定と明示的な未設定は上書きしません。</p></div></div><div class="role-default-table"><div class="role-default-head"><span>役割</span>'+state.accounts.map(a=>'<strong>'+E(a.label)+'</strong>').join('')+'</div>'+O.DEFAULT_ROLE_KEYS.map(key=>'<div class="role-default-row"><strong>'+E(DEFAULT_ROLE_LABELS[key])+'</strong>'+state.accounts.map(a=>'<label><span>'+E(a.label)+' · '+E(DEFAULT_ROLE_LABELS[key])+'</span><input name="default-'+E(key)+'-'+E(a.id)+'" maxlength="80" value="'+E(a.actionDefaults?.[key]?.person||'')+'" placeholder="未設定"></label>').join('')+'</div>').join('')+'</div></section>';
- return head('担当管理','アカウント統括、役割ごとの既定担当、案件ごとの担当を分けて管理します。')+'<form id="people-form"><div class="people-account-grid">'+cards+'</div>'+defaults+'<div class="actions"><button class="primary" type="submit">担当設定を保存</button></div></form><section class="people-load section-gap"><div class="panel-head"><h2>現在のアクション担当</h2><span class="caption">直近30本の未完了＋手動新規</span></div><div class="people-load-grid">'+[...people.values()].sort((a,b)=>b.count-a.count||a.person.localeCompare(b.person)).map(p=>'<article><strong>'+E(p.person)+'</strong><b>'+p.count+'</b><span>'+E([...p.roles].join(' / '))+'</span></article>').join('')+'</div></section>';
+ return head('担当管理','アカウント統括、役割ごとの既定担当、案件ごとの担当を分けて管理します。')+'<section class="panel staffing-entry"><div><h2>チーム名簿</h2><p class="caption">継続担当・最近実績・特定投稿を分けて、専用の差分だけを取り込みます。現在 '+(state.staffing?.people?.length||0)+'人。</p></div>'+button('名簿の差分を取り込む','staffing-import','',true)+'</section><form id="people-form"><div class="people-account-grid">'+cards+'</div>'+defaults+'<div class="actions"><button class="primary" type="submit">担当設定を保存</button></div></form><section class="people-load section-gap"><div class="panel-head"><h2>現在のアクション担当</h2><span class="caption">直近30本の未完了＋手動新規</span></div><div class="people-load-grid">'+[...people.values()].sort((a,b)=>b.count-a.count||a.person.localeCompare(b.person)).map(p=>'<article><strong>'+E(p.person)+'</strong><b>'+p.count+'</b><span>'+E([...p.roles].join(' / '))+'</span></article>').join('')+'</div></section>';
 }
 function batches(items){const keys=[...new Set(items.filter(i=>i.batch).map(i=>i.batch))];if(!keys.length)return '';return '<section class="panel"><h2>まとめて撮影する</h2>'+keys.map(k=>'<div class="source-row"><h3>'+E(k)+'</h3>'+items.filter(i=>i.batch===k).map(i=>'<p class="caption">'+E(i.title)+' · '+E(O.gate(i,'shoot')||'撮影へ進めます')+' · '+E(O.formatDue(i.stages.shoot.due))+'</p>').join('')+'</div>').join('')+'</section>';}
 function scriptView(){return head('台本を作る','伝えたいことと素材から、フック・話す文・撮影画まで初稿にします。')+
@@ -1678,6 +1875,7 @@ function prompt(){const b=readBrief();const missing=O.briefCheck(b);if(missing.l
 function notificationCurrentState(){return {...state,items:O.recentScope(state).current};}
 function notifyView(){const p=O.notificationPreview(notificationCurrentState()),shown=p.excluded.slice(0,notifyExcludedLimit),remaining=p.excluded.length-shown.length;return head('通知プレビュー','直近の制作だけを、近い期限と遅れの確認候補にまとめます。')+'<div class="notice">実通知は停止中です。本人のマイチャット・自分への割当・既存通知との重複を確認できていません。</div><div class="two-col"><section class="panel"><div class="panel-head"><h2>自分宛のまとめ</h2>'+badge(p.included.length+'件','teal')+'</div><p class="caption">対象：直近の制作 / 自分の担当 / 確定した期限 / 今日から近い期限と遅れ / 新鮮な出典</p>'+(p.body?'<pre class="output">'+E(p.body)+'</pre>':empty('通知する内容はありません','未照合・期限なし・他の人の担当は、実通知の候補に含めません。空のまとめは送信しません。'))+'<div class="actions section-gap">'+button('検証用プレビューを書き出す','export-notice')+'</div><p class="caption section-gap">これは送信ボタンではありません。画面からChatworkへ通信する機能はありません。</p></section><aside><section class="panel notify-excluded"><div class="panel-head"><h2>通知に含めなかった案件</h2>'+badge(p.excluded.length+'件')+'</div>'+ (shown.map(i=>'<div class="source-row"><h3>'+E(i.title)+'</h3><p class="caption">'+E(i.reasons.join(' / '))+'</p>'+button('照合する','edit',i.id)+'</div>').join('')||'<p class="caption">対象はありません</p>')+(remaining?'<div class="account-more">'+button('残り'+remaining+'件を見る','more-notify')+'</div>':'')+'</section><section class="panel"><h2>将来の通知ルール</h2><p class="caption">1日1回の差分まとめを初期案にしています。同じ内容・同じ日の二重登録は防ぎ、送信結果が不明なら止めて照合します。</p><p class="caption">通知先：未確認<br>本番アダプター：無効<br>反復実行：未登録</p></section></aside></div>';}
 function settings(){return head('取り込み・設定','出典を確かめ、差分を見てから取り込みます。元のシートやChatworkは変更しません。')+
+ '<section id="staffing-import-panel" class="panel staffing-import-panel" tabindex="-1"><div class="panel-head"><div><h2>担当名簿の差分を取り込む</h2><p class="caption">継続担当・最近実績・特定投稿・過去を分けた専用パッケージです。案件や履歴は置き換えません。</p></div>'+badge((state.staffing?.people?.length||0)+'人')+'</div><div class="filebox"><label>名簿ファイル<input id="staffing-file" type="file" accept=".json,application/json"></label><p class="caption">選ぶと差分を自動で表示します。確認して「選んだ人物を取り込む」を押すまで保存しません。</p></div><details class="section-gap"><summary>JSONを貼り付ける（詳細入力）</summary><label>名簿JSON<textarea id="staffing-text" class="code" placeholder="{ &quot;kind&quot;: &quot;sns-ops-staffing-package-v1&quot;, &quot;people&quot;: [...], &quot;assignments&quot;: [...] }"></textarea></label><div class="actions">'+button('貼り付けたJSONをプレビュー','preview-staffing','',true)+'</div></details><div id="staffing-preview" class="section-gap">'+renderStaffingImport()+'</div><details><summary>名簿の取り込みで守ること</summary><p class="caption">継続担当と最近の実績、特定投稿の割当を分けて表示します。継続担当の既定は空の場合だけ接続し、既存の手動担当は上書きしません。単発納品・過去・候補を恒常担当や仕事中へ変えません。</p></details></section>'+ 
  '<div class="two-col"><div><section class="panel"><h2>スプシ・Chatworkの整理済みデータを取り込む</h2><p class="caption">書き出したJSON、または同梱の入力スキーマに沿うJSONを選びます。生のチャット本文・認証情報は入れないでください。</p><div class="filebox"><label>取込ファイル<input id="import-file" type="file" accept=".json,application/json"></label></div><label class="section-gap">JSONを貼り付け<textarea id="import-text" class="code" placeholder="{ &quot;schemaVersion&quot;: 1, &quot;datasetType&quot;: &quot;production&quot;, &quot;items&quot;: [...] }"></textarea></label><div class="actions">'+button('差分をプレビュー','preview-import','',true)+button('データを書き出す','export')+button('バックアップ全体を確認','preview-restore')+'</div><div id="import-preview" class="section-gap">'+(pending?renderImport():'')+'</div><details><summary>取り込みで守ること</summary><p class="caption">同じID・同じ内容は取り込みません。変更は既存・取り込み元を比較し、行ごとに選びます。取り込んだ案件は必ず「要照合」へ戻ります。古い版・不正な期限・未定義の出典は取り込みません。</p></details></section><section class="panel"><h2>出典を登録・再照合する</h2><form id="source-form"><div class="form-grid"><label>出典ID<input name="id" required pattern="[A-Za-z0-9_-]{1,60}" placeholder="source-01"></label><label>表示名<input name="label" required maxlength="100" placeholder="確認した台本シート"></label><label class="full">出典の場所<input name="ref" required maxlength="2000" placeholder="正式URLまたは許可された保存場所"></label><label class="full">確認できた範囲<input name="scope" required maxlength="1000" placeholder="対象・範囲・確認日"></label></div><label class="inline-check"><input type="checkbox" name="verified">この出典を実際に照合した</label><button class="primary">照合結果を保存</button></form></section><section class="panel"><h2>アカウントの呼称を照合する</h2><form id="accounts-form">'+state.accounts.map((a,n)=>'<div class="form-grid"><label>'+String(n+1).padStart(2,'0')+' 表示名<input name="label-'+a.id+'" maxlength="80" value="'+E(a.label)+'" required></label><label>今回の運用対象と照合<select name="identity-'+a.id+'">'+opt([['unconfirmed','未確認・通知候補から除外'],['confirmed','本人依頼・正本と照合済み']],a.identity)+'</select></label></div>').join('')+'<p class="caption">ここで呼称を確定しても、Chatwork通知やSNS投稿は有効になりません。</p><button>照合結果を保存</button></form></section></div><aside><section class="panel"><h2>ソース台帳</h2>'+state.sources.map(s=>'<article class="source-row"><header><h3>'+E(s.label)+'</h3>'+badge(O.freshness(s),O.freshness(s)==='verified'?'teal':'orange')+'</header><p>'+E(s.scope||'')+'</p><p class="caption">最終確認: '+E(s.lastCheckedAt||'未確認')+'<br>原資料: '+E(s.recordedAt||'未取得')+'</p><details><summary>出典の場所</summary><p class="source-ref">'+E(s.ref)+'</p></details>'+button('この出典を再照合する','source-edit',s.id)+'</article>').join('')+'</section><section class="panel"><h2>この端末での保存</h2><p class="caption">ブラウザの保存領域を使います。ファイル版とlocalhost版、別の端末は保存場所が異なります。移す前にJSONを書き出してください。</p><p class="caption">移動先では「JSONを貼り付け」→「バックアップ全体を確認」→内容を確認して復元します。保存済みのデータがある場合は、先に移動先も書き出してください。</p><p class="caption">現在 '+state.items.length+'件 / 保存版 '+state.revision+'<br>実行モード: '+(demo?'操作例':'個人用ローカル')+'</p><a href="'+(demo?'index.html':'demo.html')+'">'+(demo?'個人用画面へ戻る':'実案件と別の操作例を開く')+'</a></section></aside></div>';}
 
 function ruleEntry(){return '<section class="rule-entry" aria-label="現場ルールの入口"><div><strong>進める前に、ここだけ確認</strong><p>台本の最新版 → 素材の実体 → 修正版 → 媒体別の投稿証拠</p></div>'+button('現場ルールを見る','page','rules')+'</section>';}
@@ -1687,6 +1885,21 @@ function accountGuide(id){if(demo)return '<p class="caption">操作例には本�
 function rulesView(){return head('現場ルール','次へ進める条件を、工程ごとに確認しましょう。')+'<div class="notice neutral"><strong>出典確認: 2026-12-07 JST</strong><br>確認できた運用ルールをまとめています。担当・予定・完了は案件ごとに確認してください。</div><div class="rules-grid">'+O.STAGES.map(s=>stageRule(s)).join('')+'</div><section class="section-gap"><h2>アカウント別の確認先</h2><p class="caption">公開版には非公開シートのURLや顧客情報を入れていません。本人用JSONはこの端末のブラウザだけに保存されます。</p><div class="account-guides">'+(demo?'<p>操作例では正本リンクを省略しています。</p>':R.accounts.map(a=>accountGuide(a.id)).join(''))+'</div></section><section class="panel section-gap"><h2>予定・証拠・版の残し方</h2><ul class="rules-notes"><li>期限はJSTで入力。日付だけの依頼に時刻を補わず、計画と確定を分けます。</li><li>シート記載の状態と、アプリ内で確認した工程は別です。リンクの存在だけで完了にしません。</li><li>台本の確認版、納品ファイル名、確認日を残します。古いリンク・素材消失は「保留」にします。</li><li>レビューや再依頼は既存のタスクと返答を先に確認。このツールから自動送信はしません。</li></ul><details><summary>未確定の範囲</summary><p>シートに「投稿済み」とあっても、媒体別の公開URLと日時を確認するまでアプリ内の投稿完了にはしません。期限が空の行へ日付や時刻を補いません。</p><p>担当・権限・現在の素材実体も案件ごとに確認します。公開画面はシートやChatworkへ接続しません。</p></details>'+(demo||!R.links.manual?'':'<p>'+link(R.links.manual,'台本図解を開く')+'</p>')+'</section>';}
 function handoffSummary(t){const h=t.handoff;if(!h)return '';return '<p class="caption">'+E(h.version?'版: '+h.version+' / ':'')+E({checked:'確認記録あり',hold:'保留・現状を照合',unconfirmed:'未確認'}[h.verification]||'未確認')+(h.checkedOn?' · '+E(h.checkedOn)+' JST':'')+'</p>';}
 function handoffFields(s,t){const h=t.handoff||{};return '<details class="handoff-fields"'+(h.verification==='hold'?' open':'')+'><summary>版・提出状況の記録'+(h.version?' / '+E(h.version):'')+(h.verification==='hold'?' / 保留':'')+'</summary><p class="caption">確認できた項目だけ入力。工程の状態や期限は自動で変わりません。</p><div class="form-grid"><label>提出・返答の状況<select name="'+s+'-step">'+opt([['unconfirmed','未確認・未記録'],...R.stages[s].steps],h.step||'unconfirmed')+'</select></label><label>この記録の確認状態<select name="'+s+'-verification">'+opt([['unconfirmed','未確認'],['checked','記録を照合済み'],['hold','保留・素材やリンクを確認']],h.verification||'unconfirmed')+'</select></label><label>版・ファイル名<input name="'+s+'-version" maxlength="200" value="'+E(h.version||'')+'" placeholder="例: No.121 修正版v2"></label><label>記録を確認した日（JST）<input type="date" name="'+s+'-checkedOn" value="'+E(h.checkedOn||'')+'"></label></div></details>';}
+
+function renderStaffingImport(){
+ if(!staffingPending)return '';
+ if(!staffingPending.length)return '<p class="caption">名簿の差分はありません</p>';
+ const changeable=staffingPending.filter(r=>['new','conflict'].includes(r.kind));
+ const summary='<div class="import-summary"><strong>人物の差分 '+changeable.length+'件</strong><span>追加 '+staffingPending.filter(r=>r.kind==='new').length+' / 更新候補 '+staffingPending.filter(r=>r.kind==='conflict').length+'</span>'+button('全差分を選択','select-staffing-all')+'</div>';
+ const rows=staffingPending.map((r,n)=>{
+   const confirmed=r.incoming.roles.filter(x=>x.status==='confirmed'&&x.scope!=='past'),unconfirmed=r.incoming.roles.filter(x=>x.status!=='confirmed'||x.scope==='past');
+   const roles=confirmed.map(x=>state.accounts.find(a=>a.id===x.accountId).label+'・'+O.STAFF_SCOPES[x.scope]+'・'+O.STAFF_ROLES[x.role]).join(' / ')||((r.incomingAssignments||[]).length?'特定投稿の割当のみ':'現在表示する役割なし');
+   const defaults=[...r.defaultUpdates.map(x=>state.accounts.find(a=>a.id===x.accountId).label+'・'+O.STAFF_ROLES[x.role]+'の未設定へ接続'),...r.defaultConflicts.map(x=>state.accounts.find(a=>a.id===x.accountId).label+'・'+O.STAFF_ROLES[x.role]+'は既存「'+x.current+'」を維持')];
+   const assignments=(r.incomingAssignments||[]).map(x=>'<div class="staffing-source"><strong>'+E(state.accounts.find(a=>a.id===x.accountId).label+'・特定投稿・'+O.STAFF_ROLES[x.role]+'・'+O.STAFF_ASSIGNMENT_STATES[x.workState])+'</strong><span>'+E(x.workSummary)+' / '+E(x.taskRefs.join('・'))+'</span><small>'+E(x.sourceRef)+'</small></div>').join('');
+   return '<article class="import-row staffing-row">'+badge({new:'追加',conflict:'差分・衝突',same:'変更なし'}[r.kind],r.kind==='conflict'?'orange':'teal')+'<h3>'+E(r.incoming.displayName)+'</h3><p>'+E(roles)+'</p>'+(unconfirmed.length?'<p class="caption">過去・候補 '+unconfirmed.length+'件は継続担当・既定担当へ使いません。</p>':'')+(defaults.length?'<ul class="staffing-default-preview">'+defaults.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>':'')+'<details><summary>役割・割当・根拠を見る</summary>'+r.incoming.roles.map(x=>'<div class="staffing-source"><strong>'+E(state.accounts.find(a=>a.id===x.accountId).label+'・'+O.STAFF_SCOPES[x.scope]+'・'+O.STAFF_ROLES[x.role]+'・'+O.STAFF_STATUS[x.status])+'</strong><span>'+E(x.evidence||'根拠要約なし')+'</span><small>'+E(x.sourceRef)+'</small></div>').join('')+assignments+(r.old&&r.kind==='conflict'?'<div class="diff"><div>既存<pre>'+E(JSON.stringify({person:r.old,assignments:r.oldAssignments},null,2))+'</pre></div><div>取り込み元<pre>'+E(JSON.stringify({person:r.incoming,assignments:r.incomingAssignments},null,2))+'</pre></div></div>':'')+'</details>'+(['new','conflict'].includes(r.kind)?'<label>この人物の扱い<select data-staffing-choice="'+n+'"><option value="keep">取り込まない・既存を維持</option><option value="incoming">役割と根拠を確認して取り込む</option></select></label>':'')+'</article>';
+ }).join('');
+ return summary+rows+button('選んだ人物を取り込む','apply-staffing','',true);
+}
 
 function renderImport(){if(!pending.length)return '<p class="caption">取り込む行はありません</p>';const changeable=pending.filter(r=>['new','conflict'].includes(r.kind)&&!r.errors?.length),summary='<div class="import-summary"><strong>差分 '+changeable.length+'件</strong><span>追加 '+pending.filter(r=>r.kind==='new').length+' / 更新候補 '+pending.filter(r=>r.kind==='conflict').length+'</span>'+button('全差分を選択','select-import-all')+'</div>';const rows=pending.map((r,n)=>'<div class="import-row">'+badge({new:'追加',conflict:'差分・衝突',same:'変更なし',invalid:'取込不可'}[r.kind],['conflict','invalid'].includes(r.kind)?'orange':'teal')+'<h3>'+E(r.incoming.title||r.incoming.id||'不正な行')+'</h3><p class="caption">'+E(r.changes?.join(' / ')||r.errors?.join(' / ')||'')+'</p>'+(r.errors?.length?'<p class="error">'+E(r.errors.join(' / '))+'</p>':'')+(r.old&&r.kind==='conflict'?'<details><summary>既存と取り込み元の違い</summary><div class="diff"><div>既存<pre>'+E(JSON.stringify(r.old,null,2))+'</pre></div><div>取り込み元<pre>'+E(JSON.stringify(r.incoming,null,2))+'</pre></div></div></details>':'')+(['new','conflict'].includes(r.kind)&&!r.errors?.length?'<label>この行の扱い<select data-import-choice="'+n+'"><option value="keep">取り込まない・既存を維持</option><option value="incoming">差分を確認して取り込む</option></select></label>':'')+'</div>').join('');return summary+rows+button('選んだ行を取り込む','apply-import','',true);}
 function render(){const views={today,flow,people:peopleView,rules:rulesView,script:scriptView,notify:notifyView,settings};$('main').innerHTML=views[page]();office.refresh();document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-current',b.dataset.page===page?'page':'false'));if($('current-page'))$('current-page').textContent={today:'運用ボード',flow:'タスク表',people:'担当管理',rules:'現場ルール',script:'台本を作る',notify:'通知プレビュー',settings:'取り込み・設定'}[page];}
@@ -1707,7 +1920,7 @@ function saveEditor(ev){ev.preventDefault();const f=new FormData(ev.target),i=O.
  const next=O.clone(state),idx=next.items.findIndex(x=>x.id===candidate.id);if(idx<0)next.items.push(candidate);else {if(next.items[idx].revision!==editing.revision)throw Error('編集中に版が変わりました');next.items[idx]=candidate;}persist(next);$('editor').close();render();const focus=document.querySelector('#map-detail [data-map-item="'+candidate.id+'"] [data-action="edit"]')||$('map-detail');focus?.focus({preventScroll:true});toast('この端末に保存しました');}
 function goto(p){if(page==='script'&&$('brief-theme'))readBrief();document.querySelector('.mobile-more')?.removeAttribute('open');const changed=p!==page;page=p;render();if(changed)window.scrollTo(0,0);$('main').querySelector('h1')?.focus({preventScroll:true});}
 function action(a,id,stage){
- if(a==='page')return goto(id);if(a==='new')return openEditor();if(a==='edit')return openEditor(id,stage||'',false);if(a==='edit-action')return openActionEditor(id);if(a==='edit-due')return openDueEditor(id,stage);if(a==='export')return exportState();if(a==='close')return $('editor').close();if(a==='close-due')return $('due-editor').close();if(a==='close-action')return $('action-editor').close();
+ if(a==='page')return goto(id);if(a==='staffing-import'){goto('settings');const input=$('staffing-file');input?.scrollIntoView({block:'center'});input?.focus();return;}if(a==='new')return openEditor();if(a==='edit')return openEditor(id,stage||'',false);if(a==='edit-action')return openActionEditor(id);if(a==='edit-due')return openDueEditor(id,stage);if(a==='export')return exportState();if(a==='close')return $('editor').close();if(a==='close-due')return $('due-editor').close();if(a==='close-action')return $('action-editor').close();
  if(a==='edit-full'){const target=actionEditing,trigger=editorReturnFocus;if(!target)return;$('action-editor').close();openEditor(target.id,target.stage,false);editorReturnFocus=trigger;return;}
  if(a==='clear-manual-action'){const old=state.items.find(i=>i.id===id),next=O.clone(state),item=O.clone(old);delete item.manualAction;item.revision++;next.items[next.items.findIndex(i=>i.id===id)]=item;persist(next);actionEditing=null;$('action-editor').close();render();return toast('出典のアクションへ戻しました');}
  if(a==='account-role'){filters.account=id;return goto('people');}
@@ -1729,6 +1942,9 @@ function action(a,id,stage){
  if(a==='export-script'){if(scriptResult)download('台本初稿.json',JSON.stringify(scriptResult,null,2));return;}
  if(a==='attach-script'){const target=$('script-target').value;if(!target)throw Error('保存先の案件を選んでください');if(scriptResult.exampleOnly&&!demo)throw Error('操作例は実案件に保存できません。今回の素材から初稿を作ってください');const old=state.items.find(i=>i.id===target),body=scriptResult.scenes.map(s=>'['+s.start+'–'+s.end+'秒] '+s.spoken+'\n撮影: '+s.shot+'\nテロップ: '+s.caption).join('\n\n');const n=O.clone(state),i=O.revise(old,{scriptBody:body});i.stages.script.status='review';i.scriptApprovedVersion=0;n.items[n.items.findIndex(x=>x.id===target)]=i;persist(n);return toast('初稿を保存しました。台本の確認待ちです');}
  if(a==='export-notice')return download('通知プレビュー.json',JSON.stringify(O.notificationPreview(notificationCurrentState()),null,2));
+ if(a==='preview-staffing'){const text=$('staffing-text').value;if(text.length>500000)throw Error('名簿ファイルは500KB以下にしてください');staffingPending=O.staffingPreview(state,JSON.parse(text));$('staffing-preview').innerHTML=renderStaffingImport();return;}
+ if(a==='select-staffing-all'){document.querySelectorAll('[data-staffing-choice]').forEach(el=>{el.value='incoming';});return toast('取込可能な人物を選択しました。役割と根拠を確認してください');}
+ if(a==='apply-staffing'){if(!staffingPending)throw Error('先に名簿の差分を確認してください');const choices={};document.querySelectorAll('[data-staffing-choice]').forEach(el=>{choices[staffingPending[+el.dataset.staffingChoice].incoming.id]=el.value;});if(!Object.values(choices).includes('incoming'))return toast('取り込む人物が選ばれていません');persist(O.applyStaffing(state,staffingPending,choices));staffingPending=null;render();return toast('担当名簿を取り込みました');}
  if(a==='preview-restore'){const x=O.validateState(JSON.parse($('import-text').value));if(x.datasetType!==state.datasetType)throw Error('実案件と操作例は混ぜられません');restorePending=x;pending=null;$('import-preview').innerHTML='<div class="notice">復元すると現在の全案件・アカウント・出典が置き換わります。直前の内容は端末内バックアップに保持します。</div><p>現在 '+state.items.length+'件 → 復元後 '+x.items.length+'件</p><div class="diff"><pre>'+E(JSON.stringify(state.accounts,null,2))+'</pre><pre>'+E(JSON.stringify(x.accounts,null,2))+'</pre></div><details><summary>復元後の出典と案件をすべて確認</summary><pre class="output">'+E(JSON.stringify(x,null,2))+'</pre></details>'+button('確認したバックアップへ復元','apply-restore');return;}
  if(a==='apply-restore'){if(!restorePending)throw Error('先に復元内容を確認してください');persist(O.clone(restorePending));restorePending=null;render();return toast('バックアップを復元しました');}
  if(a==='preview-import'){const text=$('import-text').value;if(text.length>2000000)throw Error('取込は2MB以下にしてください');const x=JSON.parse(text);if(x.datasetType!==(demo?'demo':'production'))throw Error('実案件と操作例のデータは混ぜられません');pending=O.importPreview(state,x);$('import-preview').innerHTML=renderImport();return;}
@@ -1738,8 +1954,8 @@ function action(a,id,stage){
 document.addEventListener('click',ev=>{const b=ev.target.closest('button[data-action],button[data-page]');if(!b)return;try{if(b.dataset.page)goto(b.dataset.page);else if(b.dataset.action.startsWith('office-'))office.handle(b);else action(b.dataset.action,b.dataset.id,b.dataset.stage);}catch(e){toast(e.message);}});
 document.addEventListener('keydown',keepDialogFocus);
 document.addEventListener('submit',ev=>{ev.preventDefault();try{if(ev.target.id==='editor-form')return saveEditor(ev);if(ev.target.id==='action-form')return saveAction(ev);if(ev.target.id==='due-form')return saveDue(ev);if(ev.target.id==='people-form'){const f=new FormData(ev.target),n=O.clone(state);n.accounts.forEach(a=>{const person=String(f.get('coordinator-'+a.id)||'').trim();if(person)a.coordinator={person,sourceKind:'manual',sourceRef:'担当管理画面で設定'};else delete a.coordinator;const defaults={};for(const key of O.DEFAULT_ROLE_KEYS){const value=String(f.get('default-'+key+'-'+a.id)||'').trim();if(value)defaults[key]={person:value,sourceKind:'manual',sourceRef:'担当管理画面で設定'};}if(Object.keys(defaults).length)a.actionDefaults=defaults;else delete a.actionDefaults;});persist(n);render();return toast('統括と既定担当を保存しました');}if(ev.target.id==='brief-form'){scriptResult=O.draft(readBrief());$('script-result').innerHTML=renderScript(scriptResult);return;}if(ev.target.id==='source-form'){const f=new FormData(ev.target),n=O.clone(state),id=f.get('id');const previous=n.sources.find(s=>s.id===id);if(previous&&sourceEditing!==id)throw Error('同じ出典IDは登録済みです');const entry={id,label:f.get('label'),ref:f.get('ref'),scope:f.get('scope'),status:f.has('verified')?'verified':'limited',lastCheckedAt:new Date().toISOString(),recordedAt:previous?previous.recordedAt:new Date().toISOString(),verificationMethod:'本人による手動照合'};if(previous)n.sources[n.sources.indexOf(previous)]=entry;else n.sources.push(entry);persist(n);sourceEditing=null;render();return toast('手動の照合結果を保存しました');}if(ev.target.id==='accounts-form'){const f=new FormData(ev.target),n=O.clone(state);n.accounts.forEach(a=>{a.label=String(f.get('label-'+a.id)).trim();a.identity=f.get('identity-'+a.id);});persist(n);render();return toast('呼称の照合結果を保存しました');}}catch(e){if(ev.target.id==='editor-form'){$('editor-error').textContent=e.message;$('editor-error').classList.remove('hidden');}else if(ev.target.id==='action-form'){$('action-error').textContent=e.message;$('action-error').classList.remove('hidden');}else if(ev.target.id==='due-form'){$('due-error').textContent=e.message;$('due-error').classList.remove('hidden');}else toast(e.message);}});
-document.addEventListener('change',async ev=>{try{if(ev.target.name==='accountId'&&ev.target.form?.id==='editor-form')$('editor-account-guide').innerHTML=accountGuide(ev.target.value);if(ev.target.id==='account-filter'){filters.account=ev.target.value;render();}if(ev.target.id==='owner-filter'){filters.owner=ev.target.value;render();}if(ev.target.id==='due-filter'){filters.due=ev.target.value;render();}if(ev.target.id==='status-filter'){filters.status=ev.target.value;render();}if(ev.target.id==='claim-filter'){filters.claim=ev.target.value;render();}if(ev.target.id==='dashboard-mode-select'){dashboardMode=ev.target.value;dashboardLimits={};render();}if(ev.target.dataset.dueKind){const s=ev.target.dataset.dueKind,form=$('editor-form'),v=ev.target.value;const date=form.elements[s+'-date'],time=form.elements[s+'-time'];date.disabled=v==='none';date.required=v!=='none';time.disabled=v!=='time';time.required=v==='time';}if(ev.target.hasAttribute('data-action-due-kind')){const form=$('action-form'),v=ev.target.value,date=form.elements.date,time=form.elements.time;date.disabled=v==='none';date.required=v!=='none';time.disabled=v!=='time';time.required=v==='time';}if(ev.target.hasAttribute('data-assignment-mode')){const input=$('action-form').elements.person,override=ev.target.value==='override';input.disabled=!override;input.required=override;if(!override&&ev.target.value==='unassigned')input.value='';}if(ev.target.dataset.stageAssignment){const input=$('editor-form').elements[ev.target.dataset.stageAssignment+'-person'],override=ev.target.value==='override';input.disabled=!override;input.required=override;if(!override)input.value='';}if(ev.target.hasAttribute('data-quick-due-kind')){const time=$('due-form').elements.time;time.disabled=ev.target.value!=='time';time.required=ev.target.value==='time';}if(ev.target.id==='import-file'){const f=ev.target.files[0];if(!f)return;if(f.size>2000000)throw Error('ファイルは2MB以下');$('import-text').value=await f.text();pending=null;restorePending=null;$('import-preview').textContent='差分をプレビューしてください';}}catch(e){toast(e.message);}});
-document.addEventListener('input',ev=>{if(['search','dashboard-search','map-search'].includes(ev.target.id)){const id=ev.target.id,pos=ev.target.selectionStart;filters.query=ev.target.value;render();$(id)?.focus();$(id)?.setSelectionRange(pos,pos);}if(ev.target.id==='import-text'){pending=null;restorePending=null;$('import-preview').textContent='内容が変わりました。再プレビューしてください';}});
+document.addEventListener('change',async ev=>{try{if(ev.target.name==='accountId'&&ev.target.form?.id==='editor-form')$('editor-account-guide').innerHTML=accountGuide(ev.target.value);if(ev.target.id==='account-filter'){filters.account=ev.target.value;render();}if(ev.target.id==='owner-filter'){filters.owner=ev.target.value;render();}if(ev.target.id==='due-filter'){filters.due=ev.target.value;render();}if(ev.target.id==='status-filter'){filters.status=ev.target.value;render();}if(ev.target.id==='claim-filter'){filters.claim=ev.target.value;render();}if(ev.target.id==='dashboard-mode-select'){dashboardMode=ev.target.value;dashboardLimits={};render();}if(ev.target.dataset.dueKind){const s=ev.target.dataset.dueKind,form=$('editor-form'),v=ev.target.value;const date=form.elements[s+'-date'],time=form.elements[s+'-time'];date.disabled=v==='none';date.required=v!=='none';time.disabled=v!=='time';time.required=v==='time';}if(ev.target.hasAttribute('data-action-due-kind')){const form=$('action-form'),v=ev.target.value,date=form.elements.date,time=form.elements.time;date.disabled=v==='none';date.required=v!=='none';time.disabled=v!=='time';time.required=v==='time';}if(ev.target.hasAttribute('data-assignment-mode')){const input=$('action-form').elements.person,override=ev.target.value==='override';input.disabled=!override;input.required=override;if(!override&&ev.target.value==='unassigned')input.value='';}if(ev.target.dataset.stageAssignment){const input=$('editor-form').elements[ev.target.dataset.stageAssignment+'-person'],override=ev.target.value==='override';input.disabled=!override;input.required=override;if(!override)input.value='';}if(ev.target.hasAttribute('data-quick-due-kind')){const time=$('due-form').elements.time;time.disabled=ev.target.value!=='time';time.required=ev.target.value==='time';}if(ev.target.id==='import-file'){const f=ev.target.files[0];if(!f)return;if(f.size>2000000)throw Error('ファイルは2MB以下');$('import-text').value=await f.text();pending=null;restorePending=null;$('import-preview').textContent='差分をプレビューしてください';}if(ev.target.id==='staffing-file'){const f=ev.target.files[0];if(!f)return;if(f.size>500000)throw Error('名簿ファイルは500KB以下');const text=await f.text();$('staffing-text').value=text;staffingPending=O.staffingPreview(state,JSON.parse(text));$('staffing-preview').innerHTML=renderStaffingImport();document.querySelectorAll('[data-staffing-choice]').forEach(el=>{el.value='incoming';});toast('名簿の差分を表示しました。内容を確認して適用してください');}}catch(e){staffingPending=null;if($('staffing-preview'))$('staffing-preview').textContent='名簿ファイルを確認できませんでした';toast(e.message);}});
+document.addEventListener('input',ev=>{if(['search','dashboard-search','map-search'].includes(ev.target.id)){const id=ev.target.id,pos=ev.target.selectionStart;filters.query=ev.target.value;render();$(id)?.focus();$(id)?.setSelectionRange(pos,pos);}if(ev.target.id==='import-text'){pending=null;restorePending=null;$('import-preview').textContent='内容が変わりました。再プレビューしてください';}if(ev.target.id==='staffing-text'){staffingPending=null;$('staffing-preview').textContent='内容が変わりました。再プレビューしてください';}});
 window.addEventListener('storage',ev=>{if(ev.key===KEY)toast('別のタブで保存されました。再読込して最新の版を開いてください');});
 function restoreEditorFocus(){
  if(['editor','action-editor','due-editor'].some(id=>$(id).open))return;
