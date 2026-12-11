@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="color-scheme" content="light"><title>SNS運用室｜制作フロア</title><style>/* SNS Operations Room — neutral + blue 215° + orange 35° */
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src http://127.0.0.1:43118; font-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="color-scheme" content="light"><title>SNS運用室｜制作フロア</title><style>/* SNS Operations Room — neutral + blue 215° + orange 35° */
 
 /* 1. Tokens */
 :root {
@@ -126,6 +126,15 @@ textarea.code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; fon
 .mobile-more { display: none; }
 .header-actions { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .header-actions button { min-height: 38px; padding: 7px 12px; }
+.header-actions .sync-status { max-width: 170px; overflow: hidden; border-color: var(--line); background: var(--surface-muted); text-overflow: ellipsis; }
+.header-actions .sync-status.sync-current { border-color: #9fc5e8; background: var(--blue-soft); color: var(--blue-dark); }
+.header-actions .sync-status.sync-delayed, .header-actions .sync-status.sync-error, .header-actions .sync-status.sync-deferred { border-color: #e7b279; background: var(--orange-soft); color: var(--orange-dark); }
+.sync-panel { margin-bottom: 20px; border-left: 4px solid var(--blue); }
+.sync-panel-label { margin: 0; color: var(--blue-dark); font-weight: 800; }
+.sync-times { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 14px 0 0; }
+.sync-times div { padding: 10px 12px; background: var(--surface-muted); }
+.sync-times dt { color: var(--muted); font-size: 11px; font-weight: 800; }
+.sync-times dd { margin: 3px 0 0; font-size: 13px; font-weight: 750; }
 .save-state { color: var(--muted); font-size: 12px; }
 .workspace { min-height: calc(100vh - 66px); background: var(--canvas); }
 main { max-width: none; min-width: 0; padding: 20px 24px 64px; }
@@ -546,6 +555,8 @@ dialog::backdrop { background: rgb(0 0 0 / 64%); }
   .header-actions { grid-area: actions; gap: 5px; }
   .header-actions #today-label, .header-actions .save-state { display: none; }
   .header-actions button { min-height: 32px; padding: 4px 8px; font-size: 11px; }
+  .header-actions .sync-status { max-width: 92px; }
+  .sync-times { grid-template-columns: 1fr; }
   .workspace { min-height: calc(100vh - 86px); }
   main { padding: 11px 10px 40px; }
   h1 { font-size: 27px; }
@@ -1109,9 +1120,137 @@ main:has(.office-home) { padding: 26px clamp(16px, 3.2vw, 58px) 34px; }
 </style></head><body>
 <a class="skip" href="#main">本文へ移動</a><div id="demo-banner" class="demo-banner hidden">操作例の専用画面です。日付・案件・担当は架空。実案件の保存領域とは分かれています。 <a href="index.html">個人用画面へ</a></div>
 <noscript><div class="noscript">SNS運用室はJavaScriptを有効にすると使えます。通知は送信しません。使い方は「最初に読む.md」を開いてください。</div></noscript><div id="fatal" class="error hidden" role="alert"></div>
-<div class="shell"><header class="site-header"><div class="header-brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong>SNS運用室</strong><span class="local-state"><i></i>この端末に保存</span></div><nav class="site-nav" aria-label="主な画面"><button data-page="today"><span data-nav-icon="today"></span>制作フロア</button><button data-page="flow"><span data-nav-icon="flow"></span>タスク表</button><button data-page="people"><span data-nav-icon="people"></span>担当管理</button><span class="secondary-nav"><button data-page="script"><span data-nav-icon="script"></span>台本</button><button data-page="rules"><span data-nav-icon="rules"></span>ルール</button><button data-page="notify"><span data-nav-icon="notify"></span>通知</button><button data-page="settings"><span data-nav-icon="settings"></span>設定</button></span></nav><details class="mobile-more"><summary>その他</summary><div><button data-page="script">台本</button><button data-page="rules">ルール</button><button data-page="notify">通知</button><button data-page="settings">設定</button></div></details><div class="header-actions"><span id="today-label"></span><span id="save-state" class="save-state" role="status"></span><button data-action="export">JSON保存</button></div></header><div class="workspace"><main id="main"></main></div></div>
+<div class="shell"><header class="site-header"><div class="header-brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong>SNS運用室</strong><span class="local-state"><i></i>この端末に保存</span></div><nav class="site-nav" aria-label="主な画面"><button data-page="today"><span data-nav-icon="today"></span>制作フロア</button><button data-page="flow"><span data-nav-icon="flow"></span>タスク表</button><button data-page="people"><span data-nav-icon="people"></span>担当管理</button><span class="secondary-nav"><button data-page="script"><span data-nav-icon="script"></span>台本</button><button data-page="rules"><span data-nav-icon="rules"></span>ルール</button><button data-page="notify"><span data-nav-icon="notify"></span>通知</button><button data-page="settings"><span data-nav-icon="settings"></span>設定</button></span></nav><details class="mobile-more"><summary>その他</summary><div><button data-page="script">台本</button><button data-page="rules">ルール</button><button data-page="notify">通知</button><button data-page="settings">設定</button></div></details><div class="header-actions"><button id="sync-status" class="sync-status hidden" data-action="sync-open" type="button"></button><span id="today-label"></span><span id="save-state" class="save-state" role="status"></span><button data-action="export">JSON保存</button></div></header><div class="workspace"><main id="main"></main></div></div>
 <dialog id="office-detail" aria-labelledby="office-detail-title"><div id="office-detail-content"></div></dialog><dialog id="editor" aria-labelledby="dialog-title"><form id="editor-form"><div class="dialog-head"><div><p id="dialog-context" class="dialog-context"></p><h2 id="dialog-title">案件を編集</h2></div><button type="button" data-action="close" aria-label="編集を閉じる">閉じる</button></div><div id="editor-body" class="dialog-body"></div><div class="dialog-footer"><span class="caption">変更はこの端末だけに保存</span><button type="submit" class="primary">保存する</button></div></form></dialog><dialog id="action-editor" aria-labelledby="action-dialog-title"><form id="action-form"><div class="dialog-head"><div><p id="action-dialog-context" class="dialog-context"></p><h2 id="action-dialog-title">次のアクション</h2></div><button type="button" data-action="close-action" aria-label="アクション編集を閉じる">閉じる</button></div><div id="action-body" class="dialog-body"></div><div class="dialog-footer"><button type="button" data-action="edit-full">案件全体を編集</button><button type="submit" class="primary">アクションを保存</button></div></form></dialog><dialog id="due-editor" aria-labelledby="due-dialog-title"><form id="due-form"><div class="dialog-head"><div><p id="due-dialog-context" class="dialog-context"></p><h2 id="due-dialog-title">日程を入れる</h2></div><button type="button" data-action="close-due" aria-label="日程入力を閉じる">閉じる</button></div><div id="due-body" class="dialog-body"></div><div class="dialog-footer"><span class="caption">変更はこの端末だけに保存</span><button type="submit" class="primary">日程を保存</button></div></form></dialog><div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-<script>/* Pure domain rules. No network, DOM, credentials or automatic publishing. */
+<script>window.OPS_SYNC_PIN={"allowedOrigin":"https://yuuyann0318.github.io","algorithm":{"hash":"SHA-256","name":"ECDSA","namedCurve":"P-256","signatureFormat":"IEEE-P1363"},"jwk":{"crv":"P-256","ext":true,"key_ops":["verify"],"kty":"EC","x":"LC0cpaSULBr0Skx8Y_5kTmwlJNVx0GmEcd9fdVbHC5M","y":"bqXTigXXFysv6T5xbsb-jur1G1IJjcZ-QwDLG1Lsxts"},"keyId":"p256-7a4bdca151f7209a34c580d1","loopbackOrigin":"http://127.0.0.1:43118","schemaVersion":1};</script><script>/* Signed read-only loopback feed. No state or credential is sent to localhost. */
+(function(root,factory){const api=factory(root);if(typeof module==='object')module.exports=api;else root.OpsSyncClient=api;})(typeof globalThis!=='undefined'?globalThis:this,root=>{
+  'use strict';
+  const WORKSPACE='sns-ops-local-v1',CLIENT_PATH='/sns-operations-room/',HEX=/^[a-f0-9]{64}$/,ID=/^[A-Za-z0-9._:-]{1,160}$/;
+  const encode=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
+  function capturePairing(){
+    const location=root.location,history=root.history;if(!location||!history)return '';
+    const hash=String(location.hash||''),match=/^#sns-ops-pair=([A-Za-z0-9_-]{43})$/.exec(hash);
+    if(hash)history.replaceState(null,'',location.pathname+location.search);
+    return match?match[1]:'';
+  }
+  // Runs before app.js reads localStorage. The capability stays in this closure.
+  const pairingCapability=capturePairing();
+  const canonical=value=>value===null||typeof value!=='object'?JSON.stringify(value):Array.isArray(value)?'['+value.map(canonical).join(',')+']':'{'+Object.keys(value).sort().map(key=>JSON.stringify(key)+':'+canonical(value[key])).join(',')+'}';
+  const b64bytes=value=>{if(typeof value!=='string'||!/^[A-Za-z0-9_-]+$/.test(value))throw Error('署名の形式が不正です');const text=value.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((value.length+3)%4);const binary=root.atob?root.atob(text):Buffer.from(text,'base64').toString('binary');return Uint8Array.from(binary,char=>char.charCodeAt(0));};
+  const b64url=bytes=>{let binary='';for(const value of bytes)binary+=String.fromCharCode(value);return (root.btoa?root.btoa(binary):Buffer.from(binary,'binary').toString('base64')).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');};
+  async function sha256Bytes(bytes){const digest=await root.crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(digest)].map(value=>value.toString(16).padStart(2,'0')).join('');}
+  function equal(a,b){return canonical(a)===canonical(b);}
+  function iso(value,label){const time=Date.parse(value);if(!Number.isFinite(time))throw Error(label+'の時刻が不正です');return time;}
+  function assertResponse(condition,message){if(!condition)throw Error(message);}
+  function randomChallenge(){const bytes=new Uint8Array(32);root.crypto.getRandomValues(bytes);return b64url(bytes);}
+  async function verifyAssertion(response,pin,challenge,lastApplied,now=Date.now()){
+    assertResponse(response&&response.assertion&&response.manifest&&typeof response.signature==='string','同期先の応答が不正です');
+    const assertion=response.assertion,manifest=response.manifest;
+    const key=await root.crypto.subtle.importKey('jwk',pin.jwk,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    const signature=b64bytes(response.signature);assertResponse(signature.length===64,'同期先の署名形式が不正です');
+    const verified=await root.crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,signature,encode.encode(canonical(assertion)));assertResponse(verified,'同期先を確認できませんでした');
+    assertResponse(assertion.kind==='sns-ops-loopback-feed-assertion-v1'&&assertion.schemaVersion===1&&assertion.audience==='sns-ops-public-feed-v1','同期先の契約が不正です');
+    assertResponse(assertion.origin===pin.allowedOrigin&&root.location?.origin===pin.allowedOrigin,'同期元のoriginが一致しません');
+    assertResponse(root.location?.pathname===CLIENT_PATH&&assertion.clientPath===CLIENT_PATH,'同期する画面のpathが一致しません');
+    assertResponse(assertion.workspaceId===WORKSPACE&&assertion.clientChallenge===challenge&&assertion.clientLastAppliedPackageId===(lastApplied||''),'同期challengeが一致しません');
+    const loopback=new URL(pin.loopbackOrigin);assertResponse(loopback.protocol==='http:'&&loopback.hostname==='127.0.0.1'&&assertion.port===Number(loopback.port)&&assertion.keyId===pin.keyId&&assertion.signatureAlgorithm==='ECDSA-P256-SHA256-IEEE-P1363','同期鍵の指定が一致しません');
+    assertResponse(typeof assertion.pairingId==='string'&&ID.test(assertion.pairingId),'pairing確認が不足しています');
+    assertResponse(['current','last-good'].includes(assertion.deliveryStatus),'配送状態が不正です');
+    const issued=iso(assertion.issuedAt,'同期発行'),expires=iso(assertion.expiresAt,'同期期限');assertResponse(issued<=now+30000&&expires>=now&&expires-issued<=120000,'同期challengeの有効期限が不正です');
+    assertResponse(await sha256Bytes(encode.encode(canonical(manifest)))===assertion.manifestSha256,'manifestのSHA-256が一致しません');
+    validateManifest(manifest,assertion);return {assertion,manifest};
+  }
+  function validateManifest(manifest,assertion){
+    assertResponse(manifest?.kind==='sns-ops-delivery-manifest-v1'&&manifest.schemaVersion===1&&manifest.workspaceId===WORKSPACE,'manifestの形式が不正です');
+    const rows=manifest.packages;assertResponse(Array.isArray(rows)&&rows.length>0&&rows.length<=10000,'package連鎖が不正です');
+    const ids=new Set();for(let index=0;index<rows.length;index++){const row=rows[index];assertResponse(row?.seq===index+1&&ID.test(row.packageId||'')&&HEX.test(row.fileSha256||'')&&HEX.test(row.contentSha256||'')&&Number.isSafeInteger(row.fileBytes)&&row.fileBytes>0&&row.fileBytes<=8_000_000,'package一覧が不正です');assertResponse(!ids.has(row.packageId),'package IDが重複しています');ids.add(row.packageId);iso(row.generatedAt,'package生成');}
+    const first=rows[0],last=rows.at(-1);assertResponse(manifest.baselinePackageId===first.packageId&&manifest.latestPackageId===last.packageId,'package連鎖の端点が不正です');
+    assertResponse(assertion.manifestSequence===rows.length&&assertion.baselinePackageId===first.packageId&&assertion.latestPackageId===last.packageId&&assertion.latestContentSha256===last.contentSha256&&assertion.latestGeneratedAt===last.generatedAt,'署名されたpackage情報が一致しません');
+    const roster=manifest.roster;assertResponse(roster&&HEX.test(roster.sha256||'')&&HEX.test(roster.fileSha256||'')&&Number.isSafeInteger(roster.fileBytes)&&roster.fileBytes>0&&roster.fileBytes<=500000,'名簿情報が不正です');assertResponse(assertion.requiredRosterSha256===roster.sha256,'署名された名簿SHA-256が一致しません');
+    const verification=manifest.verification;assertResponse(verification&&ID.test(verification.receiptId||'')&&HEX.test(verification.fileSha256||'')&&Number.isSafeInteger(verification.fileBytes)&&verification.fileBytes>0&&verification.fileBytes<=1_000_000,'取得確認情報が不正です');
+    assertResponse(assertion.verificationReceiptId===verification.receiptId&&assertion.verificationReceiptSha256===verification.fileSha256&&assertion.receiptSequence===verification.receiptSequence&&assertion.lastFetchSucceededAt===verification.lastFetchSucceededAt,'署名された取得確認が一致しません');
+    const contract=manifest.sourceContract;assertResponse(contract&&HEX.test(contract.sourceConfigSha256||'')&&Array.isArray(contract.expectedSourceKeys)&&Array.isArray(contract.requiredSourceKeys),'取得元contractが不正です');
+    assertResponse(assertion.sourceConfigSha256===contract.sourceConfigSha256&&equal(assertion.expectedSourceKeys,contract.expectedSourceKeys)&&equal(assertion.requiredSourceKeys,contract.requiredSourceKeys),'署名された取得元contractが一致しません');
+    if(assertion.deliveryStatus==='last-good')assertResponse(typeof assertion.deliveryErrorCode==='string'&&assertion.deliveryErrorCode!=='none','前回成功分の理由が不足しています');
+  }
+  async function fetchBytes(url,init,maxBytes,timeoutMs=5000){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
+    try{
+      const request=new Request(url,{...init,signal:controller.signal,mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',targetAddressSpace:'loopback'});
+      const response=await root.fetch(request);if(!response.ok){const error=Error('同期先の応答 '+response.status);error.httpStatus=response.status;throw error;}
+      const length=Number(response.headers.get('content-length')||0);if(length>maxBytes)throw Error('同期データが上限を超えています');
+      const bytes=new Uint8Array(await response.arrayBuffer());if(bytes.length>maxBytes)throw Error('同期データが上限を超えています');return bytes;
+    }catch(error){if(error?.name==='AbortError')throw Error('同期先の応答が時間内に返りませんでした');throw error;}finally{clearTimeout(timer);}
+  }
+  function parseJson(bytes,label){try{return JSON.parse(decoder.decode(bytes));}catch(_){throw Error(label+'のJSONが不正です');}}
+  function suffixRows(manifest,lastApplied){if(!lastApplied)return manifest.packages.slice();const index=manifest.packages.findIndex(row=>row.packageId===lastApplied);if(index<0)throw Error('現在の保存版と同期履歴がつながりません');return manifest.packages.slice(index+1);}
+  function validateRoster(roster){assertResponse(roster?.kind==='sns-ops-staffing-package-v1'&&[undefined,1].includes(roster.schemaVersion)&&roster.workspaceId===WORKSPACE&&roster.datasetType==='production'&&Array.isArray(roster.people)&&Array.isArray(roster.assignments||[]),'担当名簿の形式が不正です');}
+  function validateReceipt(receipt,manifest){
+    const verification=manifest.verification,contract=manifest.sourceContract;
+    assertResponse(receipt?.kind==='sns-ops-source-verification-receipt-v1'&&receipt.schemaVersion===1&&receipt.workspaceId===WORKSPACE,'取得確認の形式が不正です');
+    assertResponse(receipt.packageId===manifest.latestPackageId&&receipt.contentSha256===manifest.packages.at(-1).contentSha256&&receipt.receiptSequence===verification.receiptSequence,'取得確認のpackageが一致しません');
+    for(const key of ['sourceConfigSha256','expectedSourceKeys','requiredSourceKeys'])assertResponse(equal(receipt[key],contract[key]),'取得元の範囲が一致しません');
+    const expected=receipt.expectedSourceKeys,required=new Set(receipt.requiredSourceKeys),sources=receipt.sources;
+    assertResponse(Array.isArray(expected)&&Array.isArray(receipt.requiredSourceKeys)&&Array.isArray(sources)&&sources.length===expected.length,'取得元一覧が不正です');
+    assertResponse(equal([...expected].sort(),sources.map(row=>row.sourceKey).sort()),'取得元が不足または重複しています');
+    const fetched=[];for(const row of sources){assertResponse(row.required===required.has(row.sourceKey),'必須取得元の指定が不正です');const at=iso(row.fetchedAt,'取得元');if(row.required){assertResponse(['ok','no_new_messages'].includes(row.status),'必須取得元の取得が完了していません');fetched.push(at);}}
+    const overall=iso(receipt.lastFetchSucceededAt,'全取得'),parsed=iso(receipt.lastParseSucceededAt,'解析'),verified=iso(receipt.verifiedAt,'検証');assertResponse(overall===Math.min(...fetched)&&overall<=parsed&&parsed<=verified,'取得・解析・検証時刻が不正です');
+    return {receiptId:verification.receiptId,receiptSequence:receipt.receiptSequence,lastFetchSucceededAt:receipt.lastFetchSucceededAt,lastParseSucceededAt:receipt.lastParseSucceededAt,verifiedAt:receipt.verifiedAt,packageId:receipt.packageId,contentSha256:receipt.contentSha256};
+  }
+  async function prepare(options,state,pin,capability){
+    const origin=pin.loopbackOrigin,challenge=randomChallenge(),lastApplied=state.syncState?.lastAppliedPackageId||'';
+    const body={workspaceId:WORKSPACE,clientChallenge:challenge,lastAppliedPackageId:lastApplied,pairingCapability:capability,clientPath:CLIENT_PATH};
+    const challengeBytes=await fetchBytes(origin+'/private/sync/challenge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)},4_000_000);
+    const {assertion,manifest}=await verifyAssertion(parseJson(challengeBytes,'challenge'),pin,challenge,lastApplied),headers={'X-SNS-Ops-Feed-Nonce':assertion.serverNonce};
+    const verification=manifest.verification,receiptBytes=await fetchBytes(origin+'/private/sync/receipt/'+encodeURIComponent(verification.receiptId),{headers},verification.fileBytes);
+    assertResponse(receiptBytes.length===verification.fileBytes&&await sha256Bytes(receiptBytes)===verification.fileSha256,'取得確認ファイルのSHA-256が一致しません');
+    const receipt=validateReceipt(parseJson(receiptBytes,'取得確認'),manifest);
+    let roster=null;const needRoster=state.syncState?.rosterSha256!==manifest.roster.sha256||!(state.staffing?.people||[]).length;
+    if(needRoster){const meta=manifest.roster,bytes=await fetchBytes(origin+'/private/sync/bootstrap/'+encodeURIComponent(meta.sha256),{headers},meta.fileBytes);assertResponse(bytes.length===meta.fileBytes&&await sha256Bytes(bytes)===meta.fileSha256&&await sha256Bytes(bytes)===meta.sha256,'担当名簿のSHA-256が一致しません');roster=parseJson(bytes,'担当名簿');validateRoster(roster);}
+    const packages=[];let previous=lastApplied;
+    for(const row of suffixRows(manifest,lastApplied)){
+      const bytes=await fetchBytes(origin+'/private/sync/package/'+encodeURIComponent(row.packageId),{headers},row.fileBytes);assertResponse(bytes.length===row.fileBytes&&await sha256Bytes(bytes)===row.fileSha256,'同期packageのファイルSHA-256が一致しません');
+      const value=parseJson(bytes,'同期package'),content=await options.Ops.verifySyncPackage(value);assertResponse(value.packageId===row.packageId&&value.contentSha256===row.contentSha256&&content===row.contentSha256&&value.previousPackageId===previous&&value.requiredRosterSha256===manifest.roster.sha256,'同期packageの連鎖またはSHA-256が一致しません');packages.push({value,content});previous=value.packageId;
+    }
+    return {assertion,manifest,receipt,roster,packages,baseRevision:state.revision,basePackageId:lastApplied};
+  }
+  function applyPrepared(options,prepared){
+    const O=options.Ops,current=options.getState();if(current.revision!==prepared.baseRevision||(current.syncState?.lastAppliedPackageId||'')!==prepared.basePackageId)throw Error('確認中に保存データが変わりました。更新をもう一度確認します');
+    let next=O.clone(current);
+    // A state that has already received a source package must not be saved by
+    // the previous public app: its unknown-stage editor persisted a script
+    // fallback when only a due date was changed.
+    if(next.syncState?.lastAppliedPackageId&&next.schemaVersion===1)next.schemaVersion=2;
+    if(prepared.roster){const rows=O.staffingPreview(next,prepared.roster),choices=Object.fromEntries(rows.filter(row=>row.kind!=='same').map(row=>[row.incoming.id,'incoming']));next=O.applyStaffing(next,rows,choices);next=O.markRosterVerified(next,prepared.manifest.roster.sha256);}
+    else if(next.syncState?.rosterSha256!==prepared.manifest.roster.sha256)throw Error('担当名簿の反映を確認できません');
+    for(const row of prepared.packages){const preview=O.syncPreview(next,row.value,row.content);if(preview.blocked)throw Error(preview.reasons.join(' / '));next=O.applySync(next,preview,new Date().toISOString());}
+    const changed=O.stable(current)!==O.stable(next);if(changed){options.persist(next);const saved=options.getState();assertResponse(saved.syncState?.lastAppliedPackageId===prepared.manifest.latestPackageId&&saved.syncState?.rosterSha256===prepared.manifest.roster.sha256,'保存後の同期結果を確認できません');}
+    options.writeReceipt({...prepared.receipt,deliveryStatus:prepared.assertion.deliveryStatus,deliveryErrorCode:prepared.assertion.deliveryErrorCode||'',recordedAt:new Date().toISOString()});
+    return {changed,packages:prepared.packages.length,deliveryStatus:prepared.assertion.deliveryStatus,receipt:prepared.receipt};
+  }
+  function create(options){
+    const pin=options.pin||root.OPS_SYNC_PIN,priorReceipt=options.readReceipt?.()||{},initialState=options.getState();
+    const attentionCount=state=>options.Ops?.syncAttention&&Array.isArray(state?.accounts)&&Array.isArray(state?.items)?options.Ops.syncAttention(state).actionable.length:(state?.syncState?.unresolved||[]).length;
+    const status={kind:pairingCapability?'ready':'disconnected',label:pairingCapability?'更新を確認できます':'SNS運用室につなぐ',detail:'',lastFetchSucceededAt:priorReceipt.lastFetchSucceededAt||'',lastParseSucceededAt:priorReceipt.lastParseSucceededAt||'',lastApplySucceededAt:initialState.syncState?.lastApplySucceededAt||'',unresolved:attentionCount(initialState)};
+    let inFlight=null,pending=null,timer=null,pairingRejected=false;
+    const publish=patch=>{Object.assign(status,patch);options.onStatus?.({...status});};
+    const applyPending=async()=>{
+      if(!pending||options.isBusy())return false;const value=pending;pending=null;const result=applyPrepared(options,value);
+      publish({kind:result.deliveryStatus==='last-good'?'delayed':'current',label:result.deliveryStatus==='last-good'?'前回分を表示・更新待ち':result.changed?'更新しました':'最新です',detail:result.deliveryStatus==='last-good'?'配送の確認待ちです':'',lastFetchSucceededAt:result.receipt.lastFetchSucceededAt,lastParseSucceededAt:result.receipt.lastParseSucceededAt,lastApplySucceededAt:options.getState().syncState?.lastApplySucceededAt||'',unresolved:attentionCount(options.getState())});
+      options.onApplied?.(result);return true;
+    };
+    async function syncNow(){
+      if(!pairingCapability||pairingRejected){publish({kind:'disconnected',label:'SNS運用室につなぐ'});return false;}if(inFlight)return inFlight;
+      inFlight=(async()=>{try{if(await applyPending())return true;publish({kind:'checking',label:'更新を確認中',detail:''});const prepared=await prepare(options,options.getState(),pin,pairingCapability);if(options.isBusy()){pending=prepared;publish({kind:'deferred',label:'保存後に更新',detail:'入力中の内容を保持しています'});return false;}pending=prepared;return applyPending();}catch(error){pending=null;if(error.httpStatus===403){pairingRejected=true;publish({kind:'disconnected',label:'SNS運用室につなぐ',detail:'接続の有効期限が切れました。前回保存した内容は保持しています。'});}else publish({kind:'error',label:'更新待ち',detail:error.message||'同期を確認できませんでした'});options.onError?.(error);return false;}finally{inFlight=null;}})();return inFlight;
+    }
+    function start(){if(pairingCapability){syncNow();timer=setInterval(syncNow,5*60*1000);root.document?.addEventListener('visibilitychange',()=>{if(root.document.visibilityState==='visible')syncNow();});}else publish(status);}
+    function resume(){if(pending&&!options.isBusy())syncNow();}
+    function stop(){if(timer)clearInterval(timer);timer=null;}
+    return {start,stop,syncNow,resume,status:()=>({...status}),hasPairing:()=>!!pairingCapability};
+  }
+  return {create,canonical,verifyAssertion,validateManifest,validateReceipt,suffixRows,_capturePairing:capturePairing};
+});
+</script><script>/* Pure domain rules. No network, DOM, credentials or automatic publishing. */
 (function(root,factory){const api=factory();if(typeof module==='object')module.exports=api;else root.Ops=api;})(typeof globalThis!=='undefined'?globalThis:this,()=>{
   'use strict';
   const STAGES=['script','shoot','edit','post'];
@@ -1120,6 +1259,23 @@ main:has(.office-home) { padding: 26px clamp(16px, 3.2vw, 58px) 34px; }
   const PRIMARY_SHEETS={a:'matoba-scripts',b:'okazaki-scripts',c:'uchikoshi-scripts',d:'isogai-scripts'};
   const clone=x=>JSON.parse(JSON.stringify(x));
   const stable=x=>x===null||typeof x!=='object'?JSON.stringify(x):Array.isArray(x)?'['+x.map(stable).join(',')+']':'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}';
+  function syncContentProjection(packageValue){
+    const x=clone(packageValue);for(const k of ['packageId','contentSha256','generatedAt','previousPackageId'])delete x[k];
+    for(const k of ['runId','fetchStartedAt','fetchSucceededAt','parseSucceededAt','packageGeneratedAt'])delete (x.collector||{})[k];
+    for(const room of x.rooms||[]){delete room.fetchedAt;delete room.rateLimit;}
+    for(const op of x.itemOps||[])for(const actionOp of op.actionRecordOps||[])if(actionOp.record)delete actionOp.record.fetchedAt;
+    for(const item of x.sheetPayload?.items||[]){if(item.importMeta){delete item.importMeta.fetchedAt;if(item.importMeta.production)delete item.importMeta.production.scopeFetchedAt;for(const owner of [item,item.importMeta.managedSnapshot||{}])if(typeof owner.sourceRef==='string'&&owner.sourceRef.includes(' / 取得 '))owner.sourceRef=owner.sourceRef.replace(/ \/ 取得 [^ /]+/g,'');}}
+    for(const unresolved of x.unresolved||[])if(/^sheet(?::|-row:)/.test(unresolved.sourceMessageKey||''))delete unresolved.observedAt;
+    return x;
+  }
+  async function sha256Hex(text){
+    const bytes=new TextEncoder().encode(text);let digest;
+    if(globalThis.crypto?.subtle)digest=await globalThis.crypto.subtle.digest('SHA-256',bytes);
+    else if(typeof require==='function')return require('node:crypto').createHash('sha256').update(bytes).digest('hex');
+    else throw Error('SHA-256を検証できません');
+    return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  }
+  async function verifySyncPackage(incoming){return sha256Hex(stable(syncContentProjection(incoming)));}
   const jstDay=(now=new Date())=>new Date(new Date(now).getTime()+32400000).toISOString().slice(0,10);
   function validDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T00:00:00+09:00');return !isNaN(d)&&jstDay(d)===s;}
   function validTime(s){return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00\+09:00$/.test(s)&&validDate(s.slice(0,10))&&+s.slice(11,13)<24&&+s.slice(14,16)<60;}
@@ -1195,16 +1351,31 @@ main:has(.office-home) { padding: 26px clamp(16px, 3.2vw, 58px) 34px; }
     const byAccount={};
     for(const account of state.accounts){
       const rows=state.items.filter(i=>i.accountId===account.id),ordered=[],ambiguous=[];
-      for(const item of rows){const order=productionOrder(item);if(order)ordered.push({item,order});else if(item.importMeta?.sheetKey===PRIMARY_SHEETS[account.id])ambiguous.push(item);}
+      const held=(state.syncState?.unresolved||[]).filter(row=>['sheet-row-identity-changed','sheet-row-disappeared'].includes(row.reason)&&row.accountId===account.id).map(row=>{let sequence=Number(row.productionSequence);if(!Number.isSafeInteger(sequence)||sequence<=0){const match=row.reason==='sheet-row-identity-changed'?String(row.sourceMessageKey||'').match(/:(\d+)$/):(row.taskRefs||[]).length===1?String(row.taskRefs[0]).match(/^No\.(\d+)$/):null;sequence=match?Number(match[1]):NaN;}return Number.isSafeInteger(sequence)&&sequence>0?{sequence,row}:null;}).filter(Boolean),heldSequences=new Set(held.map(row=>row.sequence));
+      for(const item of rows){const order=productionOrder(item);if(order&&heldSequences.has(order.sequence))ambiguous.push(item);else if(order)ordered.push({item,order});else if(item.importMeta?.sheetKey===PRIMARY_SHEETS[account.id])ambiguous.push(item);}
       ordered.sort((a,b)=>a.order.sequence-b.order.sequence||a.item.id.localeCompare(b.item.id));
       const counts=new Map();for(const row of ordered)counts.set(row.order.sequence,(counts.get(row.order.sequence)||0)+1);
       const unique=ordered.filter(row=>counts.get(row.order.sequence)===1),duplicates=ordered.filter(row=>counts.get(row.order.sequence)>1).map(row=>row.item);
-      const windowRows=unique.slice(-limit),windowItems=windowRows.map(row=>row.item),windowIds=new Set(windowItems.map(i=>i.id));
+      const slotSequences=[...new Set([...ordered.map(row=>row.order.sequence),...heldSequences])].sort((a,b)=>a-b),windowSequences=slotSequences.slice(-limit),windowSet=new Set(windowSequences),windowRows=unique.filter(row=>windowSet.has(row.order.sequence)),windowItems=windowRows.map(row=>row.item),windowIds=new Set(windowItems.map(i=>i.id));
       const manual=rows.filter(i=>!i.importMeta&&i.sourceId==='manual'&&!dashboardStatus(i).finished);
       const current=[...windowItems.filter(i=>!dashboardStatus(i).finished&&sourceClaimMeaning(i.importMeta)!=='posted'),...manual.filter(i=>!windowIds.has(i.id))];
-      byAccount[account.id]={account,limit,window:windowItems,current,manual,history:rows.filter(i=>!windowIds.has(i.id)&&!manual.includes(i)),ambiguous:[...ambiguous,...duplicates],order:windowRows.map(row=>({id:row.item.id,...row.order})),boundary:windowRows.length?{oldest:windowRows[0].order.sequence,newest:windowRows.at(-1).order.sequence}:null};
+      byAccount[account.id]={account,limit,window:windowItems,current,manual,history:rows.filter(i=>!windowIds.has(i.id)&&!manual.includes(i)),ambiguous:[...ambiguous,...duplicates],reserved:held.filter(row=>windowSet.has(row.sequence)),order:windowRows.map(row=>({id:row.item.id,...row.order})),boundary:windowSequences.length?{oldest:windowSequences[0],newest:windowSequences.at(-1)}:null};
     }
     return {limit,byAccount,current:Object.values(byAccount).flatMap(x=>x.current),window:Object.values(byAccount).flatMap(x=>x.window)};
+  }
+  function syncAttention(state){
+    const scope=recentScope(state),actionable=[],diagnostic=[];
+    for(const row of state.syncState?.unresolved||[]){
+      const account=scope.byAccount[row.accountId],refs=new Set(row.taskRefs||[]);let current=false;
+      if(account){
+        const visible=[...account.window,...account.ambiguous],ids=new Set(visible.map(item=>item.id));
+        current=(row.candidateItemIds||[]).some(id=>ids.has(id))||visible.some(item=>{const meta=item.importMeta||{},production=meta.production||{},values=[meta.number,production.operationalNo].filter(value=>value!==undefined&&value!==null&&String(value)!=='').map(value=>'No.'+String(value).replace(/^No\./,''));return values.some(value=>refs.has(value));});
+        let sequence=Number(row.productionSequence);if((!Number.isSafeInteger(sequence)||sequence<=0)&&['sheet-row-identity-changed','sheet-row-disappeared'].includes(row.reason)){const match=row.reason==='sheet-row-identity-changed'?String(row.sourceMessageKey||'').match(/:(\d+)$/):(row.taskRefs||[]).length===1?String(row.taskRefs[0]).match(/^No\.(\d+)$/):null;sequence=match?Number(match[1]):NaN;}
+        if(!current&&Number.isSafeInteger(sequence)&&sequence>0&&account.boundary)current=sequence>=account.boundary.oldest&&sequence<=account.boundary.newest;
+      }
+      (current?actionable:diagnostic).push(row);
+    }
+    return {actionable,diagnostic};
   }
   function responsibility(stage,item){
     const assignment=item.stages?.[stage]?.assignment,legacy=item.stages?.[stage]?.owner;
@@ -1214,11 +1385,11 @@ main:has(.office-home) { padding: 26px clamp(16px, 3.2vw, 58px) 34px; }
   const DEFAULT_ROLE_KEYS=['scriptCreator','scriptReviewer','shooter','editor','editReviewer','poster','postReviewer'];
   function defaultRoleKey(action){if(!action?.stage)return null;const role=action.role||'';if(action.stage==='script')return /確認|添削|レビュー/.test(role)?'scriptReviewer':'scriptCreator';if(action.stage==='shoot')return 'shooter';if(action.stage==='edit')return /確認|検収|レビュー/.test(role)?'editReviewer':'editor';if(action.stage==='post')return /確認|照合|レビュー/.test(role)?'postReviewer':'poster';return null;}
   function withAccountDefault(action,account){const a=clone(action),key=defaultRoleKey(a),fallback=key&&account?.actionDefaults?.[key];if(!a.person&&!a.defaultBlocked&&a.assignmentMode!=='unassigned'&&fallback?.person){a.person=fallback.person;a.assigned=true;a.assignmentSource='account-default';a.assignmentSourceRef=fallback.sourceRef||'';}return a;}
-  const ACTION_KINDS=['edit_request','video_completion_claim','video_review','material_submission','post_request','script_check_request'];
+  const ACTION_KINDS=['edit_request','video_completion_claim','video_review','material_submission','post_request','script_check_request','script_completion_claim'];
   function dueNone(){return {kind:'none',value:'',certainty:'plan'};}
   function latestActionRecord(item){
     const rows=Array.isArray(item.actionRecords)?item.actionRecords:[];
-    return rows.slice().sort((a,b)=>Date.parse(b.observedAt)-Date.parse(a.observedAt)||b.id.localeCompare(a.id))[0]||null;
+    return rows.filter(r=>!r.sourceState||r.sourceState==='active').slice().sort((a,b)=>Date.parse(b.effectiveAt||b.observedAt)-Date.parse(a.effectiveAt||a.observedAt)||b.id.localeCompare(a.id))[0]||null;
   }
   function sourceActionRecord(record){
     if(!record)return null;
@@ -1233,12 +1404,13 @@ main:has(.office-home) { padding: 26px clamp(16px, 3.2vw, 58px) 34px; }
       return {stage:'post',title:'投稿を予約する',role:'投稿担当',person,due,context:'投稿依頼あり・実投稿未確認',handoffRole:'投稿確認',source:record};
     }
     if(record.kind==='script_check_request')return {stage:'script',title:'台本を確認する',role:'台本確認担当',person,due,context:'台本確認依頼あり',handoffRole:'台本作成担当',source:record};
+    if(record.kind==='script_completion_claim')return {stage:'script',title:'台本の提出を確認する',role:'台本確認担当',person:'',due:dueNone(),context:'台本提出申告あり・内容未確認',handoffRole:'撮影担当',source:record};
     return null;
   }
   function currentAction(item,status=dashboardStatus(item),account=null){
     if(item.manualAction){const a=item.manualAction,mode=a.assignmentMode||(a.person?'override':'inherit'),manual={...clone(a),assignmentMode:mode,person:mode==='override'?a.person||'':'',assigned:mode==='override'&&!!a.person,defaultBlocked:mode==='unassigned',dueSource:'manual',context:'アプリで確定',source:null};return withAccountDefault(manual,account);}
     if(!manualStageSignal(item)){
-      const sourceIndex=STAGES.indexOf(status.displayStage),eventAction=(Array.isArray(item.actionRecords)?item.actionRecords:[]).slice().sort((a,b)=>Date.parse(b.observedAt)-Date.parse(a.observedAt)||b.id.localeCompare(a.id)).map(sourceActionRecord).find(a=>a&&(sourceIndex<0||STAGES.indexOf(a.stage)>=sourceIndex));
+      const sourceIndex=STAGES.indexOf(status.displayStage),eventAction=(Array.isArray(item.actionRecords)?item.actionRecords:[]).filter(r=>!r.sourceState||r.sourceState==='active').slice().sort((a,b)=>Date.parse(b.effectiveAt||b.observedAt)-Date.parse(a.effectiveAt||a.observedAt)||b.id.localeCompare(a.id)).map(sourceActionRecord).find(a=>a&&(sourceIndex<0||STAGES.indexOf(a.stage)>=sourceIndex));
       // A later sheet stage supersedes an older request (for example a script
       // check request followed by "撮影中"). Later-stage evidence may still
       // advance a lagging sheet, but never moves the action backwards.
@@ -1276,6 +1448,13 @@ main:has(.office-home) { padding: 26px clamp(16px, 3.2vw, 58px) 34px; }
       else for(const r of i.actionRecords){
         if(!r||typeof r!=='object'||Array.isArray(r)||!safeText(r.id||'')||!(r.id||'').trim()||!ACTION_KINDS.includes(r.kind)||!STAGES.includes(r.stage)||!safeText(r.role||'')||(r.role||'').length>80||!safeText(r.person||'')||(r.person||'').length>80||!safeText(r.statusEvidence||'')||(r.statusEvidence||'').length>120||!safeText(r.sourceRef||'')||!(r.sourceRef||'').trim()||(r.sourceRef||'').length>2000||!safeText(r.observedAt||'')||Number.isNaN(Date.parse(r.observedAt)))errors.push('アクション記録が不正です');
         const d=r?.due;if(!d||!['none','date','time'].includes(d.kind)||!['plan','confirmed'].includes(d.certainty)||typeof d.value!=='string'||d.kind==='date'&&!validDate(d.value)||d.kind==='time'&&!validTime(d.value)||d.kind==='none'&&d.value!=='')errors.push('アクション期限が不正です');
+        if(r?.sourceMessageKey!==undefined&&(!safeText(r.sourceMessageKey)||!/^cw:[^\s]{1,190}$/.test(r.sourceMessageKey)))errors.push('アクション記録のsource messageが不正です');
+        if(r?.sourceState!==undefined&&!['active','retracted','deleted','needs_review'].includes(r.sourceState))errors.push('アクション記録のsource状態が不正です');
+        for(const k of ['effectiveAt','fetchedAt'])if(r?.[k]!==undefined&&(!safeText(r[k])||Number.isNaN(Date.parse(r[k]))))errors.push('アクション記録の時刻が不正です');
+        if(r?.personId!==undefined&&(!safeText(r.personId)||!/^[A-Za-z0-9._:-]{1,80}$/.test(r.personId)))errors.push('アクション記録の人物IDが不正です');
+        if(r?.authorPersonId!==undefined&&r.authorPersonId!==''&&(!safeText(r.authorPersonId)||!/^[A-Za-z0-9._:-]{1,80}$/.test(r.authorPersonId)))errors.push('アクション記録の依頼者IDが不正です');
+        for(const k of ['personLabelObserved','authorLabelObserved'])if(r?.[k]!==undefined&&(!safeText(r[k])||r[k].length>80))errors.push('アクション記録の観測名が不正です');
+        if(r?.taskRefs!==undefined&&(!Array.isArray(r.taskRefs)||!r.taskRefs.length||r.taskRefs.length>30||r.taskRefs.some(x=>!safeText(x)||!x.trim()||x.length>120)))errors.push('アクション記録のtask refが不正です');
       }
       if(Array.isArray(i.actionRecords)&&new Set(i.actionRecords.map(r=>r.id)).size!==i.actionRecords.length)errors.push('アクション記録IDの重複');
     }
@@ -1316,11 +1495,11 @@ main:has(.office-home) { padding: 26px clamp(16px, 3.2vw, 58px) 34px; }
     if(Number.isNaN(Date.parse(meta.fetchedAt)))errors.push('シート取得時刻が不正です');
     if(meta.number!==null&&meta.number!==undefined&&(!safeText(meta.number)||meta.number.length>120))errors.push('シートNo.が不正です');
     if(!safeText(meta.sourceClaim)||meta.sourceClaim.length>1000)errors.push('シート申告状態が不正です');
-    if(!['script','filming','editing','posting','posted','unknown'].includes(meta.claimGroup)||!STAGES.includes(meta.suggestedStage))errors.push('シート状態の分類が不正です');
+    if(!['script','filming','editing','posting','posted','unknown'].includes(meta.claimGroup)||!(STAGES.includes(meta.suggestedStage)||meta.claimGroup==='unknown'&&meta.suggestedStage===''))errors.push('シート状態の分類が不正です');
     if(!meta.managedSnapshot||typeof meta.managedSnapshot!=='object'||Array.isArray(meta.managedSnapshot))errors.push('シート取込基準が不正です');
     else for(const k of ['title','note','sourceRef','referenceVideo'])if(!safeText(meta.managedSnapshot[k])||meta.managedSnapshot[k].length>2000)errors.push('シート取込基準が不正です');
     for(const k of ['referenceColumn','referenceFormula'])if(meta[k]!==undefined&&(!safeText(meta[k])||meta[k].length>500))errors.push('シート取込情報が不正です');
-    if(meta.production!==undefined){const p=meta.production;if(!p||typeof p!=='object'||Array.isArray(p)||!Number.isSafeInteger(p.sequence)||p.sequence<1||p.sequence>1000000||!['explicit_no','source_row'].includes(p.basis)||!['high','medium'].includes(p.confidence)||!safeText(p.operationalNo||'')||(p.operationalNo||'').length>120||!safeText(p.dateLiteral||'')||(p.dateLiteral||'').length>40||!safeText(p.scriptCreator||'')||(p.scriptCreator||'').length>80||!safeText(p.scriptCreatorRef||'')||(p.scriptCreatorRef||'').length>500||!safeText(p.scopeFetchedAt||'')||Number.isNaN(Date.parse(p.scopeFetchedAt)))errors.push('制作順・作成記録が不正です');}
+    if(meta.production!==undefined){const p=meta.production,optionalText=(k,n)=>p[k]===undefined||safeText(p[k]||'')&&(p[k]||'').length<=n;if(!p||typeof p!=='object'||Array.isArray(p)||!Number.isSafeInteger(p.sequence)||p.sequence<1||p.sequence>1000000||!['explicit_no','source_row','live-source-order'].includes(p.basis)||!['high','medium'].includes(p.confidence)||!optionalText('operationalNo',120)||!optionalText('candidateOperationalNo',120)||!optionalText('candidateBasis',120)||!optionalText('mappingEvidence',120)||!optionalText('dateLiteral',40)||!optionalText('scriptCreator',80)||!optionalText('scriptCreatorRef',500)||!safeText(p.scopeFetchedAt||'')||Number.isNaN(Date.parse(p.scopeFetchedAt)))errors.push('制作順・作成記録が不正です');}
     if(meta.sourceRecords!==undefined){if(!Array.isArray(meta.sourceRecords)||meta.sourceRecords.length<2||meta.sourceRecords.length>20)errors.push('統合元の記録が不正です');else for(const r of meta.sourceRecords)if(!r||!safeText(r.sheetKey)||!safeText(r.tabTitle)||!Number.isInteger(r.rowNumber)||r.rowNumber<1||!safeText(r.sourceUrl)||!safeText(r.sourceClaim||''))errors.push('統合元の記録が不正です');}
     return [...new Set(errors)];
   }
@@ -1422,7 +1601,7 @@ main:has(.office-home) { padding: 26px clamp(16px, 3.2vw, 58px) 34px; }
     return validateState(x);
   }
   function validateState(x){
-    if(!x||x.schemaVersion!==1||!['production','demo'].includes(x.datasetType)||x.workspaceId!=='sns-ops-local-v1'||!Array.isArray(x.items)||!Array.isArray(x.accounts)||!Array.isArray(x.sources))throw Error('対応する運用データではありません');
+    if(!x||![1,2].includes(x.schemaVersion)||!['production','demo'].includes(x.datasetType)||x.workspaceId!=='sns-ops-local-v1'||!Array.isArray(x.items)||!Array.isArray(x.accounts)||!Array.isArray(x.sources))throw Error('対応する運用データではありません');
     if(x.items.length>2000||x.accounts.length!==4||new Set(x.accounts.map(a=>a.id)).size!==4)throw Error('案件数または4アカウントの定義を確認してください');
     if(!Number.isSafeInteger(x.revision)||x.revision<0)throw Error('保存版が不正です');
     const invalidAccount=x.accounts.some(a=>{
@@ -1437,6 +1616,7 @@ main:has(.office-home) { padding: 26px clamp(16px, 3.2vw, 58px) 34px; }
     if(x.accountEvents!==undefined){if(!Array.isArray(x.accountEvents)||x.accountEvents.length>200)throw Error('関連依頼の形式が不正です');for(const e of x.accountEvents){const dueOk=e&&((typeof e.due==='string'&&(e.due==='unknown'||validDate(e.due)))||(Array.isArray(e.due)&&e.due.length>0&&e.due.length<=40&&e.due.every(validDate)));if(!e||typeof e!=='object'||Array.isArray(e)||!safeText(e.id||'')||!(e.id||'').trim()||!Array.isArray(e.accountIds)||!e.accountIds.length||e.accountIds.some(id=>!x.accounts.some(a=>a.id===id))||!Array.isArray(e.recordIds)||e.recordIds.some(id=>!safeText(id)||!id.trim()||id.length>120)||!safeText(e.kind||'')||!safeText(e.requestedBy||'')||!safeText(e.assignedTo||'')||!safeText(e.statusEvidence||'')||!safeText(e.observedAt||'')||Number.isNaN(Date.parse(e.observedAt))||!safeText(e.sourceRef||'')||!(e.sourceRef||'').trim()||!dueOk)throw Error('関連依頼の形式が不正です');}if(new Set(x.accountEvents.map(e=>e.id)).size!==x.accountEvents.length)throw Error('関連依頼IDの重複');}
     validateStaffing(x.staffing,x.accounts);
     if(x.staffing?.lastPackageGeneratedAt!==undefined&&(!safeText(x.staffing.lastPackageGeneratedAt)||Number.isNaN(Date.parse(x.staffing.lastPackageGeneratedAt))))throw Error('担当名簿の取込時刻が不正です');
+    validateSyncState(x.syncState);
     for(const i of x.items){const e=validateItem(i,x.accounts);if(e.length)throw Error(i.id+': '+e.join(' / '));if(!x.sources.some(s=>s.id===i.sourceId))throw Error('出典が未定義: '+i.id);}
     return clone(x);
   }
@@ -1470,6 +1650,125 @@ main:has(.office-home) { padding: 26px clamp(16px, 3.2vw, 58px) 34px; }
     if(Array.isArray(preview.accountEvents))x.accountEvents=clone(preview.accountEvents);
     x.revision++;return validateState(x);
   }
+  const SYNC_ROOM_STATUSES=['ok','no_new_messages','gap','limited','auth_error','forbidden','rate_limited','transport_error','schema_error'];
+  function validInstant(value){return typeof value==='string'&&!Number.isNaN(Date.parse(value));}
+  function validateSyncState(sync){
+    if(sync===undefined)return;
+    if(!sync||sync.schemaVersion!==1||typeof sync.rooms!=='object'||Array.isArray(sync.rooms)||!safeText(sync.rosterSha256||'')||!/^$|^[a-f0-9]{64}$/.test(sync.rosterSha256||'')||!safeText(sync.lastAppliedPackageId||'')||(sync.lastAppliedPackageId||'').length>160)throw Error('同期状態が不正です');
+    for(const k of ['lastFetchSucceededAt','lastParseSucceededAt','lastApplySucceededAt'])if(sync[k]!==undefined&&sync[k]!==''&&!validInstant(sync[k]))throw Error('同期成功時刻が不正です');
+    if(sync.unresolved!==undefined&&(!Array.isArray(sync.unresolved)||sync.unresolved.length>1000))throw Error('同期の要確認一覧が不正です');
+    if(sync.retractedAssignments!==undefined&&(!Array.isArray(sync.retractedAssignments)||sync.retractedAssignments.some(x=>!safeText(x)||x.length>100)))throw Error('同期の失効割当が不正です');
+    if(sync.browserArchive!==undefined){const a=sync.browserArchive;if(!a||!Number.isSafeInteger(a.actionRecords)||a.actionRecords<0||!Number.isSafeInteger(a.accountEvents)||a.accountEvents<0||!safeText(a.ledgerThroughPackageId||'')||(a.ledgerThroughPackageId||'').length>160)throw Error('同期の外部監査履歴参照が不正です');}
+  }
+  function markRosterVerified(state,sha256){
+    validateState(state);if(!/^[a-f0-9]{64}$/.test(sha256||''))throw Error('担当名簿SHA-256が不正です');
+    const x=clone(state);x.syncState=x.syncState||{schemaVersion:1,rosterSha256:'',lastAppliedPackageId:'',rooms:{}};x.syncState.rosterSha256=sha256;return validateState(x);
+  }
+  function newestFirst(a,b){return Date.parse(b.effectiveAt||b.observedAt)-Date.parse(a.effectiveAt||a.observedAt)||b.id.localeCompare(a.id);}
+  function browserActionProjection(records,limit=80){
+    const local=records.filter(r=>!r.sourceMessageKey),managed=records.filter(r=>r.sourceMessageKey).sort(newestFirst),slots=Math.max(0,limit-local.length),kept=managed.slice(0,slots);
+    return {records:[...local,...kept].sort((a,b)=>Date.parse(a.effectiveAt||a.observedAt)-Date.parse(b.effectiveAt||b.observedAt)||a.id.localeCompare(b.id)),archived:managed.length-kept.length};
+  }
+  function compactBrowserProjection(state,packageId){
+    let actionRecords=0,accountEvents=0;
+    for(const item of state.items){const projected=browserActionProjection(item.actionRecords||[]);item.actionRecords=projected.records;actionRecords+=projected.archived;}
+    const events=state.accountEvents||[],local=events.filter(e=>!e.sourceMessageKey),managed=events.filter(e=>e.sourceMessageKey).sort(newestFirst),slots=Math.max(0,200-local.length),kept=managed.slice(0,slots);accountEvents=managed.length-kept.length;state.accountEvents=[...local,...kept];
+    const prior=state.syncState?.browserArchive||{actionRecords:0,accountEvents:0};
+    return {actionRecords:prior.actionRecords+actionRecords,accountEvents:prior.accountEvents+accountEvents,ledgerThroughPackageId:packageId};
+  }
+  function managedActionRecords(item){return (item.actionRecords||[]).filter(r=>r.sourceMessageKey).map(clone).sort((a,b)=>a.id.localeCompare(b.id));}
+  function legacyActionMatches(item,record){
+    const at=Date.parse(record.effectiveAt||record.observedAt||'');if(!Number.isFinite(at))return [];
+    return (item.actionRecords||[]).filter(old=>!old.sourceMessageKey&&old.sourceState!=='retracted'&&old.kind===record.kind&&Number.isFinite(Date.parse(old.effectiveAt||old.observedAt||''))&&Math.abs(Date.parse(old.effectiveAt||old.observedAt)-at)<=120000);
+  }
+  function legacyAssignmentMatches(assignments,incoming){
+    return (assignments||[]).filter(old=>old.id!==incoming.id&&!/^cw-assignment:/.test(old.id||'')&&old.sourceRef===incoming.sourceRef&&old.personId===incoming.personId&&old.accountId===incoming.accountId&&old.role===incoming.role);
+  }
+  function validateSyncRecord(record,state,item){
+    if(!record||!record.sourceMessageKey||record.sourceState!=='active')throw Error('同期action recordの根拠状態が不正です');
+    const candidate=clone(item),rows=(candidate.actionRecords||[]).filter(r=>r.id!==record.id);rows.push(clone(record));candidate.actionRecords=browserActionProjection(rows).records;
+    const errors=validateItem(candidate,state.accounts);if(errors.length)throw Error(candidate.id+': '+errors.join(' / '));
+  }
+  function validateSyncEvent(event,state){
+    if(!event||!safeText(event.sourceMessageKey||'')||!/^cw:[^\s]{1,190}$/.test(event.sourceMessageKey||''))throw Error('同期account eventの根拠が不正です');
+    const x=clone(state),rows=(x.accountEvents||[]).filter(e=>e.id!==event.id);rows.push(clone(event));const local=rows.filter(e=>!e.sourceMessageKey),managed=rows.filter(e=>e.sourceMessageKey).sort(newestFirst);x.accountEvents=[...local,...managed.slice(0,Math.max(0,200-local.length))];validateState(x);
+  }
+  function syncPreview(state,incoming,verifiedContentSha256){
+    validateState(state);
+    if(!incoming||incoming.kind!=='sns-ops-chatwork-sync-package-v1'||incoming.schemaVersion!==1||incoming.datasetType!==state.datasetType||incoming.workspaceId!==state.workspaceId)throw Error('対応する同期packageではありません');
+    for(const k of ['packageId','generatedAt','requiredRosterSha256','contentSha256'])if(!safeText(incoming[k]||'')||!incoming[k])throw Error('同期packageの識別情報が不正です');
+    if(!/^[A-Za-z0-9._:-]{1,160}$/.test(incoming.packageId)||!validInstant(incoming.generatedAt)||!/^[a-f0-9]{64}$/.test(incoming.requiredRosterSha256))throw Error('同期packageの識別情報が不正です');
+    if(!/^[a-f0-9]{64}$/.test(incoming.contentSha256)||verifiedContentSha256!==incoming.contentSha256)throw Error('同期packageのSHA-256検証が一致しません');
+    if(!incoming.collector||incoming.collector.contentProjectionVersion!==2||!validInstant(incoming.collector.fetchSucceededAt)||!validInstant(incoming.collector.parseSucceededAt)||!validInstant(incoming.collector.packageGeneratedAt))throw Error('同期packageの版または成功時刻が不正です');
+    if(!Array.isArray(incoming.rooms)||!incoming.rooms.length||!Array.isArray(incoming.personOps||[])||!Array.isArray(incoming.itemOps)||!Array.isArray(incoming.accountEventOps)||!Array.isArray(incoming.staffingAssignmentOps)||!Array.isArray(incoming.unresolved))throw Error('同期packageの配列が不正です');
+    const alreadyApplied=state.syncState?.lastAppliedPackageId===incoming.packageId;
+    const reasons=[];
+    if(!alreadyApplied&&state.syncState?.lastAppliedPackageId!==(incoming.previousPackageId||''))reasons.push('前の同期packageが一致しません');
+    if(state.syncState?.rosterSha256!==incoming.requiredRosterSha256)reasons.push('必須名簿が反映されていません');
+    for(const room of incoming.rooms){if(!room||!safeText(room.roomKey||'')||!SYNC_ROOM_STATUSES.includes(room.status)||!validInstant(room.fetchedAt)||!Number.isSafeInteger(room.messageCount)||room.messageCount<0||room.messageCount>100||typeof room.gapDetected!=='boolean'||typeof room.messageLimitation!=='boolean'||room.required!==undefined&&typeof room.required!=='boolean')throw Error('同期room receiptが不正です');if(room.required!==false&&(!['ok','no_new_messages'].includes(room.status)||room.gapDetected||room.messageLimitation))reasons.push(room.roomKey+' の取得が完了していません');}
+    let projected=state,sheetRows=[];
+    if(incoming.sheetPayload!==undefined){
+      if(!incoming.sheetPayload||incoming.sheetPayload.schemaVersion!==1||incoming.sheetPayload.datasetType!==state.datasetType||!Array.isArray(incoming.sheetPayload.items))throw Error('同期Sheet payloadが不正です');
+      sheetRows=importPreview(state,incoming.sheetPayload);
+      if(sheetRows.some(r=>r.kind==='invalid'||r.errors?.length))throw Error('同期Sheet差分に不正な行があります');
+      const choices=Object.fromEntries(sheetRows.filter(r=>['new','conflict'].includes(r.kind)).map(r=>[r.incoming.id,'incoming']));
+      projected=applyImport(state,sheetRows,choices);
+    }
+    const personRows=[],projectedPeople=clone(state.staffing?.people||[]),seenPeople=new Set();
+    for(const op of incoming.personOps||[]){
+      if(!op||op.op!=='create'||op.expected!=='absent'||!safeStaffSourceRef(op.sourceRef)||!validInstant(op.observedAt))throw Error('同期person operationが不正です');
+      const person=validateStaffPerson(op.person,state.accounts);if(person.roles.length)throw Error('同期で継続・実績役割は作成できません');if(seenPeople.has(person.id))throw Error('同期person IDが重複しています');seenPeople.add(person.id);
+      const current=projectedPeople.find(p=>p.id===person.id);if(current&&stable(current)!==stable(person)){personRows.push({kind:'conflict',operation:clone(op),reason:'同じstable IDの人物が既に存在します'});continue;}
+      if(!current)projectedPeople.push(person);personRows.push({kind:current?'same':'safe',operation:clone(op)});
+    }
+    const rows=[];
+    for(const op of incoming.itemOps){
+      if(!op||!safeText(op.itemId||'')||!state.accounts.some(a=>a.id===op.accountId)||!op.match||op.match.candidateCount!==1||!Array.isArray(op.actionRecordOps))throw Error('同期item operationが不正です');
+      const current=projected.items.find(i=>i.id===op.itemId);if(!current||current.accountId!==op.accountId){rows.push({kind:'conflict',operation:clone(op),reason:'対象itemが一意に存在しません'});continue;}
+      const seen=new Set();for(const actionOp of op.actionRecordOps){if(!actionOp||!['upsert','retract'].includes(actionOp.op))throw Error('同期action operationが不正です');const id=actionOp.op==='upsert'?actionOp.record?.id:actionOp.recordId;if(!safeText(id||'')||!id||seen.has(id))throw Error('同期action IDが不正または重複しています');seen.add(id);if(actionOp.op==='upsert')validateSyncRecord(actionOp.record,state,current);}
+      const legacyLinks={};for(const actionOp of op.actionRecordOps){if(actionOp.op==='upsert')legacyLinks[actionOp.record.id]=legacyActionMatches(current,actionOp.record).map(r=>r.id);}
+      rows.push({kind:'safe',operation:clone(op),oldManagedRecords:managedActionRecords(current),legacyLinks});
+    }
+    const accountIds=new Set();for(const op of incoming.accountEventOps){if(!op||!['upsert','retract'].includes(op.op))throw Error('同期account event operationが不正です');const id=op.op==='upsert'?op.event?.id:op.eventId;if(!safeText(id||'')||!id||accountIds.has(id))throw Error('同期account event IDが不正または重複しています');accountIds.add(id);if(op.op==='upsert')validateSyncEvent(op.event,state);}
+    const assignmentIds=new Set();for(const op of incoming.staffingAssignmentOps){if(!op||!['upsert','retract'].includes(op.op))throw Error('同期staffing operationが不正です');const id=op.op==='upsert'?op.assignment?.id:op.assignmentId;if(!safeText(id||'')||!id||assignmentIds.has(id))throw Error('同期staffing IDが不正または重複しています');assignmentIds.add(id);if(op.op==='upsert')validateStaffAssignment(op.assignment,state.accounts,projectedPeople);}
+    for(const row of incoming.unresolved)if(!row||!safeText(row.reason||'')||!safeText(row.sourceMessageKey||'')||!Array.isArray(row.candidateItemIds||[])||!Array.isArray(row.taskRefs||[])||!safeText(row.evidenceExcerpt||'')||(row.evidenceExcerpt||'').length>500)throw Error('同期の要確認行が不正です');
+    if(personRows.some(r=>r.kind==='conflict'))reasons.push('人物stable IDの競合があります');
+    return {package:clone(incoming),alreadyApplied,blocked:reasons.length>0,reasons:[...new Set(reasons)],sheetRows,personRows,rows,oldPeople:clone(state.staffing?.people||[]),oldAccountEvents:clone(state.accountEvents||[]),oldAssignments:clone(state.staffing?.assignments||[])};
+  }
+  function applySync(state,preview,appliedAt){
+    if(!preview||!preview.package)throw Error('先に同期差分を確認してください');if(preview.blocked)throw Error(preview.reasons.join(' / '));if(preview.alreadyApplied)return clone(state);
+    if(!validInstant(appliedAt))throw Error('反映成功時刻が不正です');
+    const incoming=preview.package;let x=clone(state),changed=false;
+    if(preview.sheetRows?.length){const choices=Object.fromEntries(preview.sheetRows.filter(r=>['new','conflict'].includes(r.kind)).map(r=>[r.incoming.id,'incoming']));x=applyImport(x,preview.sheetRows,choices);changed=preview.sheetRows.some(r=>['new','conflict'].includes(r.kind));}
+    for(const row of preview.rows){if(row.kind!=='safe')continue;const item=x.items.find(i=>i.id===row.operation.itemId);if(stable(managedActionRecords(item))!==stable(row.oldManagedRecords))throw Error('プレビュー後にsource記録が変わりました。再比較してください');const records=item.actionRecords||[];let itemChanged=false;
+      for(const op of row.operation.actionRecordOps){
+        const id=op.op==='upsert'?op.record.id:op.recordId,index=records.findIndex(r=>r.id===id);
+        if(op.op==='upsert'){
+          for(const legacyId of row.legacyLinks?.[id]||[]){const legacyIndex=records.findIndex(r=>r.id===legacyId);if(legacyIndex>=0&&records[legacyIndex].sourceState!=='retracted'){records[legacyIndex]={...records[legacyIndex],sourceState:'retracted',retractionReason:'superseded-by-stable-source'};itemChanged=true;}}
+          if(index<0){records.push(clone(op.record));itemChanged=true;}else if(stable(records[index])!==stable(op.record)){records[index]=clone(op.record);itemChanged=true;}
+        }else{
+          const target=index>=0?records[index]:null,linked=target?legacyActionMatches(item,target).map(r=>r.id):[];
+          if(index>=0&&records[index].sourceState!=='retracted'){records[index]={...records[index],sourceState:'retracted',retractionReason:op.reason||'source-retracted'};itemChanged=true;}
+          for(const legacyId of linked){const legacyIndex=records.findIndex(r=>r.id===legacyId);if(legacyIndex>=0&&records[legacyIndex].sourceState!=='retracted'){records[legacyIndex]={...records[legacyIndex],sourceState:'retracted',retractionReason:op.reason||'source-retracted'};itemChanged=true;}}
+        }
+      }
+      if(itemChanged){records.sort((a,b)=>Date.parse(a.effectiveAt||a.observedAt)-Date.parse(b.effectiveAt||b.observedAt)||a.id.localeCompare(b.id));item.actionRecords=records;item.revision++;changed=true;}
+    }
+    if(stable(x.accountEvents||[])!==stable(preview.oldAccountEvents))throw Error('プレビュー後に関連記録が変わりました。再比較してください');x.accountEvents=x.accountEvents||[];
+    for(const op of incoming.accountEventOps){const id=op.op==='upsert'?op.event.id:op.eventId,index=x.accountEvents.findIndex(e=>e.id===id);if(op.op==='upsert'){if(index<0){x.accountEvents.push(clone(op.event));changed=true;}else if(stable(x.accountEvents[index])!==stable(op.event)){x.accountEvents[index]=clone(op.event);changed=true;}}else if(index>=0&&x.accountEvents[index].sourceState!=='retracted'){x.accountEvents[index]={...x.accountEvents[index],sourceState:'retracted',retractionReason:op.reason||'source-retracted'};changed=true;}}
+    x.staffing=x.staffing||{schemaVersion:1,people:[],assignments:[]};if(stable(x.staffing.people||[])!==stable(preview.oldPeople))throw Error('プレビュー後に人物名簿が変わりました。再比較してください');
+    for(const row of preview.personRows||[]){if(row.kind!=='safe')continue;const person=validateStaffPerson(row.operation.person,x.accounts);if(!x.staffing.people.some(p=>p.id===person.id)){x.staffing.people.push(person);changed=true;}}
+    x.staffing.people.sort((a,b)=>a.id.localeCompare(b.id));if(stable(x.staffing.assignments||[])!==stable(preview.oldAssignments))throw Error('プレビュー後に特定割当が変わりました。再比較してください');x.staffing.assignments=x.staffing.assignments||[];const retracted=[];
+    for(const op of incoming.staffingAssignmentOps){const id=op.op==='upsert'?op.assignment.id:op.assignmentId,index=x.staffing.assignments.findIndex(a=>a.id===id);if(op.op==='upsert'){for(const old of legacyAssignmentMatches(x.staffing.assignments,op.assignment)){const oldIndex=x.staffing.assignments.findIndex(a=>a.id===old.id);if(oldIndex>=0){x.staffing.assignments.splice(oldIndex,1);retracted.push(old.id);changed=true;}}const currentIndex=x.staffing.assignments.findIndex(a=>a.id===id);if(currentIndex<0){x.staffing.assignments.push(clone(op.assignment));changed=true;}else if(stable(x.staffing.assignments[currentIndex])!==stable(op.assignment)){x.staffing.assignments[currentIndex]=clone(op.assignment);changed=true;}}else if(index>=0){x.staffing.assignments.splice(index,1);retracted.push(id);changed=true;}}
+    x.staffing.assignments.sort((a,b)=>a.id.localeCompare(b.id));
+    const browserArchive=compactBrowserProjection(x,incoming.packageId);
+    // Top-level v2 marks a state that contains automatic source records. The previous
+    // public app cannot safely save an unknown-stage due date without also
+    // persisting its script fallback, so it must fail closed on this state.
+    x.schemaVersion=2;
+    x.syncState={schemaVersion:1,rosterSha256:incoming.requiredRosterSha256,lastAppliedPackageId:incoming.packageId,lastFetchSucceededAt:incoming.collector.fetchSucceededAt,lastParseSucceededAt:incoming.collector.parseSucceededAt,lastApplySucceededAt:appliedAt,rooms:Object.fromEntries(incoming.rooms.map(r=>[r.roomKey,clone(r)])),unresolved:clone(incoming.unresolved),retractedAssignments:[...(state.syncState?.retractedAssignments||[]),...retracted],browserArchive};
+    changed=changed||stable(state.syncState)!==stable(x.syncState);if(!changed)return clone(state);return validateState(x);
+  }
   function notificationPreview(state,now=new Date()){
     const included=[],excluded=[];
     for(const i of state.items){const a=state.accounts.find(a=>a.id===i.accountId),src=state.sources.find(s=>s.id===i.sourceId),stage=next(i);if(!stage)continue;const s=i.stages[stage],why=[];
@@ -1501,9 +1800,9 @@ main:has(.office-home) { padding: 26px clamp(16px, 3.2vw, 58px) 34px; }
     warnings.push('機械検査は内容・成果・著作権・話者適合を保証しません');
     return {structuralPass:true,characters:chars,charactersPerSecond:Math.round(chars/x.duration*10)/10,warnings};
   }
-  return {STAGES,LABELS,STATUS,PRIMARY_SHEETS,ACTION_KINDS,DEFAULT_ROLE_KEYS,STAFF_ROLES,STAFF_STATUS,STAFF_SCOPES,STAFF_ASSIGNMENT_STATES,clone,stable,jstDay,validDate,validTime,dueMs,done,gate,next,freshness,timing,formatDue,scheduleStatus,sourceClaimMeaning,dashboardStatus,dashboardDue,scheduleSummary,productionOrder,recentScope,responsibility,nextHandoff,defaultRoleKey,withAccountDefault,latestActionRecord,sourceActionRecord,currentAction,validateItem,newItem,validateState,revise,importPreview,applyImport,staffForAccount,staffingPreview,applyStaffing,notificationPreview,briefCheck,draft,scriptCheck};
+  return {STAGES,LABELS,STATUS,PRIMARY_SHEETS,ACTION_KINDS,DEFAULT_ROLE_KEYS,STAFF_ROLES,STAFF_STATUS,STAFF_SCOPES,STAFF_ASSIGNMENT_STATES,clone,stable,syncContentProjection,verifySyncPackage,jstDay,validDate,validTime,dueMs,done,gate,next,freshness,timing,formatDue,scheduleStatus,sourceClaimMeaning,dashboardStatus,dashboardDue,scheduleSummary,productionOrder,recentScope,syncAttention,responsibility,nextHandoff,defaultRoleKey,withAccountDefault,latestActionRecord,sourceActionRecord,currentAction,validateItem,newItem,validateState,revise,importPreview,applyImport,staffForAccount,staffingPreview,applyStaffing,markRosterVerified,syncPreview,applySync,notificationPreview,briefCheck,draft,scriptCheck};
 });
-</script><script>window.OPS_DEMO=false;window.OPS_SEED={"schemaVersion":1,"datasetType":"production","workspaceId":"sns-ops-local-v1","revision":0,"accounts":[{"id":"a","label":"アカウントA","identity":"unconfirmed","note":"本人用データの取り込み後に照合"},{"id":"b","label":"アカウントB","identity":"unconfirmed","note":"本人用データの取り込み後に照合"},{"id":"c","label":"アカウントC","identity":"unconfirmed","note":"本人用データの取り込み後に照合"},{"id":"d","label":"アカウントD","identity":"unconfirmed","note":"本人用データの取り込み後に照合"}],"sources":[{"id":"sheet-import","label":"本人用シート取込","status":"limited","lastCheckedAt":null,"recordedAt":null,"ref":"取込JSON内の出典情報","scope":"公開版にはシートURLや行データを含めない"},{"id":"manual","label":"この端末での手入力","status":"limited","lastCheckedAt":null,"recordedAt":null,"ref":"ブラウザ内の入力","scope":"外部送信なし。確認できた内容だけを入力"}],"items":[],"brief":{}};</script><script>window.OPS_SAMPLE={
+</script><script>window.OPS_DEMO=false;window.OPS_SEED={"schemaVersion":1,"datasetType":"production","workspaceId":"sns-ops-local-v1","revision":0,"accounts":[{"id":"a","label":"アカウントA","identity":"unconfirmed","note":"本人用データの取り込み後に照合"},{"id":"b","label":"アカウントB","identity":"unconfirmed","note":"本人用データの取り込み後に照合"},{"id":"c","label":"アカウントC","identity":"unconfirmed","note":"本人用データの取り込み後に照合"},{"id":"d","label":"アカウントD","identity":"unconfirmed","note":"本人用データの取り込み後に照合"}],"sources":[{"id":"sheet-import","label":"本人用シート取込","status":"limited","lastCheckedAt":null,"recordedAt":null,"ref":"取込JSON内の出典情報","scope":"公開版にはシートURLや行データを含めない"},{"id":"sheet-a-posts","label":"自動更新の元シート A・投稿","status":"limited","lastCheckedAt":null,"recordedAt":null,"ref":"本人専用コネクタ","scope":"接続後に読み取り範囲と取得時刻を確認"},{"id":"sheet-a-scripts","label":"自動更新の元シート A・台本","status":"limited","lastCheckedAt":null,"recordedAt":null,"ref":"本人専用コネクタ","scope":"接続後に読み取り範囲と取得時刻を確認"},{"id":"sheet-a-video","label":"自動更新の元シート A・動画","status":"limited","lastCheckedAt":null,"recordedAt":null,"ref":"本人専用コネクタ","scope":"接続後に読み取り範囲と取得時刻を確認"},{"id":"sheet-b-scripts","label":"自動更新の元シート B・台本","status":"limited","lastCheckedAt":null,"recordedAt":null,"ref":"本人専用コネクタ","scope":"接続後に読み取り範囲と取得時刻を確認"},{"id":"sheet-c-scripts","label":"自動更新の元シート C・台本","status":"limited","lastCheckedAt":null,"recordedAt":null,"ref":"本人専用コネクタ","scope":"接続後に読み取り範囲と取得時刻を確認"},{"id":"sheet-d-scripts","label":"自動更新の元シート D・台本","status":"limited","lastCheckedAt":null,"recordedAt":null,"ref":"本人専用コネクタ","scope":"接続後に読み取り範囲と取得時刻を確認"},{"id":"manual","label":"この端末での手入力","status":"limited","lastCheckedAt":null,"recordedAt":null,"ref":"ブラウザ内の入力","scope":"外部送信なし。確認できた内容だけを入力"}],"items":[],"brief":{}};</script><script>window.OPS_SAMPLE={
   "schemaVersion": 1,
   "mode": "ai-draft",
   "exampleOnly": true,
@@ -1752,8 +2051,9 @@ window.createProductionOffice = function ({ O, E, getState, actionSort, itemActi
 
   function restoreOrigin() {
     if (!origin) return;
+    if(origin.element?.isConnected){origin.element.focus({preventScroll:true});return;}
     const buttons = [...document.querySelectorAll('#main button')];
-    const target = buttons.find(b => ['action','id','stage','person'].every(k => b.dataset[k] === origin[k]));
+    const target = buttons.find(b => ['action','id','stage','person'].every(k => b.dataset[k] === origin.data[k]));
     target?.focus({preventScroll:true});
   }
   dialog.addEventListener('close', () => { document.querySelector('[data-office-picked]')?.removeAttribute('data-office-picked'); restoreOrigin(); selection=null; origin=null; });
@@ -1771,7 +2071,7 @@ window.createProductionOffice = function ({ O, E, getState, actionSort, itemActi
     else selection={ id,kind: action==='office-person' ? stage : action.slice(7), value: stage==='staff' ? el.dataset.personId : person || stage || '', personId: el.dataset.personId||'' };
     visible=12;
     const wasOpen=dialog.open;
-    if (!wasOpen) origin={...el.dataset};
+    if (!wasOpen) origin={element:el,data:{...el.dataset}};
     document.querySelector('[data-office-room="'+selection.id+'"]')?.setAttribute('data-office-picked','');
     detail();
     if (!wasOpen) dialog.showModal();
@@ -1780,17 +2080,23 @@ window.createProductionOffice = function ({ O, E, getState, actionSort, itemActi
   function refresh() { if(dialog.open && selection) detail(); }
   return { floor, handle, refresh, dialog };
 };
-</script><script>/* Local only. This application has no network calls or send action. */
+</script><script>/* Browser state stays local. The optional signed loopback feed is read-only. */
 (()=>{
 'use strict';
 const R=window.OpsFieldRules;
 const O=window.Ops,E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const demo=!!window.OPS_DEMO,KEY=demo?'sns-ops-demo-v1':'sns-ops-personal-v1';
-let state=O.clone(window.OPS_SEED),page='today',filters={account:'all',query:'',owner:'all',due:'all',status:'all',claim:'all'},scopeMode='current',dashboardMode='active',dashboardLimits={},mapSelection=null,mapReturnFocus=null,mapVisible=12,flowVisible=12,notifyExcludedLimit=20,pending=null,staffingPending=null,restorePending=null,sourceEditing=null,scriptResult=null,scriptBrief={},editing=null,dueEditing=null,actionEditing=null,editorReturnFocus=null,storageGood=true,lastSaved='';
+let state=O.clone(window.OPS_SEED),page='today',filters={account:'all',query:'',owner:'all',due:'all',status:'all',claim:'all'},scopeMode='current',dashboardMode='active',dashboardLimits={},mapSelection=null,mapReturnFocus=null,mapVisible=12,flowVisible=12,notifyExcludedLimit=20,pending=null,staffingPending=null,restorePending=null,sourceEditing=null,scriptResult=null,scriptBrief={},editing=null,dueEditing=null,actionEditing=null,editorReturnFocus=null,storageGood=true,lastSaved='',syncClient=null,syncStatus={kind:'disabled',label:'',detail:'',lastFetchSucceededAt:'',lastParseSucceededAt:'',lastApplySucceededAt:'',unresolved:0},formDirty=false;
 const $=id=>document.getElementById(id),owner=s=>({self:'自分',unassigned:'担当未定','Xさん':'Xさん'})[s],account=id=>state.accounts.find(a=>a.id===id),source=id=>state.sources.find(s=>s.id===id);
 const DEFAULT_ROLE_LABELS={scriptCreator:'台本作成',scriptReviewer:'台本確認',shooter:'撮影',editor:'編集',editReviewer:'編集確認',poster:'投稿',postReviewer:'投稿確認'};
 const icon=(name)=>{const paths={rules:'<path d="M4 3h16v18H4zM8 7h8M8 12h8M8 17h5"/>',today:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M7 2v5m10-5v5M3 10h18m-13 5 3 3 5-5"/>',flow:'<path d="M4 5h16M4 12h16M4 19h16M8 3v4M14 10v4M18 17v4"/>',people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20c0-4 2-6 6-6s6 2 6 6M15 15c3 0 5 2 5 5"/>',script:'<path d="M14 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9M8 16l1-5L19 1l4 4-10 10-5 1z"/>',notify:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M9 21h6"/>',settings:'<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="8" cy="18" r="2" fill="currentColor"/>'};return '<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[name]+'</svg>';};
 function toast(text){$('toast').textContent=text;$('toast').classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.add('hidden'),5000);}
+function syncTime(value){if(!value)return 'まだありません';const date=new Date(value);return Number.isNaN(+date)?'確認できません':date.toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' JST';}
+function syncIsBusy(){return formDirty||!!pending||!!staffingPending||!!restorePending||!!sourceEditing||!!editing||!!dueEditing||!!actionEditing||['editor','action-editor','due-editor','office-detail'].some(id=>$(id)?.open);}
+function readSyncReceipt(){try{const value=JSON.parse(localStorage.getItem(KEY+'.sync-verification')||'null');return value&&typeof value==='object'?value:null;}catch(_){return null;}}
+function writeSyncReceipt(value){const safe={receiptId:String(value.receiptId||''),receiptSequence:Number(value.receiptSequence||0),lastFetchSucceededAt:String(value.lastFetchSucceededAt||''),lastParseSucceededAt:String(value.lastParseSucceededAt||''),verifiedAt:String(value.verifiedAt||''),packageId:String(value.packageId||''),contentSha256:String(value.contentSha256||''),deliveryStatus:String(value.deliveryStatus||''),deliveryErrorCode:String(value.deliveryErrorCode||''),recordedAt:String(value.recordedAt||'')};localStorage.setItem(KEY+'.sync-verification',JSON.stringify(safe));if(localStorage.getItem(KEY+'.sync-verification')!==JSON.stringify(safe))throw Error('更新確認の保存に失敗しました');}
+function paintSyncStatus(){const button=$('sync-status');if(!button||demo)return;button.classList.remove('hidden');button.className='sync-status sync-'+syncStatus.kind;button.textContent=syncStatus.label||'更新待ち';button.title=syncStatus.detail||'';const label=$('sync-panel-label'),detail=$('sync-panel-detail'),fetch=$('sync-panel-fetch'),parse=$('sync-panel-parse'),apply=$('sync-panel-apply');if(label)label.textContent=syncStatus.label||'更新待ち';if(detail)detail.textContent=syncStatus.detail||'この端末の保存内容は保持されています。';if(fetch)fetch.textContent=syncTime(syncStatus.lastFetchSucceededAt);if(parse)parse.textContent=syncTime(syncStatus.lastParseSucceededAt);if(apply)apply.textContent=syncTime(syncStatus.lastApplySucceededAt);}
+function syncPanel(){if(demo)return '';const disconnected=syncStatus.kind==='disconnected',checking=syncStatus.kind==='checking',action=disconnected?button('SNS運用室につなぐ','sync-connect','',true):button(checking?'確認中':'今すぐ更新を確認','sync-now','',true);return '<section class="panel sync-panel"><div class="panel-head"><div><h2>自動更新</h2><p id="sync-panel-label" class="sync-panel-label">'+E(syncStatus.label||'更新待ち')+'</p></div>'+action+'</div><p id="sync-panel-detail" class="caption">'+E(syncStatus.detail||'この端末の保存内容は保持されています。')+'</p><dl class="sync-times"><div><dt>元データを取得</dt><dd id="sync-panel-fetch">'+E(syncTime(syncStatus.lastFetchSucceededAt))+'</dd></div><div><dt>内容を確認</dt><dd id="sync-panel-parse">'+E(syncTime(syncStatus.lastParseSucceededAt))+'</dd></div><div><dt>この画面へ反映</dt><dd id="sync-panel-apply">'+E(syncTime(syncStatus.lastApplySucceededAt))+'</dd></div></dl>'+(syncStatus.unresolved?'<p class="notice">直近の制作に確認待ちがあります。案件の「要確認」を開き、原本行と担当を照合してください。</p>':'')+'<details><summary>更新できないとき</summary><p class="caption">Macの本人専用コネクタを開いて「SNS運用室につなぐ」を押してください。つながらない間も、前回保存した仕事と手入力は消えません。</p></details></section>';}
 function persist(next){
   if(!storageGood)throw Error('保存領域を確認できません。まずJSONを書き出してください');
   O.validateState(next);
@@ -1798,7 +2104,7 @@ function persist(next){
   next.revision=state.revision+1;
   const previous=JSON.stringify(state),current=JSON.stringify(next);
   localStorage.setItem(KEY+'.backup',previous);localStorage.setItem(KEY,current);
-  if(localStorage.getItem(KEY)!==current)throw Error('保存確認に失敗しました');state=next;lastSaved=new Date().toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'});$('save-state').textContent=lastSaved+' この端末に保存';
+  if(localStorage.getItem(KEY)!==current)throw Error('保存確認に失敗しました');state=next;formDirty=false;lastSaved=new Date().toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'});$('save-state').textContent=lastSaved+' この端末に保存';queueMicrotask(()=>syncClient?.resume());
 }
 function download(name,content,type='application/json'){const blob=new Blob([content],{type}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 function exportState(){download((demo?'操作例_':'')+'SNS運用_'+O.jstDay()+'.json',JSON.stringify(state,null,2));toast('保存用JSONを書き出しました');}
@@ -1874,7 +2180,7 @@ function readBrief(){const x={};for(const k of ['theme','audience','purpose','ma
 function prompt(){const b=readBrief();const missing=O.briefCheck(b);if(missing.length)throw Error('先にテーマ・対象・目的・素材・CTA・尺・参考を入力してください');const text='Instagramリールの初稿を作成してください。投稿・外部送信・別CLI起動は禁止。\n'+JSON.stringify(b,null,2)+'\n本人ボイスの上記資料と主参考を確認してください。読めなければ未読と報告し、本文を確認済みにしない。別人の実績・原文・口調を流用しない。素材にない数字・体験・ツール仕様・配布物を足さない。複数の異なるフックから選び、目的に向かって具体的な動作を説明し、CTAへつなぐ。\nJSONのみで返す。schemaVersion=1, mode="ai-draft", theme, hooks:[2案以上], scenes:[{start:0,end:整数,spoken:"話す文",shot:"撮影画",caption:"短いテロップ"}], cta, duration, reference, review:{ready:false,checks:[根拠・口調・音読・転記の要確認箇所]}。秒は0から連続し最終end=duration。最後に自己検品をreviewに書く。自己採点を人の承認にしない。';$('script-result').innerHTML='<h3>現在のAI会話へ渡す一括指示</h3><pre class="output">'+E(text)+'</pre>'+button('指示を書き出す','export-prompt');window.OPS_PROMPT=text;}
 function notificationCurrentState(){return {...state,items:O.recentScope(state).current};}
 function notifyView(){const p=O.notificationPreview(notificationCurrentState()),shown=p.excluded.slice(0,notifyExcludedLimit),remaining=p.excluded.length-shown.length;return head('通知プレビュー','直近の制作だけを、近い期限と遅れの確認候補にまとめます。')+'<div class="notice">実通知は停止中です。本人のマイチャット・自分への割当・既存通知との重複を確認できていません。</div><div class="two-col"><section class="panel"><div class="panel-head"><h2>自分宛のまとめ</h2>'+badge(p.included.length+'件','teal')+'</div><p class="caption">対象：直近の制作 / 自分の担当 / 確定した期限 / 今日から近い期限と遅れ / 新鮮な出典</p>'+(p.body?'<pre class="output">'+E(p.body)+'</pre>':empty('通知する内容はありません','未照合・期限なし・他の人の担当は、実通知の候補に含めません。空のまとめは送信しません。'))+'<div class="actions section-gap">'+button('検証用プレビューを書き出す','export-notice')+'</div><p class="caption section-gap">これは送信ボタンではありません。画面からChatworkへ通信する機能はありません。</p></section><aside><section class="panel notify-excluded"><div class="panel-head"><h2>通知に含めなかった案件</h2>'+badge(p.excluded.length+'件')+'</div>'+ (shown.map(i=>'<div class="source-row"><h3>'+E(i.title)+'</h3><p class="caption">'+E(i.reasons.join(' / '))+'</p>'+button('照合する','edit',i.id)+'</div>').join('')||'<p class="caption">対象はありません</p>')+(remaining?'<div class="account-more">'+button('残り'+remaining+'件を見る','more-notify')+'</div>':'')+'</section><section class="panel"><h2>将来の通知ルール</h2><p class="caption">1日1回の差分まとめを初期案にしています。同じ内容・同じ日の二重登録は防ぎ、送信結果が不明なら止めて照合します。</p><p class="caption">通知先：未確認<br>本番アダプター：無効<br>反復実行：未登録</p></section></aside></div>';}
-function settings(){return head('取り込み・設定','出典を確かめ、差分を見てから取り込みます。元のシートやChatworkは変更しません。')+
+function settings(){return head('取り込み・設定','出典を確かめ、差分を見てから取り込みます。元のシートやChatworkは変更しません。')+syncPanel()+
  '<section id="staffing-import-panel" class="panel staffing-import-panel" tabindex="-1"><div class="panel-head"><div><h2>担当名簿の差分を取り込む</h2><p class="caption">継続担当・最近実績・特定投稿・過去を分けた専用パッケージです。案件や履歴は置き換えません。</p></div>'+badge((state.staffing?.people?.length||0)+'人')+'</div><div class="filebox"><label>名簿ファイル<input id="staffing-file" type="file" accept=".json,application/json"></label><p class="caption">選ぶと差分を自動で表示します。確認して「選んだ人物を取り込む」を押すまで保存しません。</p></div><details class="section-gap"><summary>JSONを貼り付ける（詳細入力）</summary><label>名簿JSON<textarea id="staffing-text" class="code" placeholder="{ &quot;kind&quot;: &quot;sns-ops-staffing-package-v1&quot;, &quot;people&quot;: [...], &quot;assignments&quot;: [...] }"></textarea></label><div class="actions">'+button('貼り付けたJSONをプレビュー','preview-staffing','',true)+'</div></details><div id="staffing-preview" class="section-gap">'+renderStaffingImport()+'</div><details><summary>名簿の取り込みで守ること</summary><p class="caption">継続担当と最近の実績、特定投稿の割当を分けて表示します。継続担当の既定は空の場合だけ接続し、既存の手動担当は上書きしません。単発納品・過去・候補を恒常担当や仕事中へ変えません。</p></details></section>'+ 
  '<div class="two-col"><div><section class="panel"><h2>スプシ・Chatworkの整理済みデータを取り込む</h2><p class="caption">書き出したJSON、または同梱の入力スキーマに沿うJSONを選びます。生のチャット本文・認証情報は入れないでください。</p><div class="filebox"><label>取込ファイル<input id="import-file" type="file" accept=".json,application/json"></label></div><label class="section-gap">JSONを貼り付け<textarea id="import-text" class="code" placeholder="{ &quot;schemaVersion&quot;: 1, &quot;datasetType&quot;: &quot;production&quot;, &quot;items&quot;: [...] }"></textarea></label><div class="actions">'+button('差分をプレビュー','preview-import','',true)+button('データを書き出す','export')+button('バックアップ全体を確認','preview-restore')+'</div><div id="import-preview" class="section-gap">'+(pending?renderImport():'')+'</div><details><summary>取り込みで守ること</summary><p class="caption">同じID・同じ内容は取り込みません。変更は既存・取り込み元を比較し、行ごとに選びます。取り込んだ案件は必ず「要照合」へ戻ります。古い版・不正な期限・未定義の出典は取り込みません。</p></details></section><section class="panel"><h2>出典を登録・再照合する</h2><form id="source-form"><div class="form-grid"><label>出典ID<input name="id" required pattern="[A-Za-z0-9_-]{1,60}" placeholder="source-01"></label><label>表示名<input name="label" required maxlength="100" placeholder="確認した台本シート"></label><label class="full">出典の場所<input name="ref" required maxlength="2000" placeholder="正式URLまたは許可された保存場所"></label><label class="full">確認できた範囲<input name="scope" required maxlength="1000" placeholder="対象・範囲・確認日"></label></div><label class="inline-check"><input type="checkbox" name="verified">この出典を実際に照合した</label><button class="primary">照合結果を保存</button></form></section><section class="panel"><h2>アカウントの呼称を照合する</h2><form id="accounts-form">'+state.accounts.map((a,n)=>'<div class="form-grid"><label>'+String(n+1).padStart(2,'0')+' 表示名<input name="label-'+a.id+'" maxlength="80" value="'+E(a.label)+'" required></label><label>今回の運用対象と照合<select name="identity-'+a.id+'">'+opt([['unconfirmed','未確認・通知候補から除外'],['confirmed','本人依頼・正本と照合済み']],a.identity)+'</select></label></div>').join('')+'<p class="caption">ここで呼称を確定しても、Chatwork通知やSNS投稿は有効になりません。</p><button>照合結果を保存</button></form></section></div><aside><section class="panel"><h2>ソース台帳</h2>'+state.sources.map(s=>'<article class="source-row"><header><h3>'+E(s.label)+'</h3>'+badge(O.freshness(s),O.freshness(s)==='verified'?'teal':'orange')+'</header><p>'+E(s.scope||'')+'</p><p class="caption">最終確認: '+E(s.lastCheckedAt||'未確認')+'<br>原資料: '+E(s.recordedAt||'未取得')+'</p><details><summary>出典の場所</summary><p class="source-ref">'+E(s.ref)+'</p></details>'+button('この出典を再照合する','source-edit',s.id)+'</article>').join('')+'</section><section class="panel"><h2>この端末での保存</h2><p class="caption">ブラウザの保存領域を使います。ファイル版とlocalhost版、別の端末は保存場所が異なります。移す前にJSONを書き出してください。</p><p class="caption">移動先では「JSONを貼り付け」→「バックアップ全体を確認」→内容を確認して復元します。保存済みのデータがある場合は、先に移動先も書き出してください。</p><p class="caption">現在 '+state.items.length+'件 / 保存版 '+state.revision+'<br>実行モード: '+(demo?'操作例':'個人用ローカル')+'</p><a href="'+(demo?'index.html':'demo.html')+'">'+(demo?'個人用画面へ戻る':'実案件と別の操作例を開く')+'</a></section></aside></div>';}
 
@@ -1902,7 +2208,7 @@ function renderStaffingImport(){
 }
 
 function renderImport(){if(!pending.length)return '<p class="caption">取り込む行はありません</p>';const changeable=pending.filter(r=>['new','conflict'].includes(r.kind)&&!r.errors?.length),summary='<div class="import-summary"><strong>差分 '+changeable.length+'件</strong><span>追加 '+pending.filter(r=>r.kind==='new').length+' / 更新候補 '+pending.filter(r=>r.kind==='conflict').length+'</span>'+button('全差分を選択','select-import-all')+'</div>';const rows=pending.map((r,n)=>'<div class="import-row">'+badge({new:'追加',conflict:'差分・衝突',same:'変更なし',invalid:'取込不可'}[r.kind],['conflict','invalid'].includes(r.kind)?'orange':'teal')+'<h3>'+E(r.incoming.title||r.incoming.id||'不正な行')+'</h3><p class="caption">'+E(r.changes?.join(' / ')||r.errors?.join(' / ')||'')+'</p>'+(r.errors?.length?'<p class="error">'+E(r.errors.join(' / '))+'</p>':'')+(r.old&&r.kind==='conflict'?'<details><summary>既存と取り込み元の違い</summary><div class="diff"><div>既存<pre>'+E(JSON.stringify(r.old,null,2))+'</pre></div><div>取り込み元<pre>'+E(JSON.stringify(r.incoming,null,2))+'</pre></div></div></details>':'')+(['new','conflict'].includes(r.kind)&&!r.errors?.length?'<label>この行の扱い<select data-import-choice="'+n+'"><option value="keep">取り込まない・既存を維持</option><option value="incoming">差分を確認して取り込む</option></select></label>':'')+'</div>').join('');return summary+rows+button('選んだ行を取り込む','apply-import','',true);}
-function render(){const views={today,flow,people:peopleView,rules:rulesView,script:scriptView,notify:notifyView,settings};$('main').innerHTML=views[page]();office.refresh();document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-current',b.dataset.page===page?'page':'false'));if($('current-page'))$('current-page').textContent={today:'運用ボード',flow:'タスク表',people:'担当管理',rules:'現場ルール',script:'台本を作る',notify:'通知プレビュー',settings:'取り込み・設定'}[page];}
+function render(){const views={today,flow,people:peopleView,rules:rulesView,script:scriptView,notify:notifyView,settings};$('main').innerHTML=views[page]();office.refresh();document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-current',b.dataset.page===page?'page':'false'));if($('current-page'))$('current-page').textContent={today:'運用ボード',flow:'タスク表',people:'担当管理',rules:'現場ルール',script:'台本を作る',notify:'通知プレビュー',settings:'取り込み・設定'}[page];paintSyncStatus();}
 function openEditor(id,focusStage='',dueOnly=false){editorReturnFocus=document.activeElement;editing=id?O.clone(state.items.find(i=>i.id===id)):O.newItem('item-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),state.accounts[0].id);const i=editing;$('dialog-title').textContent=id?i.title:'計画を追加';$('dialog-context').textContent=id?account(i.accountId).label+' · '+(focusStage?O.LABELS[focusStage]+'を更新':'案件の詳細'):'新しい案件';
  $('editor-body').innerHTML='<div id="editor-error" class="error hidden" role="alert"></div><div class="form-grid"><label class="full">タイトル<input name="title" value="'+E(i.title)+'" required maxlength="160"></label><label>アカウント<select name="accountId">'+opt(state.accounts.map(a=>[a.id,a.label]),i.accountId)+'</select></label><label>情報の確かさ<select name="certainty">'+opt([['plan','計画'],['needs_check','要照合'],['confirmed','確定']],i.certainty)+'</select></label><label>出典<select name="sourceId">'+opt(state.sources.map(s=>[s.id,s.label]),i.sourceId)+'</select></label><label>行・タスク番号・確認した場所<input name="sourceRef" value="'+E(i.sourceRef)+'" maxlength="2000"></label><label class="full">参考動画の元URL<input name="referenceVideo" value="'+E(i.referenceVideo||'')+'" maxlength="2000" placeholder="元の投稿・動画のURL"></label><label class="full">参考素材の保存先<input name="referenceAsset" value="'+E(i.referenceAsset||'')+'" maxlength="2000" placeholder="許可済みのDrive素材リンク等。共有権限は変更しません"></label><label class="full">まとめて撮影するグループ<input name="batch" value="'+E(i.batch)+'" placeholder="例：自宅・同じ背景で撮る分" maxlength="100"></label><label class="full">照合メモ<textarea name="note">'+E(i.note)+'</textarea></label><label class="full">台本本文（最新版）<textarea name="scriptBody" rows="6">'+E(i.scriptBody)+'</textarea></label><p class="caption full">現在 v'+i.scriptVersion+'。本文を変更すると、確認済みを解除し、後工程も再照合に戻します。</p></div>'+
  O.STAGES.map(s=>{const t=i.stages[s],assignment=t.assignment||{},assignmentMode=assignment.mode||(assignment.person?'override':'inherit'),statuses=s==='script'?['todo','doing','review','approved']:s==='post'?['todo','doing','review','reserved','posted']:['todo','doing','review','done'];return '<section class="stage-edit" data-stage-edit="'+s+'"><h3>'+O.LABELS[s]+'</h3><details class="stage-guidance"><summary>工程ルールを見る</summary>'+stageRule(s,true)+'</details>'+ (O.gate(i,s)?'<p class="caption">'+E(O.gate(i,s))+'</p>':'')+'<div class="form-grid"><label>状態<select name="'+s+'-status">'+opt(statuses.map(x=>[x,O.STATUS[x]]),t.status)+'</select></label><label>簡易担当区分<select name="'+s+'-owner">'+opt([['self','自分'],['Xさん','Xさん'],['unassigned','未定']],t.owner)+'</select></label><label>担当の決め方<select name="'+s+'-assignmentMode" data-stage-assignment="'+s+'">'+opt([['inherit','既定・元資料を使う'],['override','この案件だけ指定'],['unassigned','明示的に未設定']],assignmentMode)+'</select></label><label>担当の役割<input name="'+s+'-role" maxlength="80" value="'+E(assignment.role||'')+'" placeholder="例: 編集確認担当"></label><label>担当者<input name="'+s+'-person" maxlength="80" value="'+E(assignment.person||'')+'" placeholder="担当者名" '+(assignmentMode==='override'?'required':'disabled')+'></label><label>日程の入れ方<select name="'+s+'-kind" data-due-kind="'+s+'">'+opt([['none','日程未設定'],['date','日付のみ'],['time','時刻まで']],t.due.kind)+'</select></label><label>日程の確かさ<select name="'+s+'-certainty">'+opt([['plan','計画'],['confirmed','確定']],t.due.certainty)+'</select></label><label>日付（JST）<input type="date" name="'+s+'-date" value="'+E(t.due.value.slice(0,10))+'" '+(t.due.kind==='none'?'disabled':'required')+'></label><label>時刻（JST）<input type="time" name="'+s+'-time" value="'+E(t.due.value.slice(11,16))+'" '+(t.due.kind!=='time'?'disabled':'required')+'></label><details class="full evidence-fields"><summary>'+(s==='post'?'媒体別の実績証拠・確認場所':'実績証拠・確認場所')+'</summary><label><textarea name="'+s+'-evidence" rows="2" maxlength="2000" placeholder="'+(s==='post'?'Instagram: 公開URLと日時 / YouTube: 公開URLと日時 / 対象外の媒体は対象外と記録':'確認済みの本文・素材・納品・予約の場所')+'">'+E(t.evidence)+'</textarea></label></details></div>'+handoffFields(s,t)+'</section>';}).join('');
@@ -1918,9 +2224,9 @@ function saveEditor(ev){ev.preventDefault();const f=new FormData(ev.target),i=O.
  // A changed manuscript must be reviewed in a subsequent explicit save.
  const errors=O.validateItem(candidate,state.accounts);if(errors.length){$('editor-error').textContent=errors.join('\n');$('editor-error').classList.remove('hidden');$('editor-error').scrollIntoView({block:'nearest'});return;}
  const next=O.clone(state),idx=next.items.findIndex(x=>x.id===candidate.id);if(idx<0)next.items.push(candidate);else {if(next.items[idx].revision!==editing.revision)throw Error('編集中に版が変わりました');next.items[idx]=candidate;}persist(next);$('editor').close();render();const focus=document.querySelector('#map-detail [data-map-item="'+candidate.id+'"] [data-action="edit"]')||$('map-detail');focus?.focus({preventScroll:true});toast('この端末に保存しました');}
-function goto(p){if(page==='script'&&$('brief-theme'))readBrief();document.querySelector('.mobile-more')?.removeAttribute('open');const changed=p!==page;page=p;render();if(changed)window.scrollTo(0,0);$('main').querySelector('h1')?.focus({preventScroll:true});}
+function goto(p){if(page==='script'&&$('brief-theme'))readBrief();document.querySelector('.mobile-more')?.removeAttribute('open');const changed=p!==page;if(changed)formDirty=false;page=p;render();if(changed)window.scrollTo(0,0);$('main').querySelector('h1')?.focus({preventScroll:true});}
 function action(a,id,stage){
- if(a==='page')return goto(id);if(a==='staffing-import'){goto('settings');const input=$('staffing-file');input?.scrollIntoView({block:'center'});input?.focus();return;}if(a==='new')return openEditor();if(a==='edit')return openEditor(id,stage||'',false);if(a==='edit-action')return openActionEditor(id);if(a==='edit-due')return openDueEditor(id,stage);if(a==='export')return exportState();if(a==='close')return $('editor').close();if(a==='close-due')return $('due-editor').close();if(a==='close-action')return $('action-editor').close();
+ if(a==='page')return goto(id);if(a==='sync-open'){return syncStatus.kind==='disconnected'?action('sync-connect'):goto('settings');}if(a==='sync-connect'){window.open('http://127.0.0.1:43118/connect','_blank','noopener');return;}if(a==='sync-now'){syncClient?.syncNow();return;}if(a==='staffing-import'){goto('settings');const input=$('staffing-file');input?.scrollIntoView({block:'center'});input?.focus();return;}if(a==='new')return openEditor();if(a==='edit')return openEditor(id,stage||'',false);if(a==='edit-action')return openActionEditor(id);if(a==='edit-due')return openDueEditor(id,stage);if(a==='export')return exportState();if(a==='close'){formDirty=false;$('editor').close();syncClient?.resume();return;}if(a==='close-due'){formDirty=false;$('due-editor').close();syncClient?.resume();return;}if(a==='close-action'){formDirty=false;$('action-editor').close();syncClient?.resume();return;}
  if(a==='edit-full'){const target=actionEditing,trigger=editorReturnFocus;if(!target)return;$('action-editor').close();openEditor(target.id,target.stage,false);editorReturnFocus=trigger;return;}
  if(a==='clear-manual-action'){const old=state.items.find(i=>i.id===id),next=O.clone(state),item=O.clone(old);delete item.manualAction;item.revision++;next.items[next.items.findIndex(i=>i.id===id)]=item;persist(next);actionEditing=null;$('action-editor').close();render();return toast('出典のアクションへ戻しました');}
  if(a==='account-role'){filters.account=id;return goto('people');}
@@ -1954,8 +2260,8 @@ function action(a,id,stage){
 document.addEventListener('click',ev=>{const b=ev.target.closest('button[data-action],button[data-page]');if(!b)return;try{if(b.dataset.page)goto(b.dataset.page);else if(b.dataset.action.startsWith('office-'))office.handle(b);else action(b.dataset.action,b.dataset.id,b.dataset.stage);}catch(e){toast(e.message);}});
 document.addEventListener('keydown',keepDialogFocus);
 document.addEventListener('submit',ev=>{ev.preventDefault();try{if(ev.target.id==='editor-form')return saveEditor(ev);if(ev.target.id==='action-form')return saveAction(ev);if(ev.target.id==='due-form')return saveDue(ev);if(ev.target.id==='people-form'){const f=new FormData(ev.target),n=O.clone(state);n.accounts.forEach(a=>{const person=String(f.get('coordinator-'+a.id)||'').trim();if(person)a.coordinator={person,sourceKind:'manual',sourceRef:'担当管理画面で設定'};else delete a.coordinator;const defaults={};for(const key of O.DEFAULT_ROLE_KEYS){const value=String(f.get('default-'+key+'-'+a.id)||'').trim();if(value)defaults[key]={person:value,sourceKind:'manual',sourceRef:'担当管理画面で設定'};}if(Object.keys(defaults).length)a.actionDefaults=defaults;else delete a.actionDefaults;});persist(n);render();return toast('統括と既定担当を保存しました');}if(ev.target.id==='brief-form'){scriptResult=O.draft(readBrief());$('script-result').innerHTML=renderScript(scriptResult);return;}if(ev.target.id==='source-form'){const f=new FormData(ev.target),n=O.clone(state),id=f.get('id');const previous=n.sources.find(s=>s.id===id);if(previous&&sourceEditing!==id)throw Error('同じ出典IDは登録済みです');const entry={id,label:f.get('label'),ref:f.get('ref'),scope:f.get('scope'),status:f.has('verified')?'verified':'limited',lastCheckedAt:new Date().toISOString(),recordedAt:previous?previous.recordedAt:new Date().toISOString(),verificationMethod:'本人による手動照合'};if(previous)n.sources[n.sources.indexOf(previous)]=entry;else n.sources.push(entry);persist(n);sourceEditing=null;render();return toast('手動の照合結果を保存しました');}if(ev.target.id==='accounts-form'){const f=new FormData(ev.target),n=O.clone(state);n.accounts.forEach(a=>{a.label=String(f.get('label-'+a.id)).trim();a.identity=f.get('identity-'+a.id);});persist(n);render();return toast('呼称の照合結果を保存しました');}}catch(e){if(ev.target.id==='editor-form'){$('editor-error').textContent=e.message;$('editor-error').classList.remove('hidden');}else if(ev.target.id==='action-form'){$('action-error').textContent=e.message;$('action-error').classList.remove('hidden');}else if(ev.target.id==='due-form'){$('due-error').textContent=e.message;$('due-error').classList.remove('hidden');}else toast(e.message);}});
-document.addEventListener('change',async ev=>{try{if(ev.target.name==='accountId'&&ev.target.form?.id==='editor-form')$('editor-account-guide').innerHTML=accountGuide(ev.target.value);if(ev.target.id==='account-filter'){filters.account=ev.target.value;render();}if(ev.target.id==='owner-filter'){filters.owner=ev.target.value;render();}if(ev.target.id==='due-filter'){filters.due=ev.target.value;render();}if(ev.target.id==='status-filter'){filters.status=ev.target.value;render();}if(ev.target.id==='claim-filter'){filters.claim=ev.target.value;render();}if(ev.target.id==='dashboard-mode-select'){dashboardMode=ev.target.value;dashboardLimits={};render();}if(ev.target.dataset.dueKind){const s=ev.target.dataset.dueKind,form=$('editor-form'),v=ev.target.value;const date=form.elements[s+'-date'],time=form.elements[s+'-time'];date.disabled=v==='none';date.required=v!=='none';time.disabled=v!=='time';time.required=v==='time';}if(ev.target.hasAttribute('data-action-due-kind')){const form=$('action-form'),v=ev.target.value,date=form.elements.date,time=form.elements.time;date.disabled=v==='none';date.required=v!=='none';time.disabled=v!=='time';time.required=v==='time';}if(ev.target.hasAttribute('data-assignment-mode')){const input=$('action-form').elements.person,override=ev.target.value==='override';input.disabled=!override;input.required=override;if(!override&&ev.target.value==='unassigned')input.value='';}if(ev.target.dataset.stageAssignment){const input=$('editor-form').elements[ev.target.dataset.stageAssignment+'-person'],override=ev.target.value==='override';input.disabled=!override;input.required=override;if(!override)input.value='';}if(ev.target.hasAttribute('data-quick-due-kind')){const time=$('due-form').elements.time;time.disabled=ev.target.value!=='time';time.required=ev.target.value==='time';}if(ev.target.id==='import-file'){const f=ev.target.files[0];if(!f)return;if(f.size>2000000)throw Error('ファイルは2MB以下');$('import-text').value=await f.text();pending=null;restorePending=null;$('import-preview').textContent='差分をプレビューしてください';}if(ev.target.id==='staffing-file'){const f=ev.target.files[0];if(!f)return;if(f.size>500000)throw Error('名簿ファイルは500KB以下');const text=await f.text();$('staffing-text').value=text;staffingPending=O.staffingPreview(state,JSON.parse(text));$('staffing-preview').innerHTML=renderStaffingImport();document.querySelectorAll('[data-staffing-choice]').forEach(el=>{el.value='incoming';});toast('名簿の差分を表示しました。内容を確認して適用してください');}}catch(e){staffingPending=null;if($('staffing-preview'))$('staffing-preview').textContent='名簿ファイルを確認できませんでした';toast(e.message);}});
-document.addEventListener('input',ev=>{if(['search','dashboard-search','map-search'].includes(ev.target.id)){const id=ev.target.id,pos=ev.target.selectionStart;filters.query=ev.target.value;render();$(id)?.focus();$(id)?.setSelectionRange(pos,pos);}if(ev.target.id==='import-text'){pending=null;restorePending=null;$('import-preview').textContent='内容が変わりました。再プレビューしてください';}if(ev.target.id==='staffing-text'){staffingPending=null;$('staffing-preview').textContent='内容が変わりました。再プレビューしてください';}});
+document.addEventListener('change',async ev=>{if(['editor-form','action-form','due-form','people-form','source-form','accounts-form','brief-form'].includes(ev.target.form?.id))formDirty=true;try{if(ev.target.name==='accountId'&&ev.target.form?.id==='editor-form')$('editor-account-guide').innerHTML=accountGuide(ev.target.value);if(ev.target.id==='account-filter'){filters.account=ev.target.value;render();}if(ev.target.id==='owner-filter'){filters.owner=ev.target.value;render();}if(ev.target.id==='due-filter'){filters.due=ev.target.value;render();}if(ev.target.id==='status-filter'){filters.status=ev.target.value;render();}if(ev.target.id==='claim-filter'){filters.claim=ev.target.value;render();}if(ev.target.id==='dashboard-mode-select'){dashboardMode=ev.target.value;dashboardLimits={};render();}if(ev.target.dataset.dueKind){const s=ev.target.dataset.dueKind,form=$('editor-form'),v=ev.target.value;const date=form.elements[s+'-date'],time=form.elements[s+'-time'];date.disabled=v==='none';date.required=v!=='none';time.disabled=v!=='time';time.required=v==='time';}if(ev.target.hasAttribute('data-action-due-kind')){const form=$('action-form'),v=ev.target.value,date=form.elements.date,time=form.elements.time;date.disabled=v==='none';date.required=v!=='none';time.disabled=v!=='time';time.required=v==='time';}if(ev.target.hasAttribute('data-assignment-mode')){const input=$('action-form').elements.person,override=ev.target.value==='override';input.disabled=!override;input.required=override;if(!override&&ev.target.value==='unassigned')input.value='';}if(ev.target.dataset.stageAssignment){const input=$('editor-form').elements[ev.target.dataset.stageAssignment+'-person'],override=ev.target.value==='override';input.disabled=!override;input.required=override;if(!override)input.value='';}if(ev.target.hasAttribute('data-quick-due-kind')){const time=$('due-form').elements.time;time.disabled=ev.target.value!=='time';time.required=ev.target.value==='time';}if(ev.target.id==='import-file'){const f=ev.target.files[0];if(!f)return;if(f.size>2000000)throw Error('ファイルは2MB以下');$('import-text').value=await f.text();pending=null;restorePending=null;$('import-preview').textContent='差分をプレビューしてください';}if(ev.target.id==='staffing-file'){const f=ev.target.files[0];if(!f)return;if(f.size>500000)throw Error('名簿ファイルは500KB以下');const text=await f.text();$('staffing-text').value=text;staffingPending=O.staffingPreview(state,JSON.parse(text));$('staffing-preview').innerHTML=renderStaffingImport();document.querySelectorAll('[data-staffing-choice]').forEach(el=>{el.value='incoming';});toast('名簿の差分を表示しました。内容を確認して適用してください');}}catch(e){staffingPending=null;if($('staffing-preview'))$('staffing-preview').textContent='名簿ファイルを確認できませんでした';toast(e.message);}});
+document.addEventListener('input',ev=>{if(['editor-form','action-form','due-form','people-form','source-form','accounts-form','brief-form'].includes(ev.target.form?.id))formDirty=true;if(['search','dashboard-search','map-search'].includes(ev.target.id)){const id=ev.target.id,pos=ev.target.selectionStart;filters.query=ev.target.value;render();$(id)?.focus();$(id)?.setSelectionRange(pos,pos);}if(ev.target.id==='import-text'){pending=null;restorePending=null;$('import-preview').textContent='内容が変わりました。再プレビューしてください';}if(ev.target.id==='staffing-text'){staffingPending=null;$('staffing-preview').textContent='内容が変わりました。再プレビューしてください';}});
 window.addEventListener('storage',ev=>{if(ev.key===KEY)toast('別のタブで保存されました。再読込して最新の版を開いてください');});
 function restoreEditorFocus(){
  if(['editor','action-editor','due-editor'].some(id=>$(id).open))return;
@@ -1968,14 +2274,23 @@ function restoreEditorFocus(){
  const slot=buttons.find(el=>key.officePoint&&el.dataset.officePoint===key.officePoint&&(roomId?el.closest('[data-office-room]')?.dataset.officeRoom===roomId:queueId?el.closest('[data-action-account]')?.dataset.actionAccount===queueId:key.officePoint==='first'));
  (found||slot||(office.dialog.open?$('office-detail-title'):container.querySelector('h1')))?.focus({preventScroll:true});
 }
-$('editor').addEventListener('close',restoreEditorFocus);
-$('action-editor').addEventListener('close',()=>{restoreEditorFocus();actionEditing=null;});
-$('due-editor').addEventListener('close',()=>{restoreEditorFocus();dueEditing=null;});
+$('editor').addEventListener('close',()=>{restoreEditorFocus();editing=null;formDirty=false;syncClient?.resume();});
+$('action-editor').addEventListener('close',()=>{restoreEditorFocus();actionEditing=null;formDirty=false;syncClient?.resume();});
+$('due-editor').addEventListener('close',()=>{restoreEditorFocus();dueEditing=null;formDirty=false;syncClient?.resume();});
+$('office-detail').addEventListener('close',()=>syncClient?.resume());
 try{const raw=localStorage.getItem(KEY);if(raw){state=O.validateState(JSON.parse(raw));if(state.datasetType!==(demo?'demo':'production'))throw Error('保存モードが一致しません');lastSaved='保存データを復元';}else{localStorage.setItem(KEY,JSON.stringify(state));}scriptBrief=state.brief||{};}
 catch(e){storageGood=false;$('fatal').textContent='保存データを読み込めません。元の保存内容は保持しています。JSONの書き出しは可能です。別のブラウザ、または保存用JSONで復旧してください。'+e.message;$('fatal').classList.remove('hidden');}
+if(!demo&&window.OpsSyncClient&&storageGood){
+ syncClient=window.OpsSyncClient.create({Ops:O,pin:window.OPS_SYNC_PIN,getState:()=>O.clone(state),persist,isBusy:syncIsBusy,readReceipt:readSyncReceipt,writeReceipt:writeSyncReceipt,
+  onStatus:value=>{syncStatus=value;paintSyncStatus();},
+  onApplied:result=>{const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));if(result.changed)toast('担当と仕事を更新しました');},
+  onError:()=>{},
+ });
+ syncStatus=syncClient.status();
+}
 $('save-state').textContent=lastSaved||'この端末に保存';
 $('today-label').textContent=new Date().toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'long',timeZone:'Asia/Tokyo'})+' · JST';
 document.querySelectorAll('[data-nav-icon]').forEach(x=>x.innerHTML=icon(x.dataset.navIcon));
-if(demo)$('demo-banner').classList.remove('hidden');render();
+if(demo)$('demo-banner').classList.remove('hidden');render();syncClient?.start();
 })();
 </script></body></html>
